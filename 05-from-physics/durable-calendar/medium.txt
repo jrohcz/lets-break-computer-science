@@ -1,0 +1,7 @@
+all 8 selector states and 24 directed single-bit commits
+ordered six-endpoint schedules=12357644145419496, minimum bits=54
+including four rooms per record, minimum bits=60
+all interval, schema and room combinations round-trip 5180400
+3200 assignments, 205790 cut outcomes checked, including repeated interruptions
+all 72 single selected payload flips rejected in the default image
+REORDERING breaks guarantee, silent recovered middle event (690, 710, 1, 0)
