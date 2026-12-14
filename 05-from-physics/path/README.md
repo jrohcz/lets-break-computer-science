@@ -49,3 +49,23 @@ Run from this directory with Python 3 and a C++20 compiler.
     sh run.sh
 
 The runner generates the fixture and header in a temporary directory, checks the integer plan and compares both histograms when present. Its data structures use ordinary digital hardware to test a mathematical design.
+
+## Shrink the fixed decoder and try to break the shortcut
+
+The label counts are constant on many consecutive intervals. Store one 16-bit start and one 32-bit coefficient per run, the final end of each level, and the 16-bit root prefix at each root boundary. After building these arrays the [compact implementation](runs.hpp) releases the dense arrays. The totals below count elements only. Build time, peak memory during construction, vector management, capacity padding, instructions and local variables cost extra.
+
+A run of identical products can be skipped using its length. Visiting splits in order of increasing left subtotal preserves the original code exactly. For identical children the ordered pairs (i,j) and (j,i) have equal volume. Starting with the most balanced split and visiting both orientations together gives a second encoding with the very same sizes and path limit.
+
+| Same 65,536 edits, D = 2 | Fixed table bytes | Coefficient terms / edit | Interval endpoints / edit | Key comparisons / edit |
+|---|---:|---:|---:|---:|
+| Dense | 393,284 | 16,459.960 | — | uninstrumented |
+| Runs in original order | 12,722 | 4,178.983 | 4,178.983 | 322.128 |
+| Runs from the center | 12,722 | 361.372 | 361.372 | 332.393 |
+
+The five-symbol table occupies 11,394 bytes. Each visited run pair contributes two coefficient terms and two interval endpoints. The comparison count covers binary searches for runs and header ranges during an edit. These metrics omit final element lookups, checks, encoding arithmetic, fresh queries and initialization. They are logical operations, with no implied mapping to time, joules or cache lines.
+
+**Counterexample to a universal speedup.** On the original central edit the centered binary design uses 308 coefficient terms versus 15,829 for the dense reference. Now put symbol 6 in the first half, 7 everywhere else, and change the first person to 7. The search from the center needs **2,098** terms versus **73** for the dense reference. The other boundary tests are all zeros, all sevens, and the reversed halves. [Full output](runs.txt) · [Test code](compare.hpp).
+
+    sh compare.sh
+
+This checks every used header and coefficient, the five explicit edits, both alternative decoders on each query, the entire bit array for the unchanged order after each edit, and complete decodes and centered reconstructions every 4,096 edits.

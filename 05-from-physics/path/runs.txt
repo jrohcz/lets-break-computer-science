@@ -1,0 +1,21 @@
+central input sha256 7c544340cee815d20a55130e16fefdbe26a79eaf616aac87afb0b3003628bc48
+radix=2 dense table bytes=393284 compressed table bytes=12722 coefficient runs=2021
+  scenario 0 coefficient terms dense/runs/centered=15829/4484/308 changes lexicographic/centered=171/172
+  scenario 1 coefficient terms dense/runs/centered=45/60/60 changes lexicographic/centered=1/1
+  scenario 2 coefficient terms dense/runs/centered=75/68/60 changes lexicographic/centered=18/3
+  scenario 3 coefficient terms dense/runs/centered=73/76/2098 changes lexicographic/centered=63/50
+  scenario 4 coefficient terms dense/runs/centered=65579/4132/2098 changes lexicographic/centered=55/66
+  dense coefficient terms mean=16459.960 max=17337 run endpoints mean=0.000 binary-search comparisons mean=0.000 changes=1715807 max changes=196
+  runs coefficient terms mean=4178.983 max=4792 run endpoints mean=4178.983 binary-search comparisons mean=322.128 changes=1715807 max changes=196
+  centered coefficient terms mean=361.372 max=668 run endpoints mean=361.372 binary-search comparisons mean=332.393 changes=1708286 max changes=191
+  PASS all headers, coefficients, five boundary cases, full replay, identical lexicographic arrays
+radix=5 dense table bytes=393284 compressed table bytes=11394 coefficient runs=1803
+  scenario 0 coefficient terms dense/runs/centered=15829/4034/308 changes lexicographic/centered=83/91
+  scenario 1 coefficient terms dense/runs/centered=45/60/60 changes lexicographic/centered=1/1
+  scenario 2 coefficient terms dense/runs/centered=75/68/60 changes lexicographic/centered=14/3
+  scenario 3 coefficient terms dense/runs/centered=73/74/2034 changes lexicographic/centered=37/27
+  scenario 4 coefficient terms dense/runs/centered=65579/4004/2034 changes lexicographic/centered=33/38
+  dense coefficient terms mean=16459.960 max=17337 run endpoints mean=0.000 binary-search comparisons mean=0.000 changes=953334 max changes=102
+  runs coefficient terms mean=3773.857 max=4356 run endpoints mean=3773.857 binary-search comparisons mean=310.535 changes=953334 max changes=102
+  centered coefficient terms mean=361.372 max=668 run endpoints mean=361.372 binary-search comparisons mean=323.726 changes=951998 max changes=103
+  PASS all headers, coefficients, five boundary cases, full replay, identical lexicographic arrays

@@ -8,7 +8,7 @@
 #include <iostream>
 #include <limits>
 #include <numeric>
-#include <span>
+
 
 namespace hierarchy {
 constexpr unsigned HEIGHT=15;
@@ -16,7 +16,7 @@ static_assert(N==(1u<<HEIGHT));
 
 struct Record { U count, label; };
 struct Work {
-    W reads=0, changes=0, accesses=0;
+    W reads=0, changes=0, accesses=0, search=0, endpoints=0;
 };
 
 // A quint is represented by a byte in this simulator. The binary version
@@ -57,7 +57,13 @@ struct Level {
     std::vector<U> r;
 };
 
-template<U B,U S,U Q> struct Codec {
+#include "runs.hpp"
+
+template<U B,U S,U Q,int Mode=0> struct Codec {
+    // Mode 0 is the dense reference. Mode 1 preserves its ordering with
+    // compressed runs. Mode 2 starts each split search at the midpoint.
+    Compact compact;
+    U labels=0;
     using State=Store<B,S>;
     std::array<Level,HEIGHT+1> level;
     std::vector<U> prefix;
@@ -102,24 +108,29 @@ template<U B,U S,U Q> struct Codec {
         for(U i=0;i<Q;++i)header*=B;
         assert(prefix.back()<=header);
         table_bytes+=prefix.size()*sizeof(U);
+        labels=prefix.back();
+        if constexpr(Mode) table_bytes=compact.init(level,prefix);
     }
 
-    Record unpack(W x) const {
+    Record unpack(W x,Work& w) const {
+        if constexpr(Mode) return compact.unpack(x,w);
         assert(x<prefix.back());
         U k=U(std::upper_bound(prefix.begin(),prefix.end(),U(x))-prefix.begin())-1;
         return {k,U(x)-prefix[k]};
     }
-    W pack(Record x) const {
+    W pack(Record x,Work& w) const {
+        if constexpr(Mode) return compact.pack(x,w);
         assert(x.count<=N && x.label<level.back().r[x.count]);
         return prefix[x.count]+x.label;
     }
     U query(const State& mem,Work& w) const {
-        return unpack(mem.read(0,Q,w)).count;
+        return unpack(mem.read(0,Q,w),w).count;
     }
 
     // Child labels are ordered first by left count, then by left residual,
     // with the right residual changing fastest.
     W rank(U h,Record a,Record b,Work& w) const {
+        if constexpr(Mode) return compact.walk<Mode==2,true>(h,a.count+b.count,a,b,0,w);
         const auto& r=level[h-1].r;
         U k=a.count+b.count;
         U m=1u<<(h-1);
@@ -132,6 +143,11 @@ template<U B,U S,U Q> struct Codec {
         return x;
     }
     std::pair<Record,Record> split(U h,U k,W rank,Work& w) const {
+        if constexpr(Mode) {
+            Record a{},b{};
+            compact.walk<Mode==2,false>(h,k,a,b,rank,w);
+            return {a,b};
+        }
         const auto& r=level[h-1].r;
         U m=1u<<(h-1);
         U lower=k>m?k-m:0;
@@ -159,7 +175,7 @@ template<U B,U S,U Q> struct Codec {
         State mem{};
         Work w;
         Record top=encode(mem,Q,HEIGHT,values.data(),w);
-        mem.replace_field(0,Q,0,pack(top),w);
+        mem.replace_field(0,Q,0,pack(top,w),w);
         return mem;
     }
     void decode(const State& mem,U pos,U h,Record s,Byte* out,Work& w) const {
@@ -178,7 +194,7 @@ template<U B,U S,U Q> struct Codec {
     Initial inspect(const State& mem) const {
         Initial out{};
         Work w;
-        decode(mem,Q,HEIGHT,unpack(mem.read(0,Q,w)),out.data(),w);
+        decode(mem,Q,HEIGHT,unpack(mem.read(0,Q,w),w),out.data(),w);
         assert(w.reads==S);
         return out;
     }
@@ -203,8 +219,8 @@ template<U B,U S,U Q> struct Codec {
     Work put(State& mem,Edit e) const {
         Work w;
         W old=mem.read(0,Q,w);
-        Record s=edit(mem,Q,HEIGHT,unpack(old),e,w);
-        mem.replace_field(0,Q,old,pack(s),w);
+        Record s=edit(mem,Q,HEIGHT,unpack(old,w),e,w);
+        mem.replace_field(0,Q,old,pack(s,w),w);
         assert(w.reads==path+Q && w.changes<=w.reads);
         return w;
     }
@@ -214,7 +230,7 @@ template<U B,U S,U Q>
 void run(const Trace& tr,const Initial& original) {
     Codec<B,S,Q> c;
     std::cout<<"radix="<<B<<" mutable="<<S<<" query="<<Q<<" edit="<<c.path+Q
-             <<" header_labels="<<c.prefix.back()<<" simulator_store_bytes="<<sizeof(typename Codec<B,S,Q>::State)
+             <<" header_labels="<<c.labels<<" simulator_store_bytes="<<sizeof(typename Codec<B,S,Q>::State)
              <<" fixed_count_and_prefix_bytes="<<c.table_bytes<<'\n';
     for(Byte v:{Byte(0),Byte(7)}) {
         Initial raw{};
@@ -287,6 +303,9 @@ void run(const Trace& tr,const Initial& original) {
 
 } // namespace hierarchy
 
+#ifdef LOCALITY
+#include "compare.hpp"
+#endif
 int main() {
     Trace tr(1009,"frequent");
     assert(tr.signature==0x0c4647b8b9443ec2ULL && tr.answers.size()==OPS);
@@ -294,6 +313,11 @@ int main() {
     std::ifstream src("disruption.raw",std::ios::binary);
     src.read(reinterpret_cast<char*>(original.data()),N);
     assert(src.gcount()==N && original[N/2]==6);
+#ifdef LOCALITY
+    hierarchy::compare<2,98305,16>(tr,original);
+    hierarchy::compare<5,42338,7>(tr,original);
+#else
     hierarchy::run<2,98305,16>(tr,original);
     hierarchy::run<5,42338,7>(tr,original);
+#endif
 }
