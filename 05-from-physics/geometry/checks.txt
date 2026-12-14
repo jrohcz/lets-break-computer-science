@@ -1,0 +1,7 @@
+integer checks: full phase tensor through n=4; cut orthogonality through n=7
+fixed-seed demonstration: direct and projected intersections agree
+layout,cut_bound,shortest_tree,two_sources_to_third
+line-output-at-end,32768.0000,32768.0000,49152.0000
+line-output-in-middle,32768.0000,32768.0000,32768.0000
+equilateral,49152.0000,56755.8409,65536.0000
+right,55938.4750,63302.9150,79108.9500

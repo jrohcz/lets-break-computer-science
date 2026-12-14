@@ -1,0 +1,9 @@
+All subsets, counts and integer tolerances through n=12 agree with direct enumeration.
+n,sample,tolerance,worst_k,upper_error_percent,meets_1_percent
+32768,10000,327,16403,1.696940935,False
+32768,11000,327,16431,1.040901498,False
+32768,11264,327,16394,0.917647892,True
+32768,12000,327,16397,0.613362399,True
+32768,675,1638,16396,0.913138122,True
+32768,704,1638,16393,0.762698476,True
+32768,768,1638,16401,0.548661647,True
