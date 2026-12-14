@@ -1,0 +1,5 @@
+all 512 worlds, 4608 directed bit flips; (data, counter) -> frequency
+[((1, 0), 2144), ((1, 1), 672), ((2, 0), 1312), ((2, 1), 480)]
+all codewords unique; worst data changes=2; worst including Gray count=3
+frequent 1009 PASS queries=65536 cells=43691+7 edit_probes=320178 changes=54077 per_effective=1.646430
+including counter, distribution of net changes [(0, 32691), (1, 15090), (2, 14278), (3, 3477)]

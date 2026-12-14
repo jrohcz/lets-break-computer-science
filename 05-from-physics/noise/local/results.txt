@@ -1,0 +1,3 @@
+Observer: cells=42338+7 queries=65536 edit_probes=9625843 max_probes=153 changes=1960958 max_changes=133 per_effective=59.703395
+Tree: cells=42338+7 queries=65536 edit_probes=1993539 max_probes=37 changes=269682 max_changes=30 per_effective=8.210747
+Pairs: cells=49152+7 queries=65536 edit_probes=189109 max_probes=9 changes=41136 max_changes=2 per_effective=1.252428

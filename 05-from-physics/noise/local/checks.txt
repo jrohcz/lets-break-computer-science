@@ -1,0 +1,7 @@
+pruned solver matches unpruned recurrence at group sizes 1..12
+Tree 2025 flip / repeat / reverse sequences correct
+Pairs 2025 flip / repeat / reverse sequences correct
+Marker 2025 flip / repeat / reverse sequences correct
+all 512 worlds, 4608 directed bit flips; (data, counter) -> frequency
+[((1, 0), 2144), ((1, 1), 672), ((2, 0), 1312), ((2, 1), 480)]
+all codewords unique; worst data changes=2; worst including Gray count=3

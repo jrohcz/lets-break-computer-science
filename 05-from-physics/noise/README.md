@@ -66,3 +66,5 @@ Run with Python 3 and a C++20 compiler for the common trace generator.
     python3 -B certificate.py
 
 [What changes if occasional errors are allowed?](RELIABILITY.md) Equal per-position noise can lead to radically different whole-snapshot reliability under different joint distributions.
+
+[Follow-up: keep exactly the same data capacity and reduce the changed positions per effective edit from 59.70 to 8.21](local/README.md). A four-position marker code trades some density for a worst case of two changes in the data plus at most one in the counter.
