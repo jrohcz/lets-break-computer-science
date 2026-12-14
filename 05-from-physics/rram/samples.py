@@ -36,7 +36,7 @@ def extract(chip,path=None):
     print(f'chip={chip} sha256={hashlib.sha256(raw).hexdigest()}')
     print(f'records={len(seconds)} groups={len(groups)} time_range={min(seconds):.6f}..{max(seconds):.6f} s')
     print('addresses',len({a for _,a in groups}),'readouts per group',sorted({len(g) for g in groups.values()}))
-    lines=['tmin,address,after_relax_in_repeat_order']
+    lines=['tmin,address,after_relax_in_i_order']
     for (lo,address),values in sorted(groups.items()):
         # One byte per read, printed in hex to keep the repository diffable.
         data=bytes(values[i] for i in sorted(values))

@@ -1,6 +1,6 @@
 # Does an observer have to identify the stored symbol first?
 
-Use the one-second measurements released by Wei et al. for [PBA, ICCAD 2023](https://doi.org/10.1109/ICCAD57390.2023.10323967). The [fixed source revision](https://github.com/Anjiang-Wei/PBA/tree/966a64cbe8f2d67c67e1cf6112df1777ececc832) includes two physical Ember chips. The measurements belong to the authors. We use the raw after_relax index. These are already quantized readings. No Gaussian fit, simulated perturbation or assumption of independent repetitions is needed for the observed scores.
+Use the one-second measurements released by Wei et al. for [PBA, ICCAD 2023](https://doi.org/10.1109/ICCAD57390.2023.10323967). The [fixed source revision](https://github.com/Anjiang-Wei/PBA/tree/966a64cbe8f2d67c67e1cf6112df1777ececc832) includes two physical Ember chips. The measurements belong to the authors. We use the raw after_relax index. These are already quantized readings. No Gaussian fit, simulated perturbation or assumption of independent positions is needed for the observed scores.
 
 Use chip 1 only for design. Freeze the window choices, read decisions, labelings and code before retrieving the raw observations from chip 2. Compare on chip 2 without recalibration. The test is a public-data transfer check across two particular devices. It does not characterize a population of devices. Do not equate exact training optimization and guaranteed exact recovery.
 
@@ -15,10 +15,14 @@ One cell represents the local state of one person. Answer whether the person qua
 
 **Predictions.** More local distinctions will expose confusion on the second chip. Direct decisions cannot hurt the mean training loss relative to decoding a whole symbol first for the same labeling and empirical prior. The testable bet is that the best direct design will strictly improve on the best maximum-likelihood symbol design on chip 2. Equal or higher loss falsifies this bet. Score actual errors and report misses, including when a conventional rule wins.
 
-A conditional rate is a fraction within a particular target window. Macro averages weight windows equally. Retain the address of every group of repeats. Report how many affected addresses produced errors. No extrapolation to 32,768 independent devices or confidence interval treating repeated reads as independent.
+A conditional rate is a fraction within a particular target window. Macro averages weight windows equally. Retain the address of every group of readings. Report how many affected addresses produced errors. No extrapolation to 32,768 independent devices or confidence interval treating positions in one address as independent.
 
 ## Training observation and an additional stress test
 
 Training has now run on chip 1 only. The three exhaustive searches selected the same labeling. Its direct and maximum-likelihood answers coincide on **every possible index**, including gaps. Our strictly-better prediction has therefore already failed for this design. We retain the planned comparison on chip 2 and expect exactly equal results by identity.
 
 A further question suggested by this tie is whether any advantage is possible when the stored levels overlap more. Before opening chip 2, add a separate stress test using *all* 53 spans of eight consecutive write-window starts from the same raw data. Keep reflected Gray labels fixed. The same maximum-likelihood and direct decision rule applies, trained exclusively on chip 1. For an unseen read use the closest programmed center, resolving ties toward the higher interval. Report all spans and equal weighting of spans, questions and symbols. Spans overlap and are not independent replications. These spans deliberately give up the optimized write levels. This secondary test cannot rescue the original prediction.
+
+## Source clarification before the transfer check
+
+The [authors' extraction script](https://github.com/Anjiang-Wei/PBA/blob/966a64cbe8f2d67c67e1cf6112df1777ececc832/analysis/get_retention.py) explodes a vector from the reader and sets i to its position modulo 16. The measurement nearest one second is selected for each (address, i). The initial description of the group as repeated reads was incorrect. We renamed the CSV heading to refer to the index i. No numeric data, scoring code, split, chosen settings or predictions changed. The raw output is an index assembled by the chip's [superread routine](https://github.com/Anjiang-Wei/PBA/blob/966a64cbe8f2d67c67e1cf6112df1777ececc832/ember.py), which itself uses multiple read settings.
