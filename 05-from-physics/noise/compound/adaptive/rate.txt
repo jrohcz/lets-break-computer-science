@@ -1,0 +1,10 @@
+All observed indices covered. Two ambiguous primary readouts: {10: (0, 1), 42: (2, 3)}
+Both force device 1. Its six fallback sets are disjoint.
+At either parity, the three final labels are disjoint across both devices.
+digits 1 messages 18 positions 2 reads 2 distinct routes by message and device 48
+digits 2 messages 108 positions 4 reads 3 distinct routes by message and device 360
+digits 3 messages 648 positions 6 reads 4 distinct routes by message and device 2592
+digits 4 messages 3888 positions 8 reads 5 distinct routes by message and device 18144
+digits 5 messages 23328 positions 10 reads 6 distinct routes by message and device 124416
+digits 6 messages 139968 positions 12 reads 7 distinct routes by message and device 839808
+PASS additional route checks through 1000 digits

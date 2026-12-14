@@ -32,3 +32,5 @@ Induct on d. A branch with at most one surviving message needs no more reads. Ev
 The result assumes that every possible read is among the recorded indices of the actual device at that target. The original measurements are finite, quantized, and couple address to target. A single additional index could invalidate a branch. No hardware was reprogrammed. Query count alone says nothing about read latency, decoding work, update cost or energy.
 
 [Search and explicit static layout](BUILD.md). A first address-sharing implementation reduces the upper bound from 1,178,420,166 positions to 112,645. There is still a severe cost for saving a single query probe.
+
+[Simple construction for arbitrary lengths](RATE.md). With q adaptive probes and 2q−2 positions one can always carry half of 6^q messages. This gives the full known-device rate of log₂ 6 bits per probe asymptotically.
