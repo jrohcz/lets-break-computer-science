@@ -1,0 +1,7 @@
+zero tuples through n=6: mixed positive witness for every pair, 298389 pairs
+n = 1 certificate in open interval 1.5073933033 1.5073933863
+n = 32768 certificate in open interval 49394.2637623754 49394.2664818252
+segment endpoints on triangular lattice: 52650 pairs
+circle/sector seams: 9018 two-sided tests, including disk contacts
+random long and short links: 20000
+PASS

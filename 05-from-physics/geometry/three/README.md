@@ -78,3 +78,9 @@ No randomization of the computing machine was needed. Randomness only constructs
 The output being zero can be witnessed by a different missing input at each coordinate. A pairwise rank bound hides those three choices. Point-to-point messages must simultaneously support the partitions into two and three groups. The geometry above spends a small fraction of each link length on this extra constraint, without assuming the computer has any particular instruction set. The result shows why directly identifying a geometric tensor cost with a realizable classical communication protocol can be misleading.
 
 The technique uses established ideas. See [Chattopadhyay, Radhakrishnan and Rudra on topology and communication](https://eccc.weizmann.ac.il/report/2014/074/) and [Călinescu, Karloff and Rabani on simplex embeddings and multiway cut](https://www.cs.huji.ac.il/w~yrabani/Papers/CalinescuKR-JCSS-revised.pdf). The specific derivation above is self-contained. No priority claim is made.
+
+## Checks
+
+    python3 -B check.py
+
+[Checker](check.py) · [Output](checked.txt). The numerical enclosure uses integer squaring for √3 and the bit length of 3 raised to 2²⁰ for log₂ 3. The displayed decimal approximations of the endpoints are rounded. The other tests look for counterexamples to the geometric construction. They evaluate the actual probability of separation by integrating six permutations, test disk seams and tangencies, and check all pairs of distinct witnesses for up to six coordinates. Floating-point samples supplement the proof.
