@@ -1,0 +1,2 @@
+radix=2 k=24 needs 65612 labels (too many); k=25 fits 65446/65536 labels; storage=98305, query=16, edit=324
+radix=5 k=8 needs 161823 labels (too many); k=9 fits 62828/78125 labels; storage=42338, query=7, edit=112

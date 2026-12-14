@@ -1,0 +1,9 @@
+central input sha256 7c544340cee815d20a55130e16fefdbe26a79eaf616aac87afb0b3003628bc48
+radix=2 mutable=98305 query=16 edit=324 header_labels=65446 simulator_store_bytes=12289 fixed_count_and_prefix_bytes=393284
+  same central edit 6 -> 7: changed=171 fixed_table_terms=15829
+  frequent 1009 PASS queries=65536 unchanged=32691 changes=1715807 max=196 mean_per_effective=52.23952
+  counted immutable table terms per edit, mean=16459.95975 maximum=17337
+radix=5 mutable=42338 query=7 edit=112 header_labels=62828 simulator_store_bytes=42338 fixed_count_and_prefix_bytes=393284
+  same central edit 6 -> 7: changed=83 fixed_table_terms=15829
+  frequent 1009 PASS queries=65536 unchanged=32691 changes=953334 max=102 mean_per_effective=29.02524
+  counted immutable table terms per edit, mean=16459.95975 maximum=17337
