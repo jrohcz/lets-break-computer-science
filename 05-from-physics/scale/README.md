@@ -26,3 +26,5 @@ Use a little-endian Linux host with GCC, Python 3 and taskset. A complete run ne
 The separate smoke test uses 96 combinations across eight sizes and another seed. The measured candidate set, thresholds and seeds were fixed before measurement. Timing on another day or processor can differ substantially.
 
 [Follow-up](pages/README.md) separates changing the number of aligned 64-byte chunks from changing the number of 4 KiB regions. Two variants share exactly the same set of regions.
+
+[Online test](online/README.md) keeps the original addresses and charges the service for learning a rule, moving the records and putting them back. A long structured stream was 5.64 times faster. The corresponding short stream took 2.14 times as long.

@@ -1,0 +1,10 @@
+PASS all raw rows match the completion log, 63 workloads and 3009871872 timed replies
+Post hoc sensitivity to within-round order on the longest traces
+Learn/direct median [pairs], learn before direct, learn after direct
+adjacent 0.6753 [11] 1.1117 [16]
+columns 0.2473 [10] 0.2965 [17]
+linear 0.1781 [12] 0.1741 [15]
+exceptions 0.6713 [14] 0.3755 [13]
+switch 0.1816 [9] 0.2669 [18]
+random 0.9074 [16] 1.3013 [11]
+uniform 0.9390 [13] 1.0885 [14]
