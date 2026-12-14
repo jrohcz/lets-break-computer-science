@@ -1,0 +1,33 @@
+n=2 distinct=4 no-pair=3 commands=16
+n=4 distinct=16 no-pair=8 commands=128
+n=8 distinct=256 no-pair=55 commands=4096
+n=16 distinct=65536 no-pair=2584 commands=0
+no-pair F(n+2) bits 22750 odd True
+prefix labels unrestricted 65501 of 65536
+one short at uniform keep=29, labels 65537
+size private prefix_labels summaries rectangles
+32768 43 65536 32768 131070
+16384 29 537131311 32768 65534
+8192 29 536984750 16384 32766
+4096 29 536919663 8192 16382
+2048 29 536891213 4096 8190
+1024 29 536879038 2048 4094
+512 29 536873971 1024 2046
+256 29 536871945 512 1022
+128 31 536871187 256 510
+64 28 1073741921 128 254
+32 3 536870915 64 126
+16 0 65536 32 62
+8 0 256 16 30
+4 0 16 8 12
+2 0 4 4 4
+1 0 2 2 0
+fixed entries: 98302 summaries 262102 rectangles
+empty commands 9 peak changes 25 final answer 0
+full commands 6 peak changes 127 final answer 0
+alternating commands 128 peak changes 44 final answer -1
+alternating absence with every start 65534 commands, peak changes 39
+random 1/2 free, commands=65536 effective=32916 distinct_answers=2 net=330926 peak=147 mean_per_effective=10.054
+  final sha256 4d88ebf4324bc0904f3a65efce11297a6c286960745bc0586ed385b9d1c79dc2
+random 1/128 free, commands=65536 effective=1067 distinct_answers=9 net=12064 peak=46 mean_per_effective=11.306
+  final sha256 38adbe68ce668fd4414558b32e435b981ad5cab6d9c84c0c11be0508317e0448

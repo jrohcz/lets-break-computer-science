@@ -10,6 +10,7 @@ This is a research notebook. The initial hypothesis is a question, not a conclus
 - [Noisy observations from two real RRAM chips](rram/README.md)
 - [Exact alphabets from observations and a working base-five observer](noise/README.md)
 - [A one-bit redundancy scheme with updates on a single path](path/README.md)
+- [Order-sensitive calendar with one extra mutable bit](free-window/README.md)
 - [Earlier controls](controls/README.md)
 - [Live calendar with two interrupt sources in 512 bytes](live-calendar/README.md)
 - [Geometry, communication and two different errors](geometry/README.md)

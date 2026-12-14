@@ -1,0 +1,13 @@
+uniform 29              labels=65537/65536 edit=323
+uniform 30              labels=65523/65536 edit=333
+29 except at 32         labels=65537/65536 edit=324
+29 except at 64         labels=65536/65536 edit=324
+29 except at 128        labels=65536/65536 edit=324
+29 except at 256        labels=65536/65536 edit=324
+29 except at 512        labels=65536/65536 edit=324
+29 except at 1024       labels=65536/65536 edit=324
+29 except at 2048       labels=65536/65536 edit=324
+29 except at 4096       labels=65536/65536 edit=324
+29 except at 8192       labels=65536/65536 edit=324
+29 except at 16384      labels=65537/65536 edit=324
+29 except 32 at 16384   labels=65536/65536 edit=326
