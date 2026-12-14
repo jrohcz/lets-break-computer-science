@@ -1,0 +1,19 @@
+ahead 1 unsat 1 0.045 None
+ahead 2 proved 1 0.173 [['sub', 1, 2], ['slt', 0, 3]]
+mid 1 unsat 0 0.018 None
+mid 2 unsat 0 0.09 None
+mid 3 unsat 0 0.345 None
+mid 4 proved 0 0.746 [['and', 1, 2], ['xor', 1, 2], ['srli:1', 4, 0], ['add', 3, 5]]
+busy 1 unsat 0 0.021 None
+busy 2 unsat 0 0.085 None
+busy 3 proved 0 0.371 [['addi:1', 1, 0], ['or', 1, 2], ['sub', 3, 2]]
+clip 1 unsat 0 0.019 None
+clip 2 unsat 0 0.093 None
+clip 3 unsat 0 0.269 None
+clip 4 proved 0 0.953 [['sltiu:255', 1, 0], ['addi:-1', 2, 0], ['or', 1, 3], ['andi:255', 4, 0]]
+crc 1 unsat 0 0.013 None
+crc 2 unsat 0 0.038 None
+crc 3 unsat 0 0.093 None
+crc 4 unsat 0 0.266 None
+crc 5 proved 0 0.239 [['srli:1', 1, 0], ['andi:1', 1, 0], ['sub', 0, 3], ['andi:140', 4, 0], ['xor', 2, 5]]
+broad crc depth 4, 2 s: ('unknown', 0, None)

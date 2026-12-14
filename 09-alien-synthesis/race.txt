@@ -1,0 +1,32 @@
+ahead SMT 8 sub a2, a0, a1; slt a0, zero, a2
+ahead O3 24 xor a2, a0, a1; sltu a2, zero, a2; sub a0, a0, a1; slti a0, a0, 0; xori a0, a0, 1; and a0, a2, a0
+ahead signed_delta 8 sub a0, a0, a1; slt a0, zero, a0
+mid SMT 16 and a2, a0, a1; xor a3, a0, a1; srli a4, a3, 1; add a0, a2, a4
+mid O3 24 srli a2, a0, 1; srli a3, a1, 1; add a2, a3, a2; and a0, a0, a1; andi a0, a0, 1; add a0, a2, a0
+mid wide 16 and a2, a1, a0; xor a0, a1, a0; srli a0, a0, 1; add a0, a2, a0
+busy SMT 12 addi a2, a0, 1; or a3, a0, a2; sub a0, a3, a2
+busy O3 16 xori a1, a0, -1; addi a0, a0, 1; and a0, a0, a1; addi a0, a0, -1
+busy prefix 12 addi a1, zero, -2; sub a1, a1, a0; and a0, a1, a0
+clip SMT 16 sltiu a2, a0, 255; addi a3, a2, -1; or a4, a0, a3; andi a0, a4, 255
+clip O3 12 addi a1, zero, 255; bltu a0, a1, 0xc; addi a0, zero, 255
+crc SMT 20 srli a2, a0, 1; andi a3, a0, 1; sub a4, zero, a3; andi a5, a4, 140; xor a0, a2, a5
+crc O3 20 srli a1, a0, 1; slli a0, a0, 31; srai a0, a0, 31; andi a0, a0, 140; xor a0, a0, a1
+clock estimate MHz 160.034; initial count 296
+case variant input_pair cycles_1 cycles_1001 slope
+empty loop (7, 5) [50, 50, 50] [6050, 6050, 6050] 6.0
+ahead SMT (7, 5) [52, 52, 52] [8052, 8052, 8052] 8.0
+ahead O3 (7, 5) [56, 56, 56] [12056, 12056, 12056] 12.0
+ahead signed_delta (7, 5) [52, 52, 52] [8052, 8052, 8052] 8.0
+mid SMT (7, 5) [54, 54, 54] [10054, 10054, 10054] 10.0
+mid O3 (7, 5) [56, 56, 56] [12056, 12056, 12056] 12.0
+mid wide (7, 5) [54, 54, 54] [10054, 10054, 10054] 10.0
+busy SMT (7, 5) [53, 53, 53] [9053, 9053, 9053] 9.0
+busy O3 (7, 5) [54, 54, 54] [10054, 10054, 10054] 10.0
+busy prefix (7, 5) [53, 53, 53] [9053, 9053, 9053] 9.0
+clip SMT (7, 5) [54, 54, 54] [10054, 10054, 10054] 10.0
+clip SMT (256, 257) [54, 54, 54] [10054, 10054, 10054] 10.0
+clip O3 (7, 5) [54, 54, 54] [10054, 10054, 10054] 10.0
+clip O3 (256, 257) [53, 53, 53] [9053, 9053, 9053] 9.0
+crc SMT (7, 5) [55, 55, 55] [11055, 11055, 11055] 11.0
+crc O3 (7, 5) [55, 55, 55] [11055, 11055, 11055] 11.0
+final count 602
