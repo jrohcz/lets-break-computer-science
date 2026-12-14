@@ -1,6 +1,10 @@
 // The runner extracts the frozen experiment up to (but excluding) main.
 #include "trace.hpp"
 #include <cassert>
+#ifndef PEOPLE_PER_GROUP
+#define PEOPLE_PER_GROUP 2
+#endif
+constexpr unsigned CLEAR=N/PEOPLE_PER_GROUP;
 
 // Independent of the RTL. Recompute the entire AND and population count
 // after every transaction. All outputs below describe the post-edge state.
@@ -15,7 +19,7 @@ struct Stimulus {
         bool show=false;
         if(reset) {
             ++resets;
-            remaining=N/2;
+            remaining=CLEAR;
             pending=false;
             total=reply=0;
             for(auto& bits:inputs)bits.reset();
@@ -41,7 +45,7 @@ struct Stimulus {
     void blank(){ step(false,false,N-1,7,true); }
     void start(){
         step(true,true,N-1,7,true);
-        for(unsigned j=0;j<N/2;++j)step(false,true,N-1,7,true);
+        for(unsigned j=0;j<CLEAR;++j)step(false,true,N-1,7,true);
     }
     void put(unsigned id, unsigned mask, bool value) {
         step(false,true,id,mask,value);
@@ -67,6 +71,12 @@ struct Stimulus {
 int main() {
     Stimulus d;
     d.start();
+#ifdef SWEEP
+    // A one-hot, idempotent assignment at every address. No forwarded writes.
+    for(unsigned i=0;i<N;++i)d.put(i,1,0);
+    d.blank();
+    assert(d.total==0);
+#endif
     d.put(0,1,1); d.put(0,2,1); d.put(0,4,1); d.read(); d.blank();
     assert(d.total==1);
     // Deliberately address the other half of the same word.

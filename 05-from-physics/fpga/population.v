@@ -14,9 +14,14 @@ module population #(
     localparam DEPTH = 1 << AW;
     // Two 3-bit people share a 6-bit word. iCE40 2048x2 banks pack these
     // bits without the unused fourth bit of a naive 3-bit-wide bank.
+`ifndef LOCAL_READS
     reg [5:0] store [0:DEPTH-1];
+    reg [5:0] from_ram;
+`else
+    wire [5:0] from_ram;
+`endif
     reg [AW-1:0] clear_addr;
-    reg [5:0] from_ram, forwarded;
+    reg [5:0] forwarded;
     reg pending, bypass, lane, set_bit;
     reg [2:0] select_bits;
     reg [AW-1:0] previous;
@@ -39,10 +44,28 @@ module population #(
     wire [AW-1:0] dst = clearing ? clear_addr : previous;
     wire [5:0] data = clearing ? 6'd0 : new_pair;
 
+`ifdef LOCAL_READS
+    // Select before reading. Each bank returns a pair of people.
+    wire [5:0] heads [0:7];
+    genvar b;
+    generate for (b=0; b<8; b=b+1) begin: bank
+        reg [5:0] store [0:DEPTH/8-1];
+        reg [5:0] out;
+        always @(posedge clk) begin
+            if (fetch && !conflict && incoming[AW-1:AW-3]==b)
+                out <= store[incoming[AW-4:0]];
+            if ((clearing || write_cell) && dst[AW-1:AW-3]==b)
+                store[dst[AW-4:0]] <= data;
+        end
+        assign heads[b] = out;
+    end endgenerate
+    assign from_ram = heads[previous[AW-1:AW-3]];
+`else
     always @(posedge clk) begin
         if (fetch && !conflict) from_ram <= store[incoming];
         if (clearing || write_cell) store[dst] <= data;
     end
+`endif
 
     always @(posedge clk) begin
         if (reset) begin

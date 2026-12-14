@@ -29,10 +29,11 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def vectors():
+def vectors(*,width=None):
     # Keep exactly the same stream generator as the VM benchmark.
     Path('trace.hpp').write_text((MACHINE/'experiment.cpp').read_text().split('int main(')[0])
     run(['g++', '-std=c++20', '-Wall', '-Wextra', '-Werror', '-pedantic', '-O3',
+         *([] if width is None else [f'-DPEOPLE_PER_GROUP={width}', '-DSWEEP']),
          '-I.', str(HERE/'generate.cpp'), '-o', 'gen'])
     with open('stimulus.hex', 'w') as f:
         summary = sp.run(['./gen'], text=True, stdout=f, stderr=sp.PIPE, check=True).stderr
@@ -67,7 +68,7 @@ def simulate(source, cycles, *, bad=False, gates=False):
     return out
 
 
-def synth():
+def synth(width=2):
     run(['yosys','-p','read_verilog population.v; synth_ice40 -top population '
          '-json net.json; write_verilog -noattr gates.v'])
     m = json.loads(Path('net.json').read_text())['modules']['population']
@@ -78,7 +79,7 @@ def synth():
     assert len(ram) == 24
     for c in ram.values():
         assert c['type']=='SB_RAM40_4K'
-        assert all(int(c['parameters'][field], 2)==3 for field in ('READ_MODE','WRITE_MODE'))
+        assert all(int(c['parameters'][field], 2)==5-width.bit_length() for field in ('READ_MODE','WRITE_MODE'))
         assert c['connections']['RCLK'] == c['connections']['WCLK'] == m['ports']['clk']['bits']
     for port in ['RCLKE','WCLKE']:
         groups=Counter(tuple(c['connections'][port]) for c in ram.values())
@@ -121,11 +122,14 @@ def route():
         print('temporary configuration sha256',sha('placed.bin'))
 
 
-def experiment():
+def experiment(variant):
     for cmd in [['g++','--version'],['iverilog','-V'],['yosys','-V'],
                 ['z3','-version'],['nextpnr-ice40','--version']]:
         print(run(cmd).strip().splitlines()[0])
+    print('variant',variant)
     code = (HERE/'population.v').read_text()
+    if variant == 'banked':
+        code='`define LOCAL_READS\n'+code
     print('population.v sha256',sha(HERE/'population.v'))
     check(code)
     check(mutate(code),mutant=True)
@@ -144,10 +148,13 @@ def experiment():
 if __name__ == '__main__':
     if not __debug__:
         sys.exit('Run without -O')
+    variant=sys.argv[1] if len(sys.argv)>1 else 'flat'
+    if variant not in ('flat', 'banked') or len(sys.argv)>2:
+        sys.exit('usage: python3 run.py [flat|banked]')
     before=Path.cwd()
     with tempfile.TemporaryDirectory() as work:
         os.chdir(work)
         try:
-            experiment()
+            experiment(variant)
         finally:
             os.chdir(before)

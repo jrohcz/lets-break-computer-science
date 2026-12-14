@@ -7,7 +7,7 @@
 (assert (|population_h| t))
 (assert (|population_t| s t))
 (define-fun word ((x |population_s|) (a (_ BitVec 14))) (_ BitVec 6)
-    (select (|population_m store| x) a))
+    MEMORY_VIEW)
 (define-fun fresh ((x |population_s|)) Bool
     (and (not (|population_n pending| x)) (not (|population_n result_valid| x))
          (not (|population_n bypass| x)) (= #x0000 (|population_n count| x))))

@@ -25,6 +25,18 @@ WITNESSES = [
 ]
 
 
+def memory_view(design):
+    """Recover one logical 6-bit word from one flat or eight bank arrays."""
+    if '|population_m store|' in design:
+        return '(select (|population_m store| x) a)'
+    branches = [f'(select (|population_m bank[{j}].store| x) ((_ extract 10 0) a))'
+                for j in range(8)]
+    expr = branches[-1]
+    for j in reversed(range(7)):
+        expr = f'(ite (= ((_ extract 13 11) a) #b{j:03b}) {branches[j]} {expr})'
+    return expr
+
+
 def check(source, *, mutant=False):
     with tempfile.TemporaryDirectory() as work:
         path = Path(work)
@@ -33,7 +45,8 @@ def check(source, *, mutant=False):
                 'read_verilog population.v; prep -top population; memory -nomap; '
                 'dffunmap; write_smt2 -wires design.smt2'], cwd=path, check=True)
         design = (path/'design.smt2').read_text()
-    script = design + '\n' + (HERE/'invariant.smt2').read_text()
+    spec = (HERE / 'invariant.smt2').read_text()
+    script = design + '\n' + spec.replace('MEMORY_VIEW', memory_view(design))
     questions = WITNESSES + [f'(and {pre} (not {post}))' for pre, post in OBLIGATIONS]
     for q in questions:
         script += f'\n(push 1)\n(assert {q})\n(check-sat)\n(pop 1)\n'
@@ -64,5 +77,8 @@ if __name__ == '__main__':
     if not __debug__:
         sys.exit('Run without -O')
     rtl = (HERE/'population.v').read_text()
-    check(rtl)
-    check(mutate(rtl), mutant=True)
+    for preamble in ('', '`define LOCAL_READS\n'):
+        code = preamble + rtl
+        print('banked' if preamble else 'flat')
+        check(code)
+        check(mutate(code), mutant=True)
