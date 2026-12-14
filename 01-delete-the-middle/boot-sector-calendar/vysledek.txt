@@ -1,0 +1,10 @@
+OK  1 440 startů, jeden pro každou minutu. Text VGA a čas alarmu souhlasí.
+09:00   TED      09:00-09:30   Porada                      budík 09:30
+09:30   PRISTE   13:15-14:00   Obed s Evou                 budík 13:15
+13:15   TED      13:15-14:00   Obed s Evou                 budík 14:00
+14:00   PRISTE   16:40-17:00   Telefonat s Janem           budík 16:40
+16:40   TED      16:40-17:00   Telefonat s Janem           budík 17:00
+17:00   PRISTE   09:00-09:30   Porada                      budík 09:00
+09:00   TED      09:00-09:30   Porada                      budík 09:30
+OK  Navazující přerušení včetně dalšího dne.
+OK  Přechod přes začátek schůzky během zápisu alarmu.

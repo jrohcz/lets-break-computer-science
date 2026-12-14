@@ -1,0 +1,4 @@
+/.venv/
+/__pycache__/
+/hodiny.o
+/tabulka.inc

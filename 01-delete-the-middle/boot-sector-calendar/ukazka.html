@@ -1,0 +1,49 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Schůzky v 512 bajtech</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#192f33;font-family:system-ui,sans-serif}
+main{width:min(720px,94%);margin:clamp(15px,4vw,48px) auto;padding:10px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header,small,.tag{font:600 12px monospace;letter-spacing:1.3px;text-transform:uppercase}
+h1{font-size:clamp(27px,6.6vw,50px);line-height:1.05;letter-spacing:-.05em;margin:19px 0}
+section{padding:clamp(14px,4vw,27px);border:1px solid #d5dad3;border-radius:20px;background:#fff}
+#clock{font:600 clamp(34px,8vw,56px) monospace;letter-spacing:-2px}button{font:600 14px system-ui;color:white;background:#12675b;border:0;border-radius:10px;cursor:pointer;padding:12px 14px}button:hover{background:#0b4e45}
+input{width:100%;margin:18px 0 2px;accent-color:#14766b;cursor:pointer}.track{position:relative;height:7px;background:#e6ebe7;margin:0 7px}.track b{position:absolute;height:100%;background:#df783e}
+.ticks{font:12px monospace;margin:7px 0 22px;color:#516562}.vga{background:#132f43;border-radius:12px;color:#f8fafc;padding:18px 12px;text-align:center}.vga small{color:#a6cad7;font-size:10px}
+#display{font:600 clamp(12px,3.55vw,22px) monospace;margin:13px 0 7px;line-height:1.6;overflow-wrap:break-word}
+.status{margin-top:16px;flex-wrap:wrap;font-size:14px}.status strong{color:#12675b}.status span{font-variant-numeric:tabular-nums}
+h2{font-size:19px;letter-spacing:-.04em;margin:23px 0 10px}.grid{display:grid;grid-template-columns:repeat(32,1fr);gap:2px}.grid i{height:clamp(5px,1.35vw,10px);border-radius:1px}.key{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:13px;margin:12px 0}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}p{font-size:14px;line-height:1.55;color:#425b5f}footer{border-top:1px solid #d5dad3;font-size:12px;color:#516562;line-height:1.55;padding:13px 0}
+</style>
+<main><header><span>PC · x86 / 16 bitů</span><span>01 sektor</span></header>
+<h1>Schůzky v 512 bajtech</h1>
+<section><div class="row"><output id="clock" for="slider"></output><button id="next">Další probuzení →</button></div>
+<input type="range" min="0" max="1439" value="711" id="slider" aria-label="Minuta dne"><div class="track" id="track"></div>
+<div class="row ticks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+<div class="vga"><small>Řádek z paměti VGA</small><div id="display" aria-live="polite"></div></div>
+<div class="row status"><strong>● Procesor čeká (HLT)</strong><span>Budík <b id="alarm"></b></span></div>
+</section>
+<h2>Jeden obdélník představuje jeden bajt</h2>
+<div class="grid" id="grid" aria-hidden="true"></div><div class="key" id="key"></div>
+<p>Posuň čas nebo přeskoč na další probuzení. Oranžově svítí právě vybraný záznam a text. V rozvrhu jsou tři schůzky, takže se obrazovka za den změní šestkrát. Mezi změnami zůstává řádek v obrazové paměti.</p>
+<footer>Interaktivní průvodce čte tabulku přímo z vložených 512 bajtů. Prohlížeč zde nesimuluje procesor. Samotné instrukce byly samostatně otestovány v emulátoru Unicorn s modelovanými hodinami a přerušením. Rozvrh se každý den opakuje.</footer></main>
+<script>
+const bytes=Uint8Array.from(atob('+uoGfAAAMcCO0LwAfI7Y/McGwAG8fKPCAbD75iGw/uahuAC4jsAx/7ggF7nQB/OrsAvmcLAi5nGwDOZw5HGwAeZwMMDmcfroTQCJ1b7JfK05wnINg8YCgf7hfHLyvsl8rYnDsAPmcIjY5nGwBeZwiPjmca2Jxr+gB7kwALggH/Orv6AHrITAdAOr6/joCAA56nWz+/Trr7AK5nDkcaiAdfawAuZw5HGIwrAE5nDkcYjGsArmcORxqIB13MOwDOZw5HGwIOag5iDPAAnhfDAJ/3wVEx19ABRAfUAWY30AF4x9UFJJU1RFICAgMDk6MDAtMDk6MzAgICBQb3JhZGEAVEVEICAgICAgMDk6MDAtMDk6MzAgICBQb3JhZGEAUFJJU1RFICAgMTM6MTUtMTQ6MDAgICBPYmVkIHMgRXZvdQBURUQgICAgICAxMzoxNS0xNDowMCAgIE9iZWQgcyBFdm91AFBSSVNURSAgIDE2OjQwLTE3OjAwICAgVGVsZWZvbmF0IHMgSmFuZW0AVEVEICAgICAgMTY6NDAtMTc6MDAgICBUZWxlZm9uYXQgcyBKYW5lbQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVao='),c=>c.charCodeAt(0)), el=id=>document.getElementById(id);
+const word=i=>bytes[i]+256*bytes[i+1], bcd=n=>10*(n>>4)+(n&15), fmt=t=>[Math.floor(t/60),t%60].map(n=>String(n).padStart(2,'0')).join(':');
+const rows=[];
+for(let i=201;i<225;i+=4){
+ const p=word(i+2)-0x7c00,q=bytes.indexOf(0,p);
+ rows.push({i,p,q,time:bcd(bytes[i+1])*60+bcd(bytes[i]),line:String.fromCharCode(...bytes.slice(p,q))});
+}
+for(let j=0;j<rows.length;j+=2){
+ const r=document.createElement('b');r.style.left=rows[j].time/14.4+'%';r.style.width=(rows[j+1].time-rows[j].time)/14.4+'%';el('track').append(r)
+}
+const keys=[['#254b60','201 kód'],['#36968a','236 data'],['#d2dcd9','73 výplň'],['#8564a7','2 podpis BIOSu'],['#df783e','výběr v datech']];
+for(const [color,title] of keys)el('key').innerHTML+='<span><i style="background:'+color+'"></i>'+title+'</span>';
+const cells=Array.from(bytes,(v,i)=>{const a=document.createElement('i');a.title='Bajt '+i+' · 0x'+v.toString(16).padStart(2,'0');el('grid').append(a);return a});
+function render(){
+ const t=Number(el('slider').value),r=rows.find(x=>x.time>t)||rows[0];el('clock').value=fmt(t);el('slider').setAttribute('aria-valuetext',fmt(t));
+ el('display').textContent=r.line;el('alarm').textContent=(r.time<=t?'zítra ':'')+fmt(r.time);
+ el('next').onclick=()=>{el('slider').value=r.time;render()};
+ cells.forEach((c,i)=>c.style.background=keys[(i>=r.i&&i<r.i+4)||(i>=r.p&&i<=r.q)?4:i<201?0:i<437?1:i<510?2:3][0]);
+}
+el('slider').oninput=render;render();
+</script></html>
