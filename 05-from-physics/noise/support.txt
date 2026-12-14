@@ -1,0 +1,25 @@
+chip 1 witnesses=[0, 19, 34, 44, 51, 58], upper colors=000000000000000000010111111111111222222222223323333444444455
+  minimum cells 38030
+chip 2 witnesses=[0, 17, 34, 44, 52, 59], upper colors=000000000000000001101111111111212222222222333333334444444555
+  minimum cells 38030
+union +/-0 targets=[0, 21, 36, 47, 56], hitting set=[10, 30, 42, 50, 58], min cells=42338
+union +/-1 targets=[0, 23, 41, 54], hitting set=[11, 33, 48, 57], min cells=49152
+union +/-2 targets=[0, 24, 42, 55], hitting set=[2, 25, 44, 56], min cells=49152
+union +/-3 targets=[0, 26, 44, 58], hitting set=[1, 19, 39, 55], min cells=49152
+union +/-4 targets=[0, 27, 47], hitting set=[12, 38, 54], min cells=62023
+union +/-5 targets=[0, 28, 47], hitting set=[0, 31, 53], min cells=62023
+union +/-6 targets=[0, 29, 54], hitting set=[0, 28, 52], min cells=62023
+union +/-7 targets=[0, 33, 59], hitting set=[0, 27, 51], min cells=62023
+union +/-8 targets=[0, 34, 59], hitting set=[0, 19, 50], min cells=62023
+union +/-9 targets=[0, 35], hitting set=[15, 49], min cells=98304
+  (0, 4) -> [2, 10] (544 observations)
+  (21, 25) -> [12, 30] (544 observations)
+  (36, 40) -> [34, 42] (544 observations)
+  (47, 51) -> [46, 53] (544 observations)
+  (56, 60) -> [55, 60] (544 observations)
+future edits=0, cells=7
+future edits=1, cells=32768
+future edits=2, cells=42338
+42338 cells, 7 query positions by enumeration: at most 55334/78125 prefixes needed
+best cell/person ratio for blocks 1..112 = 115/89; 289 x 113 + 111 people take 289 x 146 + 144 = 42338 cells
+one net change per assignment => at least 24576 probe positions

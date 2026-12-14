@@ -1,0 +1,9 @@
+observed supports: 51 distinct positions in read alphabet; 2720 recorded points
+all 32769 counter values and all 32768 adjacent transitions pass
+boundary tests pass at both extremes of the count
+frequent 1009 0c4647b8b9443ec2: 65536 answers and 32768 final triples pass
+data cells=42338, counter cells=7, query probes=7
+edit probes: total=9625843 mean=146.878708 median=146.0 max=153
+changed target cells: total=1960958 mean=29.921844 median=1.0 max=133
+effective assignments=32845, mean changes per effective assignment=59.703395
+outside contract: 10+1 = 12-1 = 11 can come from targets 0 and 21

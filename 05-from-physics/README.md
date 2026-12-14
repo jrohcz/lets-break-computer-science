@@ -8,6 +8,7 @@ This is a research notebook. The initial hypothesis is a question, not a conclus
 - [Mathematical sources and the gap between tensor wires and physical wires](SOURCES.md)
 - [A circuit with no CPU and the cost of waking a memory bank](fpga/README.md)
 - [Noisy observations from two real RRAM chips](rram/README.md)
+- [Exact alphabets from observations and a working base-five observer](noise/README.md)
 - [Earlier controls](controls/README.md)
 - [Live calendar with two interrupt sources in 512 bytes](live-calendar/README.md)
 - [Geometry, communication and two different errors](geometry/README.md)
