@@ -1,0 +1,7 @@
+all affine subsets and projections through dimension 5 verified
+aligned minimum fixed bits 12 rounded bytes 2
+coordinates minimum fixed bits 37 rounded bytes 5
+affine minimum fixed bits 194 rounded bytes 25
+arbitrary minimum fixed bits 440476 rounded bytes 55060
+explicit affine description in bits 219
+direct list of hot keys in bits 884736

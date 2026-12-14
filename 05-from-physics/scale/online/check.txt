@@ -1,0 +1,2 @@
+canonical array: KernelPageSize 4 KiB, AnonHugePages 0 KiB
+PASS seven processes, partial periods, subspace shifts, repeated and aliasing keys, wrong hints and sample boundaries
