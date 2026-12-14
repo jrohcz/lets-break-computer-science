@@ -1,0 +1,9 @@
+KernelPageSize:        4 kB
+MMUPageSize:           4 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+KernelPageSize:        4 kB
+MMUPageSize:           4 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+PASS maps, permuted final records and every output

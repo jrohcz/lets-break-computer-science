@@ -24,3 +24,5 @@ Use a little-endian Linux host with GCC, Python 3 and taskset. A complete run ne
     python3 -B report.py fresh.csv
 
 The separate smoke test uses 96 combinations across eight sizes and another seed. The measured candidate set, thresholds and seeds were fixed before measurement. Timing on another day or processor can differ substantially.
+
+[Follow-up](pages/README.md) separates changing the number of aligned 64-byte chunks from changing the number of 4 KiB regions. Two variants share exactly the same set of regions.
