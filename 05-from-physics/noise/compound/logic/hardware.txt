@@ -1,0 +1,42 @@
+Icarus Verilog version 12.0 (stable) ()
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+"nextpnr-ice40" -- Next Generation Place and Route (Version 0.7-1+b2)
+codebook 125 shared categories 5
+codec.v sha256 034332cbbf3436d30605c58972a3d7a35e00572c186928a2321b3a3834cde4e8
+stimulus sha256 98aa0c4ea1d67216424109607a1ed691dfe87d9e6c50963b0bb1d5dc4dd107da
+codec.v PASS 4096 back-to-back responses
+synthesis {'SB_DFF': 37, 'SB_DFFSS': 18, 'SB_LUT4': 344}
+netlist: 2097152 read tuples, 274625 admitted, 256 write requests, all matched
+gates.v PASS 4096 back-to-back responses
+seed=19 estimated_internal_MHz=115.674 {'ICESTORM_LC': 378, 'SB_GB': 2, 'SB_IO': 56}
+temporary configuration sha256 db82ea46be999e718a545a2233baf025b35d636da038709e32593d859d8e6bc3
+seed=41 estimated_internal_MHz=112.486 {'ICESTORM_LC': 378, 'SB_GB': 2, 'SB_IO': 56}
+temporary configuration sha256 2044dcaf585c46ec43343333250d8c73cce1f44c74c3ad5a033d4fa934350515
+seed=73 estimated_internal_MHz=107.089 {'ICESTORM_LC': 378, 'SB_GB': 2, 'SB_IO': 56}
+temporary configuration sha256 b390802d66ff1f7a3467265cde609cd40916d0cdd90624f278999f8d3f5b1d84
+codebook 128 shared categories 11
+codec.v sha256 aafc20ca6e99bf08d8c848e0fa9bb9bc4b1c139535d2929cfd2d03d56cae7c87
+stimulus sha256 d8fd468487ca2a64291899eb182ed40d160f1490b1d47a1f7298b286969d7dfc
+codec.v PASS 4096 back-to-back responses
+synthesis {'SB_DFF': 37, 'SB_DFFSS': 18, 'SB_LUT4': 478}
+netlist: 2097152 read tuples, 206393 admitted, 256 write requests, all matched
+gates.v PASS 4096 back-to-back responses
+seed=19 estimated_internal_MHz=105.652 {'ICESTORM_LC': 509, 'SB_GB': 2, 'SB_IO': 56}
+temporary configuration sha256 c563419969cf9d44d38ffcdb979c186335021d73fed90d959e8aaa00b2d4a741
+seed=41 estimated_internal_MHz=95.621 {'ICESTORM_LC': 509, 'SB_GB': 2, 'SB_IO': 56}
+temporary configuration sha256 2d059c483a51bb7a74c600124b850634760852e807621ebef1dd54148ea3fc67
+seed=73 estimated_internal_MHz=102.187 {'ICESTORM_LC': 509, 'SB_GB': 2, 'SB_IO': 56}
+temporary configuration sha256 0cfbb3748a159f927173b15561ba8a40a3a6f4c9c842da46b55d18b42036a7c0
+codebook 131 shared categories 12
+codec.v sha256 bc0e5df97a36afa4326aaa7032d1677caaf8bc2ba6e19ebc91e9de71817bba32
+stimulus sha256 0c9bbbdaf2fb175377d9b24cf71c79e728209c2d6e2d6b3254798aa8547b516e
+codec.v PASS 4096 back-to-back responses
+synthesis {'SB_DFF': 44, 'SB_DFFSS': 11, 'SB_LUT4': 509}
+netlist: 2097152 read tuples, 196640 admitted, 256 write requests, all matched
+gates.v PASS 4096 back-to-back responses
+seed=19 estimated_internal_MHz=107.009 {'ICESTORM_LC': 541, 'SB_GB': 1, 'SB_IO': 56}
+temporary configuration sha256 aac956ed70396bc875ab434c4a269991f060fd41c90ff0427c7a63834e40784b
+seed=41 estimated_internal_MHz=101.389 {'ICESTORM_LC': 541, 'SB_GB': 1, 'SB_IO': 56}
+temporary configuration sha256 a9a13f6c8c7190f0e70d7da5a0a504450edb80e4254d5437022260de7570102e
+seed=73 estimated_internal_MHz=101.379 {'ICESTORM_LC': 541, 'SB_GB': 1, 'SB_IO': 56}
+temporary configuration sha256 8cc8e751441eb06a4b8ce39073e58a03cbadc22a916753f41a3db3e29ef7b08e

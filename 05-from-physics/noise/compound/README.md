@@ -39,3 +39,5 @@ This is a finite **compound channel** with a common encoder and decoder. See [Na
 ## What happens at long lengths?
 
 The [capacity calculation and proof](CAPACITY.md) narrow the fixed-device rate to **2.49875860489… bits per position**. The upper and lower certificates use exactly the same word constraints, including cross-chip ambiguity. Neither the finite nor the asymptotic result presumes independent probabilities of errors.
+
+[Readout and synthesized logic](logic/README.md). A common scalar readout needs exactly 12 labels for this 131-message code, or 11 for the best 128-message subset. Both interfaces were mapped to FPGA primitives and their complete truth tables checked.
