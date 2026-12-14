@@ -1,0 +1,21 @@
+Linux x86_64 KVM guest. CPU model reported as Intel Xeon Platinum 8370C.
+Pinned virtual CPU 2. Reported caches, data in KiB
+L1D 48 shared by guest CPUs 2,3
+L2 1280 shared by guest CPUs 2,3
+L3 49152 shared by guest CPUs 0-4
+All three report 64-byte cache lines. These are guest reports only.
+g++ (Debian 14.2.0-19) 14.2.0 with -O3 -march=native -std=c++20.
+No direct bus, TLB, cache-miss or energy measurements.
+The code compiled one service symbol per layout with a runtime multiply
+and mask in every inner loop, including for the identity permutation.
+
+nm -SC symbol sizes in bytes, converted from hex for this build
+                    code    constant table
+byte                 125        96
+pair                 129      1536
+dense                175        96 (same object as byte)
+word                 201        96 (same object as byte)
+
+These count the service entry points only. The runner, reset, generators,
+assertions, memory allocation, operating system, stack and dynamic libraries
+are excluded from those figures.
