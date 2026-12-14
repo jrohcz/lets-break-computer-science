@@ -1,0 +1,9 @@
+Z3 version 4.13.3 - 64 bit
+width=2 12 distinct premises SAT, 15 counterexample checks UNSAT
+width=2 negative control forward[1]: SAT
+width=4 16 distinct premises SAT, 19 counterexample checks UNSAT
+width=4 negative control forward[0]: SAT
+width=8 24 distinct premises SAT, 27 counterexample checks UNSAT
+width=8 negative control forward[0]: SAT
+width=16 40 distinct premises SAT, 43 counterexample checks UNSAT
+width=16 negative control forward[0]: SAT

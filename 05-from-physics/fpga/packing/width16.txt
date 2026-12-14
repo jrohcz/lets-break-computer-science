@@ -1,0 +1,22 @@
+g++ (Debian 14.2.0-19) 14.2.0
+Icarus Verilog version 12.0 (stable) ()
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+"nextpnr-ice40" -- Next Generation Place and Route (Version 0.7-1+b2)
+port_width=16 clear_edges=2048
+instantiated source sha256 651507e528fcb214157680e444331059f87b4bbe29a61ef383f3979505cbe443
+frequent 1009 hash=0c4647b8b9443ec2 answers=65536 final=4135
+cycles=219174 resets=3 accepted=213260 delivered=213259 canceled=1
+stimulus sha256 079a6c24cacdaacde067a65dcb6387c5c52c089a2630f298caa55e5cc4a0c5b6
+predicted sweep=36864 trace_without_forwarding=73675 trace_reads=73671 trace_writes=32845
+population.v PASS cycles=219174
+synthesis {'SB_CARRY': 23, 'SB_DFFE': 67, 'SB_DFFESR': 29, 'SB_DFFSR': 4, 'SB_LUT4': 855, 'SB_RAM40_4K': 24}
+RCLKE blocks per distinct enable [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+WCLKE blocks per distinct enable [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+seed=19 estimated_internal_MHz=47.792 {'ICESTORM_LC': 930, 'ICESTORM_RAM': 24, 'SB_GB': 6, 'SB_IO': 40}
+temporary configuration sha256 925aa317ccfe302329b4d1b63472f2cddc8205514701f6886293fa97b307c2cf
+seed=41 estimated_internal_MHz=46.514 {'ICESTORM_LC': 930, 'ICESTORM_RAM': 24, 'SB_GB': 6, 'SB_IO': 40}
+temporary configuration sha256 38ce8a2beded0155e60a60bc12a72a5409ef1aa2c6607f07b9ba9ed61e108746
+seed=73 estimated_internal_MHz=48.195 {'ICESTORM_LC': 930, 'ICESTORM_RAM': 24, 'SB_GB': 6, 'SB_IO': 40}
+temporary configuration sha256 0a595927d634de0b80e6142e61099b271f154dce69f714799431e134c3c871e5
+gates.v measured enables sweep=36864 reads=73671 writes=32845
+PASS cycles=219174
