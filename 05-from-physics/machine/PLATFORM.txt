@@ -1,0 +1,28 @@
+Linux x86_64 guest, KVM. Intel Xeon Platinum 8370C as reported in guest.
+Single process pinned with taskset -c 2. First-level reported data cache 48 KiB.
+GCC 14.2.0 (Debian 14.2.0-19), GNU binutils 2.44. Native compilation.
+Timing CLOCK_MONOTONIC_RAW. No package energy or physical bus counters.
+Reproduction on a new CPU will compile a different binary and timing will vary.
+No branch probabilities, datasets or weights were trained after the frozen commit.
+
+nm -S --size-sort -C on the benchmark executable
+Values in hexadecimal. These are whole runner symbols, including setup and
+correctness checking. They are not separate application or logic gate sizes.
+0000000000010220 0000000000000060 r table
+0000000000002520 0000000000000230 W Stats run<Bytes<(Mode)2> >(Trace const&, unsigned short*)
+0000000000002760 000000000000024d W Stats run<Bytes<(Mode)1> >(Trace const&, unsigned short*)
+00000000000029c0 000000000000028d W Stats run<Bytes<(Mode)3> >(Trace const&, unsigned short*)
+0000000000002280 000000000000029f W Stats run<Bytes<(Mode)0> >(Trace const&, unsigned short*)
+0000000000002c80 000000000000035e W Stats run<Bits>(Trace const&, unsigned short*)
+0000000000003000 00000000000003d9 W Stats run<Maintained<false> >(Trace const&, unsigned short*)
+000000000000be80 0000000000000431 W Stats run<Maintained<true> >(Trace const&, unsigned short*)
+00000000000038c0 000000000000049c W Stats run<Deferred<1u> >(Trace const&, unsigned short*)
+0000000000003400 000000000000049d W Stats run<Deferred<512u> >(Trace const&, unsigned short*)
+0000000000009f40 000000000000053d W Stats run<Deferred<256u> >(Trace const&, unsigned short*)
+0000000000008400 0000000000000603 W Stats run<Deferred<32u> >(Trace const&, unsigned short*)
+000000000000c2c0 0000000000000651 W Stats run<Deferred<2u> >(Trace const&, unsigned short*)
+0000000000008a40 0000000000000831 W Stats run<Deferred<64u> >(Trace const&, unsigned short*)
+0000000000009280 0000000000000c91 W Stats run<Deferred<128u> >(Trace const&, unsigned short*)
+0000000000003d80 0000000000000cf0 W Stats run<Deferred<4u> >(Trace const&, unsigned short*)
+000000000000a480 00000000000019f2 W Stats run<Deferred<8u> >(Trace const&, unsigned short*)
+0000000000004a80 0000000000003957 W Stats run<Deferred<16u> >(Trace const&, unsigned short*)
