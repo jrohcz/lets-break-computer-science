@@ -1,0 +1,8 @@
+Reduced write settings [0, 16, 17, 18, 19, 20, 21, 22, 30, 33, 34, 36, 44, 52, 59]
+Safe replacement of all 60 settings [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 17, 18, 19, 20, 21, 22, 21, 21, 21, 21, 21, 21, 21, 30, 21, 30, 33, 34, 36, 36, 36, 36, 36, 44, 44, 44, 44, 44, 44, 44, 52, 52, 52, 52, 52, 52, 52, 52, 59, 59, 59, 59, 59]
+1 positions, 5 messages, 51 distinct model outputs, 10 pairs, four ordered chip pairs per check
+2 positions, 25 messages, 2569 distinct model outputs, 300 pairs, four ordered chip pairs per check
+3 positions, 131 messages, 128004 distinct model outputs, 8515 pairs, four ordered chip pairs per check
+Variable-device counterexample: (0, 0, 22) (0, 22, 0) share (2, 9, 9)
+Possible chip pairs by position (0-based): [[(0, 0), (0, 1), (1, 0), (1, 1)], [(1, 0)], [(0, 1)]]
+PASS
