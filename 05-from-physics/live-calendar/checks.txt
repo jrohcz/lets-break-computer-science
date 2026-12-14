@@ -1,0 +1,15 @@
+{'qemu': {'micro': 13, 'minor': 0, 'major': 10}, 'package': 'Debian 1:10.0.13+ds-0+deb13u1'}
+sha256 f5ab45d73d5ffdbf656276e8e7cf374e779334d8eb33f4f9f537ede0aa46c1b0 bytes 512
+cold boot > 13:15-14:00 Obed s Evou EIP=00007cda HLT=1 SP=7c00
+valid edit > 12:00-12:45 Obed s Evou 212001245 +
+escape, ignored keys, no partial mutations OK
+11 invalid or overlapping edits rejected
+adjacency, midnight start, last minute and all three slots OK
+edits do not survive restart (explicit scope)
+08:59:55 '> 09:00-09:30 Porada' -> '* 09:00-09:30 Porada' IRQ1 + 18 IRQ8 + 1 partial preserved
+08:58:55 '> 08:59-09:30 Porada' -> '* 08:59-09:30 Porada' IRQ1 + 18 IRQ8 + 1 OK
+09:29:55 '* 09:00-09:30 Porada' -> '> 13:15-14:00 Obed s Evou' IRQ1 + 0 IRQ8 + 1 OK
+23:59:55 '> 00:00-00:30 Porada' -> '* 00:00-00:30 Porada' IRQ1 + 18 IRQ8 + 1 OK
+postponing 09:00 to 09:01 suppressed the stale IRQ8 (129+ PIT pulses)
+100 edits in one guest, accepted 54 rejected 46 verified after each
+PASS
