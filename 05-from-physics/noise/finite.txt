@@ -1,0 +1,23 @@
+first disjoint targets [0, 19, 34, 44, 51, 58] covering read indices [7, 22, 30, 42, 50, 58]
+second disjoint targets [0, 17, 34, 44, 52, 59] covering read indices [6, 20, 34, 44, 45, 52, 58]
+union disjoint targets [0, 21, 36, 47, 56] covering read indices [10, 30, 42, 50, 58]
+ceiling unit S=1099511627776; r=1/rho; upper moments are integers in units 1/S
+delta=0 r=3 upper moments [518035404073, 529986900788] approximate -r log2(max)=3.158503
+  b= 512 all 64 blocks failure <= 2^(-17)
+  b=1024 all 32 blocks failure <= 2^(-45)
+  b=2048 all 16 blocks failure <= 2^(-100)
+  b=4096 all  8 blocks failure <= 2^(-210)
+  b=8192 all  4 blocks failure <= 2^(-427)
+delta=1/100 r=8 upper moments [831487220362, 838353323566] approximate -r log2(max)=3.129860
+  b= 512 all 64 blocks failure <= 1 (inconclusive)
+  b=1024 all 32 blocks failure <= 2^(-8)
+  b=2048 all 16 blocks failure <= 2^(-26)
+  b=4096 all  8 blocks failure <= 2^(-60)
+  b=8192 all  4 blocks failure <= 2^(-127)
+delta=1/50 r=8 upper moments [838710285174, 845441375169] approximate -r log2(max)=3.032690
+  b= 512 all 64 blocks failure <= 1 (inconclusive)
+  b=1024 all 32 blocks failure <= 1 (inconclusive)
+  b=2048 all 16 blocks failure <= 2^(-1)
+  b=4096 all  8 blocks failure <= 2^(-10)
+  b=8192 all  4 blocks failure <= 2^(-28)
+shared 1% contamination on all positions: worst failure >= (1 - 2^(-98304)) / 100
