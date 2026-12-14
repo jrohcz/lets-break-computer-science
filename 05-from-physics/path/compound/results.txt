@@ -1,0 +1,15 @@
+central input sha256 7c544340cee815d20a55130e16fefdbe26a79eaf616aac87afb0b3003628bc48
+chip=1 coefficient_and_prefix_bytes=16770 fixed_readout_bytes=2256 insertion_path=111 query=7 size=41931
+  scenario 0 changes=90 coefficient_terms=308
+  scenario 1 changes=2 coefficient_terms=60
+  scenario 2 changes=3 coefficient_terms=60
+  scenario 3 changes=27 coefficient_terms=1426
+  scenario 4 changes=40 coefficient_terms=1426
+  PASS assignments=65536 queries=65536 effective=32845 total_probes=7733248 changes=964458 maximum=104 mean_per_effective=29.36392 mean_coefficient_terms_per_edit=361.37231
+chip=2 coefficient_and_prefix_bytes=16770 fixed_readout_bytes=2256 insertion_path=111 query=7 size=41931
+  scenario 0 changes=90 coefficient_terms=308
+  scenario 1 changes=2 coefficient_terms=60
+  scenario 2 changes=3 coefficient_terms=60
+  scenario 3 changes=27 coefficient_terms=1426
+  scenario 4 changes=40 coefficient_terms=1426
+  PASS assignments=65536 queries=65536 effective=32845 total_probes=7733248 changes=964458 maximum=104 mean_per_effective=29.36392 mean_coefficient_terms_per_edit=361.37231

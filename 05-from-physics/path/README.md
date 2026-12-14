@@ -73,3 +73,5 @@ This checks every used header and coefficient, the five explicit edits, both alt
 ## General guarantee
 
 [Proof for arbitrary record counts, heterogeneous local states and radices](GENERAL.md) · [Integer checks](general.py). One extra mutable digit suffices for O(log² n) update probes and at most one query probe beyond answer length, for fixed radix and bounded record alphabet. The proof also gives a sufficient condition for dropping the extra digit and a construction for observables that compose along a tree.
+
+[Fixed-device extension](compound/README.md). Three jointly sensed positions from an unknown fixed-device model can carry 131 messages. The same tree, with a mixed-radix root, reaches 41,931 positions, a seven-position query and 111 probes per edit. There is a shortest-path certificate for that specified layout family.
