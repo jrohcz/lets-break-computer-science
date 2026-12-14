@@ -1,0 +1,28 @@
+sample counts 3442752 765928
+Table 3 values matching the archived workload names 45 of 57
+addpd computed [49.4, 44.9, 119.2, 112.6, 46.5, 7.9] published [47.9, 47.3, 116.4, 108.8, 49.3, 8.2]
+mulpd computed [47.9, 47.3, 116.4, 108.8, 49.3, 8.2] published [49.4, 44.9, 119.2, 112.6, 46.5, 7.9]
+Every number matches when exchanging those two labels for the comparison only
+whole-window Copy energy, counts of reversed pairs and both 5% apart
+config pairs reversed 5%+ minimum reference J (threads) minimum counter J (threads)
+ddr4-16gb-2400 15 4 0 110.085 (32) 139.623 (32)
+ddr4-2x16gb-2400-both 15 1 0 135.354 (4) 130.896 (8)
+ddr4-2x16gb-2400-socket0 15 2 0 135.331 (4) 127.381 (4)
+ddr4-2x16gb-2400-socket1 15 5 0 134.486 (4) 126.622 (4)
+ddr4-2x32gb-3200 15 0 0 100.782 (32) 109.144 (32)
+ddr4-32gb-3200 15 1 0 96.484 (32) 118.312 (32)
+ddr4-32gb-3200-socket0 15 0 0 129.664 (32) 210.092 (32)
+ddr4-32gb-3200-socket1 15 0 0 128.624 (32) 175.496 (32)
+dram 15 0 0 146.230 (32) 181.382 (32)
+optane 3 0 0 358.440 (2) 418.940 (2)
+total 138 reversed 13 5%+ 0 matching observed minimum 9 of 10
+19 unmatched voltage traces from icelake/ddr4-32gb-3200-both
+Independent check in watts for ddr4-32gb-3200-socket1
+name   probe0 probe1 counter0 counter1 (duration-weighted printed watt samples)
+idle 1.8431 1.8605 4.0682 5.4594
+stream_copy_1 1.8365 4.1414 3.8630 8.2107
+stream_copy_4 1.8371 4.8806 3.9040 8.7875
+stream_copy_8 1.8215 5.1883 3.8623 6.1613
+stream_copy_16 1.8480 5.5207 3.8927 6.3358
+stream_copy_24 1.8397 5.6292 3.8839 6.3937
+stream_copy_32 1.8723 5.7173 3.8758 6.4398

@@ -17,6 +17,7 @@ This is a research notebook. The initial hypothesis is a question, not a conclus
 - [Geometry, communication and two different errors](geometry/README.md)
 - [17 candidate machines](machine/README.md), [frozen predictions](machine/frozen.json) and [held-out results](machine/RESULTS.md)
 - [Address locality and memory size on a virtual CPU](scale/README.md)
+- [Reanalysis of simultaneous CPU and module-level power measurements](energy/README.md)
 - [What future edits force a machine to remember](one-bit/README.md)
 
 ## Initial questions

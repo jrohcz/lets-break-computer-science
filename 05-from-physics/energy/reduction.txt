@@ -1,0 +1,21 @@
+archive SHA-256 1bc329d4459b0b0464ffc22aeaeaee7b0e9aee7c7f36ff36fb906eaefdac41d5
+broadwell ddr4-2x16gb-2400-both sockets [0, 1]
+OMP warning broadwell/ddr4-2x16gb-2400-both/stream_combined/1c5d6eb5
+broadwell ddr4-2x16gb-2400-socket0 sockets [0]
+OMP warning broadwell/ddr4-2x16gb-2400-socket0/stream_combined/c789ecc2
+broadwell ddr4-2x16gb-2400-socket1 sockets [1]
+OMP warning broadwell/ddr4-2x16gb-2400-socket1/stream_combined/f723f07c
+icelake ddr4-16gb-2400 sockets [0]
+OMP warning icelake/ddr4-16gb-2400/stream_combined/99d1d1d2
+icelake ddr4-2x32gb-3200 sockets [0]
+OMP warning icelake/ddr4-2x32gb-3200/stream_combined/cbf25fb2
+icelake ddr4-32gb-3200-socket0 sockets [0, 1]
+OMP warning icelake/ddr4-32gb-3200-socket0/stream_combined/91ab314e
+icelake ddr4-32gb-3200-socket1 sockets [0, 1]
+OMP warning icelake/ddr4-32gb-3200-socket1/stream_combined/9a821576
+icelake ddr4-32gb-3200 sockets [0]
+OMP warning icelake/ddr4-32gb-3200/stream_combined/d3deffde
+icelake dram sockets [0]
+OMP warning icelake/dram/stream_combined/9f876409
+icelake optane sockets [0]
+processed 187 traces in 10 configurations
