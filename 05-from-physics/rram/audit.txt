@@ -1,0 +1,2 @@
+chip 1: all 127 rows match; 1024 distinct addresses, tmin=address mod 60
+chip 2: all 127 rows match; 1024 distinct addresses, tmin=address mod 60

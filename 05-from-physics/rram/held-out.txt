@@ -1,0 +1,23 @@
+2            even       mean=  0.0000% worst=  0.0000% errors=    0 addresses=0/34
+2            optimized  mean=  0.5515% worst=  1.1029% errors=    3 addresses=3/34
+5            even       mean=  0.4412% worst=  2.2059% errors=    6 addresses=5/85
+5            optimized  mean=  0.4412% worst=  1.1029% errors=    6 addresses=6/85
+8            even       mean=  4.6875% worst= 15.4412% errors=  102 addresses=52/136
+8            optimized  mean=  2.1140% worst=  4.0441% errors=   46 addresses=32/136
+fit-direct   interval   mean=  0.6106% worst=  1.1555% errors=   93 addresses=32/136
+fit-direct   symbol     mean=  0.6171% worst=  1.1555% errors=   94 addresses=33/136
+fit-direct   direct     mean=  0.6171% worst=  1.1555% errors=   94 addresses=33/136
+fit-interval interval   mean=  0.6106% worst=  1.1555% errors=   93 addresses=32/136
+fit-interval symbol     mean=  0.6171% worst=  1.1555% errors=   94 addresses=33/136
+fit-interval direct     mean=  0.6171% worst=  1.1555% errors=   94 addresses=33/136
+fit-symbol   interval   mean=  0.6106% worst=  1.1555% errors=   93 addresses=32/136
+fit-symbol   symbol     mean=  0.6171% worst=  1.1555% errors=   94 addresses=33/136
+fit-symbol   direct     mean=  0.6171% worst=  1.1555% errors=   94 addresses=33/136
+gray         interval   mean=  0.6959% worst=  1.8908% errors=  106 addresses=32/136
+gray         symbol     mean=  0.7222% worst=  1.8908% errors=  110 addresses=33/136
+gray         direct     mean=  0.7222% worst=  1.8908% errors=  110 addresses=33/136
+natural      interval   mean=  0.7353% worst=  2.3109% errors=  112 addresses=32/136
+natural      symbol     mean=  0.7616% worst=  2.3109% errors=  116 addresses=33/136
+natural      direct     mean=  0.7616% worst=  2.3109% errors=  116 addresses=33/136
+crowded: symbol/direct 26.103795% 24.260308%
+spans: lower, same, higher loss with direct 50 0 3

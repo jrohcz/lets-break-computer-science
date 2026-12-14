@@ -1,0 +1,3 @@
+chip=2 sha256=c471d833f6e4e22dd955681087120025de001cf6e2941944750d5fa71dc15758
+records=16384 groups=1024 time_range=0.986644..1.013709 s
+addresses 1024 readouts per group [16]
