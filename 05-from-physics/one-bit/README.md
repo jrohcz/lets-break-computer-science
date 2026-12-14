@@ -70,3 +70,26 @@ python3 disruption.py
 A cheap implementation can spend extra mutable bits to bound the cost of a write. Instead of renumbering an entire population after an edit, keep local qualifications packed together and maintain summaries only where they pay off. That is a hypothesis for the native tournament, not a corollary about speed.
 
 The proof here is self-contained counting, not a priority claim or an application of an unverified preprint.
+
+## 5 · Reverse the optimization and constrain the write
+
+A second exact result uses no linearity assumption in its lower bound. Let q be the worst number of mutable bits inspected by a fresh count query. Let t be the worst **net Hamming distance** between persistent states before and after a single assignment. It ignores transient switching, registers, reads needed to perform the update, physical write granularity, and time. Extra persistent state is allowed but must be included in the distance and query accounting.
+
+**If t ≤ 1 then q ≥ 3n, regardless of how much binary storage is available.** Start in any representation of the all-qualifying world. There are 3n ways to clear one property. Each produces a different distinguishable world and each changes the answer. Run a query in the original state. For every successor at least one of the probed positions must change, or the whole adaptive transcript and answer would be identical. With at most one flip each successor must flip a different one of those positions. There must be at least 3n of them. The argument works even if a world has multiple representations chosen according to its history.
+
+**With t = 2 we can attain the minimum q = ceil(log₂(n+1)).** Keep the original three bits per person and a q-bit count encoded so that adjacent counts differ in exactly one coordinate. An assignment changes at most one raw bit; the count changes by zero or one in magnitude. Read only the q-bit field for a query. This needs 3n+q bits. For n = 32,768 the resulting 98,320-bit representation achieves optimal worst-case query probes and the minimum net flips compatible with that query cost. We do not claim minimum space for that pair of targets.
+
+### How the conventional code reappeared
+
+[transitions.py](transitions.py) starts with the adjacent changes in numerical output values. It searches for an invertible binary **linear** relabeling making each allowed change flip one bit, using elimination over GF(2). The distinct nonzero XOR differences must be independent, since their images must be different unit vectors. This condition is also sufficient by extending the differences to a basis. Order of first occurrence assigns the output coordinates. That class of transformations is an explicit design assumption.
+
+For a counter path the resulting map agrees with the familiar reflected Gray code G(k) = k XOR (k >> 1). The latter formula is used only for identification afterwards. A carry through r low bits in a binary increment gives an XOR mask of r+1 low ones, which G maps to a single one. Inversion is by prefix XOR. We reject a triangle of transitions as a negative control. See [all finite checks](transitions.txt). Run `python3 transitions.py`.
+
+| At n = 32,768 | Mutable bits | Worst query probes | Net bit changes on assignment |
+|---|---:|---:|---:|
+| Raw state | 98,304 | 98,304 | ≤ 1 |
+| Enumerated prefix code | 98,305 | 16 | ≥ 48,991 in the worst case, by example |
+| Raw + literal binary count | 98,320 | 16 | ≤ 17 |
+| Raw + synthesized count | 98,320 | 16 | ≤ 2 |
+
+The middle column counts logical one-bit reads. In a real word-addressed machine the last two rows may both issue a whole-word store and the Gray code may take longer. A useful physical experiment should be able to make the elegant bit result lose.

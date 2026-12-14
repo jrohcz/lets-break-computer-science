@@ -1,0 +1,8 @@
+n=1, checked 24 single-bit changes, max net flips=2
+n=2, checked 384 single-bit changes, max net flips=2
+n=3, checked 4608 single-bit changes, max net flips=2
+n=4, checked 49152 single-bit changes, max net flips=2
+n=5, checked 491520 single-bit changes, max net flips=2
+images of input basis bits: [1, 3, 6, 12, 24, 48, 96, 192, 384, 768, 1536, 3072, 6144, 12288, 24576, 49152]
+identified reflected Gray code on 65536 patterns; all 32768 adjacent count changes checked
+negative control: triangle of transitions rejected
