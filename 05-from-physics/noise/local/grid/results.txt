@@ -1,0 +1,5 @@
+512 distinct words over five symbols verified
+all 4608 directed changes (data changes, answer changes): [((1, 0), 1008), ((1, 1), 1152), ((2, 0), 2448)]
+maximum changes including separate Gray count: 2
+Grouped: frequent 1009 PASS queries=65536 cells=43691+7 edit_probes=320178 changes=58510 per_effective=1.781397
+including counter, distribution of net changes [(0, 32691), (1, 7180), (2, 25665)]

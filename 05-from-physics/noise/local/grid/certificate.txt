@@ -1,0 +1,3 @@
+512 distinct words over five symbols verified
+all 4608 directed changes (data changes, answer changes): [((1, 0), 1008), ((1, 1), 1152), ((2, 0), 2448)]
+maximum changes including separate Gray count: 2

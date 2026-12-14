@@ -84,3 +84,5 @@ Run from this directory. The shared input fixture requires Python 3.10+ and a C+
     python3 -B compare.py > /tmp/observer-histogram.csv
     cmp histogram.csv /tmp/observer-histogram.csv
     python3 -B marker.py
+
+[Follow-up: a four-position code with at most two changes including the count](grid/README.md) uses the same storage as the marker design. It trades a slightly higher average for a stricter worst case.
