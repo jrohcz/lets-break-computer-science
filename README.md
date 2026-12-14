@@ -1,57 +1,32 @@
 # lets-break-computer-science
 
-> Most of the last 70 years of Computer Science above physics is just stacked UX for a human primate with ~7 slots of working memory.
+> Most of the last 70 years of Computer Science above physics is stacked UX for human working memory.
 >
-> Now that machines write, optimize, and formally verify code, what happens when we tear down the scaffolding?
+> What happens when we move universality from **runtime** to **synthesis time** - compiling human intent directly into minimal, formally verified machines without an OS, apps, or human-readable middle?
 
-## The Thesis
+## What Is Built Here (Live & Reproducible)
 
-Look at a modern software stack:
+1. **[`00-physics-map/`](00-physics-map/README.md)** - First-principles map of physical computation substrates (`01-physical-substrates.md`), audit of 12 foundational CS & hardware pillars (`02-sacred-assumptions.md`), hostile cross-critiques (`03a`, `03b`), and synthesis.
+2. **[`01-delete-the-middle/boot-sector-calendar/`](01-delete-the-middle/boot-sector-calendar/README.md)** - A 512-byte x86 boot-sector meeting calendar (201 B code + 236 B schedule). Boots on real SeaBIOS with zero OS, reads hardware RTC, writes VGA text memory, sets the next alarm, and executes `HLT` (`0.0 mIPS` idle).
+3. **[`05-from-physics/`](05-from-physics/README.md)** - Falsifiable math, formal proofs, real-chip reanalyses, and hardware builds:
+   - [`live-calendar/`](05-from-physics/live-calendar/README.md) - 512-byte editable x86 calendar with 2 hardware interrupts (RTC + PS/2 keyboard) and zero software register spills, tested in full QEMU.
+   - [`durable-calendar/`](05-from-physics/durable-calendar/README.md) - 1,536-byte x86 calendar surviving 25 forced QEMU crashes mid-write across a 13-byte persistent medium, with live schema migration.
+   - [`fpga/`](05-from-physics/fpga/README.md) - Synthesized & Z3-verified Verilog RTL (`iCE40 HX8K`, zero CPU, 8x fewer enabled RAM read ports).
+   - [`rram/`](05-from-physics/rram/README.md), [`noise/`](05-from-physics/noise/README.md), [`energy/`](05-from-physics/energy/README.md), [`geometry/`](05-from-physics/geometry/README.md), [`one-bit/`](05-from-physics/one-bit/README.md) - Reanalysis of real Ember RRAM chip measurements, 3.44M ICPE memory power scans, adaptive zero-error read proofs, and exact communication/storage bounds.
+   - [`laborator.html`](05-from-physics/laborator.html) - Standalone offline Czech interactive lab with 6 experiments.
+4. **[`06-polymorphic-device/`](06-polymorphic-device/README.md)** - Polymorphic zero-OS "non-computer" targeting a real **IdeaSpark ESP8266MOD** (Xtensa LX106 + integrated 128x64 OLED):
+   - Single **2,640-byte** bare-metal receiver ([`firmware/receiver.bin`](06-polymorphic-device/firmware/receiver.bin)) with no OS, no calendar app, and no network stack.
+   - Host synthesizer + **Z3/SMT safety verifier** ([`verify.py`](06-polymorphic-device/verify.py)) proving termination, bounds, and energy/step caps before sending tiny binary micro-machines (32 B code for a 14:00 meeting pulse; 192 B code for a 60s breathing pacer).
+   - Offline pixel-exact OLED emulator ([`oled.html`](06-polymorphic-device/oled.html)) + measured comparison against a 119.4 MB Linux/Docker/Python/SQLite/HTTP baseline ([`COMPARISON.md`](06-polymorphic-device/COMPARISON.md)).
 
-```
-Web Framework / ORM
-  -> High-Level Language (Python / TypeScript / Java)
-    -> Runtime / GC / Virtual Machine
-      -> Operating System (POSIX, files, processes, syscalls)
-        -> Instruction Set Architecture (x86 / ARM / RISC-V)
-          -> Digital Logic Gates (0 / 1)
-            -> Silicon Physics (voltage, current, noise, quantum effects)
-```
+## The Honest Boundary
 
-We treat this tower like a law of nature. It isn't.
+Not everything above physics is expendable UX. Our own experiments and red-team critiques repeatedly confirmed what stays load-bearing even when no human reads the middle:
 
-Almost every layer between your problem and the silicon exists for **human ergonomics**: readable variable names, classes, folders, REST endpoints, POSIX abstractions, even the concept of an "app" or a "file." We built seven layers of UI on top of UI so human engineers wouldn't lose their minds trying to hold a complex system in working memory.
-
-Every one of those layers charges a brutal tax in memory, latency, power, and expressiveness. (Watch a $5 microcontroller burn megabytes of flash and RAM just to boot a 30-year-old human interface called Linux and Python on top of it.)
-
-Take it one layer deeper: **even binary (0 and 1) is human UX forced onto physics.** Reality in silicon is continuous, analog, and noisy. Humans rounded it into crisp bits because we couldn't hand-engineer large analog systems without them falling apart. Neural networks live natively in continuous vector spaces and tolerate noise.
-
-## The Honest Boundary (What *Isn't* Just Human UX)
-
-Before we burn the whole library down, let's be honest about what stays load-bearing even with zero humans in the loop:
-
-- **Memory & fault isolation (MMU / capabilities)** - stopping one bug from nuking the whole system.
-- **Cryptography & protocols** - mathematical guarantees across untrusted boundaries.
-- **Formal verification (Lean / proof-carrying code)** - proving that alien, unreadable machine output actually satisfies a spec instead of silently hallucinating.
-
-Everything *between* the formal specification at the top and the physics/machine at the bottom? That middle might be an endangered species.
-
-The post-human stack might not have 7 layers. It might have **2**:
-
-1. **Top:** Intent + hard formal invariants (verifiable, auditable, narrow).
-2. **Bottom:** Direct, non-human-readable execution compiled straight to silicon (or continuous physics).
-
-## Experiments (Planned)
-
-Ideas are cheap. Benchmarks are honest. This repo is an open playground to actually test the thesis on concrete problems:
-
-- **`01-delete-the-middle/`** - Take one real, non-trivial workload. Compare an idiomatic high-level stack (Python/Node) against AI-synthesized minimal C/Zig, raw WASM/assembly, and stripped-down single-purpose binaries - backed by a strict invariant test harness. Measure binary size, RAM, cold start, and throughput.
-- **`02-alien-ir/`** - What does a programming representation look like if no human is ever expected to read or maintain it? (No naming conventions, no OOP, pure dataflow/graph + proof-carrying invariants.)
-- **`03-no-engine-software/`** - Exploring software where traditional hand-authored engines dissolve into direct learned dynamics bounded by formal guardrails.
-- **`04-below-binary/`** - Toy experiments and notes on continuous/analog computation vs. brittle digital rounding.
+- **Physical noise & information bounds** (digital restoration, word/cache-line geometry, spatial communication lower bounds).
+- **Fault isolation & protocol boundaries** whenever untrusted external inputs enter.
+- **Formal verification (Z3 / SMT / proof-carrying code)** - which becomes *more* essential once humans stop reading the implementation.
 
 ## Status
 
-Started on a surreal Monday in December 2026. Work in progress, intentionally provocative, strictly falsifiable.
-
-Issues, brutal counter-arguments, and weird experiments are very welcome.
+Open research playground started December 14, 2026. Every claim is tagged by evidence type (proof, real hardware data, emulation, or measurement) and designed to be falsifiable.
