@@ -1,0 +1,14 @@
+integer logarithm controls pass
+chip 1 plug-in channel: 3.54079646 <= C <= 3.54079648 bits/use
+chip 2 plug-in channel: 3.51518362 <= C <= 3.51518363 bits/use
+per-bit error=0.00 information >= 98304.000000 bits
+per-bit error=0.01 information >= 90361.711569 bits
+per-bit error=0.02 information >= 84399.828906 bits
+modes=      1 required average SNR >= 544031.71284 dB (rounded)
+modes=     32 required average SNR >= 17000.99103 dB (rounded)
+modes=   1024 required average SNR >= 531.28097 dB (rounded)
+modes=  32768 required average SNR >= 16.50652 dB (rounded)
+modes=  98304 required average SNR >= 4.10974 dB (rounded)
+modes=1000000 required average SNR >= -8.74675 dB (rounded)
+normalized squared signal limit >= 125267.93121 noise variances
+illustrative capacitive signal energy at 300 K >= 2.59427e-16 J
