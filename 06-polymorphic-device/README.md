@@ -38,4 +38,10 @@ python host.py send meeting --port "$PORT" --now
 python host.py send breathe --port "$PORT"
 ```
 
-**Ověřeno na počítači.** Z3, nativní C včetně sanitizérů, překlad pro LX106 dvěma verzemi GCC, kontrola obrazu přes esptool, běh jádra v QEMU a shoda všech 130 stavů OLED. **Na fyzické desce zatím neověřeno.** Energetický strop je podmíněný limity příkonu a doby jednotlivých operací uvedenými v [důkazu](SPEC.md).
+**Ověřeno na fyzické desce (14. 12. 2026).** Přiložený 2 640bajtový `firmware/receiver.bin` byl bez úprav nahrán a ověřen (`verify_flash` OK) na skutečné desce IdeaSpark ESP8266MOD (`ESP8266EX`, 26 MHz krystal, 4 MB flash, CH340 USB-UART). Oba Z3-ověřené pakety (`meeting` 32 B kódu i `breathe` 192 B kódu) proběhly za sebou bez přeflashování až do `DONE | sleep requested` - SSD1306 na `0x3C` (GPIO12/14) vykreslil obraz pixelově přesně a modrá LED na GPIO2 fungovala správně (aktivní v nule). Zbývá pouze změřit skutečný odběr proudu v hlubokém spánku ampérmetrem.
+
+| Úloha A: `meeting` (32 B kódu + 1 024 B OLED) | Úloha B: `breathe` (192 B kódu + 1 024 B OLED, stejný 2 640B přijímač) |
+|---|---|
+| ![Fyzická deska IdeaSpark ESP8266MOD zobrazující 14:00 SCHŮZKA](hardware-meeting.jpg) | ![Stejná deska přepnutá bez přeflashování na 60s dýchací metronom se svítící modrou LED](hardware-breathe.jpg) |
+
+*Také ověřeno na počítači:* Z3, nativní C včetně sanitizérů, překlad pro LX106 dvěma verzemi GCC, kontrola obrazu přes esptool, běh jádra v QEMU a shoda všech 130 stavů OLED. Energetický strop je podmíněný limity příkonu a doby jednotlivých operací uvedenými v [důkazu](SPEC.md).

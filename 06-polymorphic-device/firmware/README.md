@@ -2,7 +2,7 @@
 
 Přiložený [receiver.bin](receiver.bin) je jediný obraz pro adresu `0x00000`. Přijme oba programy přes USB–UART. Wi-Fi ani ESP-NOW se neinicializují. K prvnímu nahrání stačí Python a datový kabel. Křížový překladač je potřeba až ke změně firmwaru.
 
-> **Stav ověření.** Obraz prošel kontrolou formátu ESP8266 a kontrolního součtu. Kód přijímače běžel nativně i na CPU modelu LX106. Fyzickou desku jsme při přípravě neměli připojenou. Zvlášť zbývá potvrdit boot, variantu OLED, polaritu LED, skutečný čas a pokles odběru při spánku.
+> **Stav ověření.** Obraz prošel kontrolou formátu ESP8266 a kontrolního součtu, běžel nativně i na CPU modelu LX106 a **14. 12. 2026 byl ověřen na fyzické desce IdeaSpark ESP8266MOD** (`ESP8266EX`, 26 MHz, 4 MB flash, CH340): boot z `0x00000`, OLED SSD1306 na `0x3C` (GPIO12/14), modrá LED na GPIO2 (aktivní v nule) i oba Z3-ověřené pakety (`meeting` a `breathe`) za sebou bez přeflashování až do `DONE | sleep requested`. Měření skutečného poklesu proudu v hlubokém spánku ampérmetrem zatím zbývá.
 
 ## 1. Zkontroluj variantu
 
