@@ -1,5 +1,5 @@
 // Included in namespace hierarchy. Store one coefficient and its first
-// count per constant run. All endpoints, even the root sentinel, fit in U16.
+// count per constant run. All endpoints, except a possibly wider root prefix, fit in U16.
 struct RunTable {
     std::vector<Small> first;
     std::vector<U> coefficient;
@@ -13,7 +13,7 @@ struct RunTable {
         first.shrink_to_fit(); coefficient.shrink_to_fit();
     }
     W bytes() const { return first.size()*sizeof(Small)+coefficient.size()*sizeof(U); }
-    static U locate(const std::vector<Small>& keys,U value,Work& w) {
+    template<class Key> static U locate(const std::vector<Key>& keys,U value,Work& w) {
         assert(keys.size()>=2 && value<keys.back());
         U a=0,b=U(keys.size()-1);
         while(b-a>1) {
@@ -26,9 +26,9 @@ struct RunTable {
     }
 };
 
-struct Compact {
+template<class Key> struct Compact {
     std::array<RunTable,HEIGHT+1> runs;
-    std::vector<Small> header;
+    std::vector<Key> header;
     W init(std::array<Level,HEIGHT+1>& level,std::vector<U>& prefix) {
         W size=0;
         for(U h=0;h<=HEIGHT;++h){
@@ -36,11 +36,11 @@ struct Compact {
             size+=runs[h].bytes();
             std::vector<U>{}.swap(level[h].r);
         }
-        assert(prefix.back()<=std::numeric_limits<Small>::max());
-        for(U key:runs.back().first)header.push_back(Small(prefix[key]));
+        assert(prefix.back()<=std::numeric_limits<Key>::max());
+        for(U key:runs.back().first)header.push_back(Key(prefix[key]));
         header.shrink_to_fit();
         std::vector<U>{}.swap(prefix);
-        return size+header.size()*sizeof(Small);
+        return size+header.size()*sizeof(Key);
     }
     Record unpack(W word,Work& w) const {
         const auto& root=runs.back();

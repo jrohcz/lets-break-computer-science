@@ -36,7 +36,7 @@ Euclidean division proves the local inverse. Induction proves that valid encodin
 
 Let D be the radix, S the allowed total and q the header length. For nonroot groups of n people, budget max(0,ceil(log_D(8ⁿ))−k) digits in the entire subtree. At the root budget S−q. Each node's private d is its budget minus both child budgets. The edit path length is q plus one d from each height. Everything is integer-exact.
 
-[plan.py](plan.py) computes the vector convolutions by packing polynomial coefficients into sufficiently wide chunks of one integer and squaring it. The square of the sum of coefficients bounds every coefficient, so there is no carry across chunks. [tree.cpp](tree.cpp) recomputes them by plain nested loops and compares every level's fingerprint. The [chosen widths and label counts](levels.csv) fit. Dropping k from 25 to 24 for binary, or 9 to 8 for base five, [overflows the header](choices.txt). This comparison does not establish optimal path lengths.
+[plan.py](plan.py) computes the vector convolutions by packing polynomial coefficients into sufficiently wide chunks of one integer and squaring it. The square of the sum of coefficients bounds every coefficient, so there is no carry across chunks. The [shared codec](codec.hpp) used by [tree.cpp](tree.cpp) recomputes them by plain nested loops and compares every level's fingerprint. The [chosen widths and label counts](levels.csv) fit. Dropping k from 25 to 24 for binary, or 9 to 8 for base five, [overflows the header](choices.txt). This comparison does not establish optimal path lengths.
 
 ## Test and hidden work
 
