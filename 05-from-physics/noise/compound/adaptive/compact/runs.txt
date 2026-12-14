@@ -1,0 +1,184 @@
+first
+mode 4 positions 259 nodes 563985
+1 nodes 500054 active 2558628 branches 3000324
+2 nodes 58980 active 1683693 branches 564667
+3 nodes 4622 active 811428 branches 60379
+4 nodes 309 active 327150 branches 4650
+5 nodes 19 active 117602 branches 309
+6 nodes 1 active 32769 branches 19
+assigned min median max 6 70 180 total 2692592 references 5531270 digest 1a28f6804a1b836a
+reader table bytes 19048482 writer table bytes 8487171 excluding code, header and scratch
+device 1 messages 32769 distinct readout sequences 18625721841 max probes 6
+device 2 messages 32769 distinct readout sequences 12335522216 max probes 6
+consecutive changes min upper-median max 1 67 198 total 2703286
+PASS both chips, full support tree, two negative controls per chip
+mode 0 positions 476 nodes 599815
+1 nodes 534855 active 2956229 branches 3209130
+2 nodes 60008 active 1862513 branches 573580
+3 nodes 4623 active 858230 branches 60433
+4 nodes 309 active 334616 branches 4650
+5 nodes 19 active 117602 branches 309
+6 nodes 1 active 32769 branches 19
+assigned min median max 6 103 464 total 4215893 references 6161959 digest c83f2523de028b0c
+reader table bytes 20206214 writer table bytes 15598044 excluding code, header and scratch
+device 1 messages 32769 distinct readout sequences 20472965717 max probes 6
+device 2 messages 32769 distinct readout sequences 14726528341 max probes 6
+consecutive changes min upper-median max 1 58 260 total 2313381
+PASS both chips, full support tree, two negative controls per chip
+mode 1 positions 473 nodes 599815
+1 nodes 534855 active 2956229 branches 3209130
+2 nodes 60008 active 1862513 branches 573580
+3 nodes 4623 active 858230 branches 60433
+4 nodes 309 active 334616 branches 4650
+5 nodes 19 active 117602 branches 309
+6 nodes 1 active 32769 branches 19
+assigned min median max 6 95 434 total 3863636 references 6161959 digest 80da83945a72272f
+reader table bytes 20206214 writer table bytes 15499737 excluding code, header and scratch
+device 1 messages 32769 distinct readout sequences 20472965717 max probes 6
+device 2 messages 32769 distinct readout sequences 14726528341 max probes 6
+consecutive changes min upper-median max 1 52 226 total 2029166
+PASS both chips, full support tree, two negative controls per chip
+mode 2 positions 289 nodes 588322
+1 nodes 523789 active 2782776 branches 3142734
+2 nodes 59580 active 1780899 branches 570149
+3 nodes 4624 active 833326 branches 60428
+4 nodes 309 active 329262 branches 4650
+5 nodes 19 active 117602 branches 309
+6 nodes 1 active 32769 branches 19
+assigned min median max 6 79 280 total 3124418 references 5876634 digest 76cf4b08f1901970
+reader table bytes 19834942 writer table bytes 9470241 excluding code, header and scratch
+device 1 messages 32769 distinct readout sequences 19216044891 max probes 6
+device 2 messages 32769 distinct readout sequences 13219299216 max probes 6
+consecutive changes min upper-median max 1 43 213 total 1664709
+PASS both chips, full support tree, two negative controls per chip
+mode 3 positions 280 nodes 588455
+1 nodes 524125 active 2783669 branches 3144750
+2 nodes 59385 active 1780625 branches 568367
+3 nodes 4616 active 833580 branches 60349
+4 nodes 309 active 329371 branches 4650
+5 nodes 19 active 117602 branches 309
+6 nodes 1 active 32769 branches 19
+assigned min median max 6 69 246 total 2696601 references 5877616 digest f9be8caa882a647c
+reader table bytes 19836626 writer table bytes 9175320 excluding code, header and scratch
+device 1 messages 32769 distinct readout sequences 19207331812 max probes 6
+device 2 messages 32769 distinct readout sequences 13187942033 max probes 6
+consecutive changes min upper-median max 1 38 189 total 1474722
+PASS both chips, full support tree, two negative controls per chip
+mode 5 positions 261 nodes 564045
+1 nodes 499986 active 2557316 branches 2999916
+2 nodes 59105 active 1684578 branches 565902
+3 nodes 4625 active 812742 branches 60422
+4 nodes 309 active 327888 branches 4650
+5 nodes 19 active 117602 branches 309
+6 nodes 1 active 32769 branches 19
+assigned min median max 6 70 176 total 2672191 references 5532895 digest 8e6c1553e3b284a0
+reader table bytes 19052442 writer table bytes 8552709 excluding code, header and scratch
+device 1 messages 32769 distinct readout sequences 18664295554 max probes 6
+device 2 messages 32769 distinct readout sequences 12426035028 max probes 6
+consecutive changes min upper-median max 1 68 204 total 2698798
+PASS both chips, full support tree, two negative controls per chip
+mode 6 positions 270 nodes 564417
+1 nodes 500488 active 2575235 branches 3002928
+2 nodes 58970 active 1691803 branches 564805
+3 nodes 4630 active 813821 branches 60480
+4 nodes 309 active 328105 branches 4650
+5 nodes 19 active 117602 branches 309
+6 nodes 1 active 32769 branches 19
+assigned min median max 6 70 182 total 2659639 references 5559335 digest d5155b6edc1fbb7e
+reader table bytes 19063310 writer table bytes 8847630 excluding code, header and scratch
+device 1 messages 32769 distinct readout sequences 18938498245 max probes 6
+device 2 messages 32769 distinct readout sequences 12944431039 max probes 6
+consecutive changes min upper-median max 1 68 202 total 2696864
+PASS both chips, full support tree, two negative controls per chip
+second
+mode 4 positions 287 nodes 593007
+1 nodes 528152 active 2717818 branches 3168912
+2 nodes 59943 active 1704176 branches 602852
+3 nodes 4583 active 807651 branches 61539
+4 nodes 309 active 327166 branches 4619
+5 nodes 19 active 117602 branches 309
+6 nodes 1 active 32769 branches 19
+assigned min median max 6 70 193 total 2722671 references 5707182 digest 832569925af72864
+reader table bytes 20112851 writer table bytes 9404703 excluding code, header and scratch
+device 1 messages 32769 distinct readout sequences 18496002563 max probes 6
+device 2 messages 32769 distinct readout sequences 12055602843 max probes 6
+consecutive changes min upper-median max 1 69 213 total 2787418
+PASS both chips, full support tree, two negative controls per chip
+mode 0 positions 477 nodes 639260
+1 nodes 573231 active 3155820 branches 3439386
+2 nodes 61108 active 1897017 branches 613939
+3 nodes 4592 active 855113 branches 61657
+4 nodes 309 active 334616 branches 4619
+5 nodes 19 active 117602 branches 309
+6 nodes 1 active 32769 branches 19
+assigned min median max 6 104 455 total 4312701 references 6392937 digest 68ad3bd625bbf7a0
+reader table bytes 21609591 writer table bytes 15630813 excluding code, header and scratch
+device 1 messages 32769 distinct readout sequences 20294033368 max probes 6
+device 2 messages 32769 distinct readout sequences 14358352706 max probes 6
+consecutive changes min upper-median max 1 61 270 total 2446631
+PASS both chips, full support tree, two negative controls per chip
+mode 1 positions 469 nodes 639260
+1 nodes 573231 active 3155820 branches 3439386
+2 nodes 61108 active 1897017 branches 613939
+3 nodes 4592 active 855113 branches 61657
+4 nodes 309 active 334616 branches 4619
+5 nodes 19 active 117602 branches 309
+6 nodes 1 active 32769 branches 19
+assigned min median max 6 96 430 total 3948305 references 6392937 digest cd5a6b4c78d97e67
+reader table bytes 21609591 writer table bytes 15368661 excluding code, header and scratch
+device 1 messages 32769 distinct readout sequences 20294033368 max probes 6
+device 2 messages 32769 distinct readout sequences 14358352706 max probes 6
+consecutive changes min upper-median max 1 55 243 total 2147468
+PASS both chips, full support tree, two negative controls per chip
+mode 2 positions 290 nodes 624401
+1 nodes 558840 active 2983112 branches 3353040
+2 nodes 60647 active 1808113 branches 609728
+3 nodes 4585 active 828281 branches 61554
+4 nodes 309 active 329276 branches 4619
+5 nodes 19 active 117602 branches 309
+6 nodes 1 active 32769 branches 19
+assigned min median max 6 81 281 total 3170857 references 6099153 digest 2a9dcb7e50084559
+reader table bytes 21128079 writer table bytes 9503010 excluding code, header and scratch
+device 1 messages 32769 distinct readout sequences 19322558013 max probes 6
+device 2 messages 32769 distinct readout sequences 13131163324 max probes 6
+consecutive changes min upper-median max 1 45 212 total 1731052
+PASS both chips, full support tree, two negative controls per chip
+mode 3 positions 275 nodes 624927
+1 nodes 559521 active 2983679 branches 3357126
+2 nodes 60496 active 1808152 branches 608353
+3 nodes 4581 active 828854 branches 61510
+4 nodes 309 active 329334 branches 4619
+5 nodes 19 active 117602 branches 309
+6 nodes 1 active 32769 branches 19
+assigned min median max 6 70 248 total 2740275 references 6100390 digest 205c3a0c8b5dd492
+reader table bytes 21142955 writer table bytes 9011475 excluding code, header and scratch
+device 1 messages 32769 distinct readout sequences 19237487151 max probes 6
+device 2 messages 32769 distinct readout sequences 13053769843 max probes 6
+consecutive changes min upper-median max 1 39 187 total 1496736
+PASS both chips, full support tree, two negative controls per chip
+mode 5 positions 273 nodes 593675
+1 nodes 528772 active 2720482 branches 3172632
+2 nodes 59981 active 1705882 branches 603329
+3 nodes 4593 active 808712 branches 61630
+4 nodes 309 active 327757 branches 4619
+5 nodes 19 active 117602 branches 309
+6 nodes 1 active 32769 branches 19
+assigned min median max 6 70 190 total 2712752 references 5713204 digest b9e8c0a4d00c6521
+reader table bytes 20135347 writer table bytes 8945937 excluding code, header and scratch
+device 1 messages 32769 distinct readout sequences 18550531175 max probes 6
+device 2 messages 32769 distinct readout sequences 12132899479 max probes 6
+consecutive changes min upper-median max 1 69 202 total 2778552
+PASS both chips, full support tree, two negative controls per chip
+mode 6 positions 285 nodes 596459
+1 nodes 531625 active 2749893 branches 3189750
+2 nodes 59912 active 1715956 branches 602482
+3 nodes 4593 active 811036 branches 61637
+4 nodes 309 active 327968 branches 4619
+5 nodes 19 active 117602 branches 309
+6 nodes 1 active 32769 branches 19
+assigned min median max 6 68 189 total 2695616 references 5755224 digest 954ca1ee3bc56a1f
+reader table bytes 20222731 writer table bytes 9339165 excluding code, header and scratch
+device 1 messages 32769 distinct readout sequences 18861103930 max probes 6
+device 2 messages 32769 distinct readout sequences 12622859332 max probes 6
+consecutive changes min upper-median max 1 68 209 total 2783094
+PASS both chips, full support tree, two negative controls per chip
