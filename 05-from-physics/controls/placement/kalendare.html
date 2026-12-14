@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="cs">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stejná data, čtyři uspořádání</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ee;color:#192f34;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,94%);margin:clamp(16px,4vw,48px) auto;padding:0 6px}
+header,.row,.buttons,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,.small{font:600 12px/1.4 monospace;text-transform:uppercase;letter-spacing:1px;color:#326459}
+h1{font-size:clamp(30px,5.6vw,52px);line-height:1.04;margin:16px 0 12px;letter-spacing:-.05em}
+p{margin:8px 0 16px}article,section{border:1px solid #d5dad3;background:#fff;border-radius:16px;padding:clamp(14px,2.4vw,24px)}
+section{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:center}
+.buttons{background:#e8eeea;border-radius:12px;padding:4px;gap:4px}
+button{color:#23524e;background:transparent;border:0;border-radius:9px;min-height:44px;font:650 15px/1.3 system-ui;cursor:pointer;padding:9px;flex:1}
+button[aria-pressed=true]{color:white;background:#09695e}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #b5521b;outline-offset:3px}
+output,b{font-variant-numeric:tabular-nums}output{color:#09695e;font-weight:750}
+input{margin:6px 0 0;width:100%;accent-color:#09695e;display:block;cursor:pointer}
+.legend{margin:13px 0;font-size:13px;color:#425b5f;flex-wrap:wrap;gap:6px}
+i{display:inline-block;width:10px;height:10px;background:#ca5019;margin-right:5px;border-radius:2px}
+#charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+h2{font-size:clamp(17px,2.6vw,21px);line-height:1.12;letter-spacing:-.03em;margin:0}
+b{font:700 clamp(19px,3vw,26px) monospace;color:#a43c11}
+canvas{display:block;width:100%;height:auto;margin:12px 0 10px}
+article p{font-size:14px;line-height:1.4;color:#425b5f;margin:0}
+details{margin:15px 0;padding:15px 0;border-block:1px solid #ced5cf}
+summary{font-weight:bold;cursor:pointer}details p{max-width:79ch}
+footer{font-size:13px;color:#455d5e}
+@media(max-width:700px){section{grid-template-columns:1fr;gap:12px}#charts{grid-template-columns:1fr}body{font-size:15px}header{font-size:10px}button{font-size:14px}article p{font-size:13px}}
+</style>
+<main>
+<header><span>Uložení dat / experiment</span><span>5,625 MiB</span></header>
+<h1>Stejná data, čtyři uspořádání</h1>
+<p>Pro 32 768 lidí ukládáme na každou minutu dne jediný bit „volno“ nebo „obsazeno“. Změň otázku a sleduj, do kolika stránek paměti zasahuje odpověď.</p>
+<section>
+<div class="buttons" role="group" aria-label="Typ otázky">
+<button id="minute" aria-pressed="true">Kdo má teď volno?</button>
+<button id="person" aria-pressed="false">Kdy mám volno?</button>
+</div>
+<div>
+<div class="row"><label for="slider" id="purpose">Minuta dne</label><output id="value" for="slider">11:51</output></div>
+<input type="range" min="0" max="1439" id="slider" value="711">
+</div>
+</section>
+<div class="legend"><span><i></i>Stránky obsahující odpověď</span><span>1 políčko = 4 KiB · celkem 1 440 stránek</span></div>
+<div id="charts" aria-live="polite">
+<article><div class="row"><h2>Po lidech</h2><b></b></div><canvas width="898" height="158" aria-hidden="true"></canvas><p>Všechny minuty jednoho člověka leží vedle sebe. Občas jeho záznam přechází do další stránky.</p></article>
+<article><div class="row"><h2>Po minutách</h2><b></b></div><canvas width="898" height="158" aria-hidden="true"></canvas><p>Do jedné stránky se přesně vejde 32 768 lidí. Každá minuta tak má vlastní stránku.</p></article>
+<article><div class="row"><h2>Obdélníky</h2><b></b></div><canvas width="898" height="158" aria-hidden="true"></canvas><p>Jedna stránka pojme 1 024 lidí na 32 minut. Oba dotazy teď potřebují jen několik desítek stránek.</p></article>
+<article><div class="row"><h2>Po kruhu</h2><b></b></div><canvas width="898" height="158" aria-hidden="true"></canvas><p>Každou skupinu lidí posuneme v čase. Tím se oba dotazy vyrovnají na 38 stránek. To je nejlepší možná záruka v tomto modelu.</p></article>
+</div>
+<details>
+<summary>Proč pro oba dotazy nestačí 37 stránek?</summary>
+<p>Na jedné stránce je 32 768 různých dvojic člověk–minuta. Označme podíl všech lidí na stránce jako <em>x</em> a podíl všech minut jako <em>y</em>. Platí <em>xy ≥ 1/1 440</em>, protože tolik z celé tabulky stránka obsahuje. Proto <em>x + y ≥ 2/√1 440</em>.</p>
+<p>Sečtením přes všechny stránky dostaneme součet průměrných počtů stránek obou dotazů. Ten je alespoň 2√1 440 ≈ 75,89. Kdyby každý dotaz zabral nejvýš 37 stránek, součet by byl nejvýš 74. Kruhové rozložení se do 38 stránek skutečně vejde.</p>
+<p>Jde o hranici pro pevné adresy s jedním bitem na dvojici a přesné odpovědi pro libovolná data. Komprese, další kopie nebo omezení možných kalendářů pravidla mění.</p>
+</details>
+<footer>Políčka jsou seřazená podle čísla logické stránky zleva doprava a po řádcích. Počet stránek neříká, kolik čtení provede disk ani jak dlouho dotaz potrvá. Složitější adresování navíc stojí čas procesoru.</footer>
+</main>
+<script>
+const $=s=>document.getElementById(s),slider=$('slider'),values=[711,0];
+let mode=0;
+function ids(mode,q) {
+ const groups=[new Set(),new Set(),new Set(),new Set()];
+ if(mode===0){
+   for(let p=0;p<1440;p++)groups[0].add(p);
+   groups[1].add(q);
+   for(let g=0;g<32;g++)groups[2].add(g*45+Math.floor(q/32));
+   for(let j=0;j<38;j++)groups[3].add((q+1440-j)%1440);
+ }else{
+   const first=Math.floor(q*1440/32768),last=Math.floor(((q+1)*1440-1)/32768);
+   groups[0].add(first);groups[0].add(last);
+   for(let p=0;p<1440;p++)groups[1].add(p);
+   for(let i=0;i<45;i++)groups[2].add(Math.floor(q/1024)*45+i);
+   for(let k=0;k<38;k++)groups[3].add((last+38*k)%1440);
+ }
+ return groups;
+}
+const fmt=t=>[Math.floor(t/60),t%60].map(n=>('0'+n).slice(-2)).join(':');
+function update(){
+ const q=Number(slider.value);
+ values[mode]=q;
+ $('value').value=mode===0?fmt(q):String(q+1);
+ slider.setAttribute('aria-valuetext',$('value').value);
+ const groups=ids(mode,q);
+ document.querySelectorAll('article').forEach((a,i)=>{
+   const ctx=a.querySelector('canvas').getContext('2d'),n=groups[i].size;
+   a.querySelector('b').textContent=String(n);
+   a.querySelector('b').setAttribute('aria-label',n+' '+(n===1?'stránka':n===2?'stránky':'stránek'));
+   for(let p=0;p<1440;p++){
+    ctx.fillStyle=groups[i].has(p)?'#ca5019':'#dce4e1';
+    ctx.fillRect((p%90)*10,Math.floor(p/90)*10,8,8);
+   }
+ });
+}
+function change(m){
+ mode=m;
+ $('minute').setAttribute('aria-pressed',String(m===0));
+ $('person').setAttribute('aria-pressed',String(m===1));
+ $('purpose').textContent=m===0?'Minuta dne':'Číslo člověka';
+ slider.max=m===0?1439:32767;slider.value=values[m];update();
+}
+$('minute').onclick=()=>change(0);$('person').onclick=()=>change(1);
+slider.oninput=update;update();
+</script>
+</html>

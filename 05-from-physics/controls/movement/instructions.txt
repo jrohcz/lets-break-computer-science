@@ -1,0 +1,160 @@
+
+/tmp/count.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.direct:
+
+0000000000000000 <direct>:
+   0:	c5 fd 6f 1d 00 00 00 	vmovdqa ymm3,YMMWORD PTR [rip+0x0]        # 8 <direct+0x8>
+   7:	00 
+			4: R_X86_64_PC32	.LC0-0x4
+   8:	48 8d 87 00 10 00 00 	lea    rax,[rdi+0x1000]
+   f:	c5 e9 ef d2          	vpxor  xmm2,xmm2,xmm2
+  13:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  1a:	00 00 00 00 
+  1e:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  25:	00 00 00 00 
+  29:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  30:	00 00 00 00 
+  34:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  3b:	00 00 00 00 
+  3f:	90                   	nop
+  40:	c5 fe 6f 07          	vmovdqu ymm0,YMMWORD PTR [rdi]
+  44:	c5 fe 6f 4f 20       	vmovdqu ymm1,YMMWORD PTR [rdi+0x20]
+  49:	48 83 c7 40          	add    rdi,0x40
+  4d:	62 f3 fd 28 25 c0 55 	vpternlogq ymm0,ymm0,ymm0,0x55
+  54:	62 f3 f5 28 25 c9 55 	vpternlogq ymm1,ymm1,ymm1,0x55
+  5b:	62 f2 fd 28 55 c0    	vpopcntq ymm0,ymm0
+  61:	62 f2 fd 28 55 c9    	vpopcntq ymm1,ymm1
+  67:	62 f2 65 28 7e c1    	vpermt2d ymm0,ymm3,ymm1
+  6d:	c5 ed fe d0          	vpaddd ymm2,ymm2,ymm0
+  71:	48 39 f8             	cmp    rax,rdi
+  74:	75 ca                	jne    40 <direct+0x40>
+  76:	62 f3 7d 28 39 d0 01 	vextracti32x4 xmm0,ymm2,0x1
+  7d:	c5 f9 fe c2          	vpaddd xmm0,xmm0,xmm2
+  81:	c5 f1 73 d8 08       	vpsrldq xmm1,xmm0,0x8
+  86:	c5 f9 fe c1          	vpaddd xmm0,xmm0,xmm1
+  8a:	c5 f1 73 d8 04       	vpsrldq xmm1,xmm0,0x4
+  8f:	c5 f9 fe c1          	vpaddd xmm0,xmm0,xmm1
+  93:	c5 f9 7e c0          	vmovd  eax,xmm0
+  97:	c5 f8 77             	vzeroupper
+  9a:	c3                   	ret
+
+Disassembly of section .text.views:
+
+0000000000000000 <views>:
+   0:	c5 fd 6f 1d 00 00 00 	vmovdqa ymm3,YMMWORD PTR [rip+0x0]        # 8 <views+0x8>
+   7:	00 
+			4: R_X86_64_PC32	.LC0-0x4
+   8:	48 8d 87 00 10 00 00 	lea    rax,[rdi+0x1000]
+   f:	c5 e9 ef d2          	vpxor  xmm2,xmm2,xmm2
+  13:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  1a:	00 00 00 00 
+  1e:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  25:	00 00 00 00 
+  29:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  30:	00 00 00 00 
+  34:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  3b:	00 00 00 00 
+  3f:	90                   	nop
+  40:	c5 fe 6f 07          	vmovdqu ymm0,YMMWORD PTR [rdi]
+  44:	c5 fe 6f 4f 20       	vmovdqu ymm1,YMMWORD PTR [rdi+0x20]
+  49:	48 83 c7 40          	add    rdi,0x40
+  4d:	62 f3 fd 28 25 c0 55 	vpternlogq ymm0,ymm0,ymm0,0x55
+  54:	62 f3 f5 28 25 c9 55 	vpternlogq ymm1,ymm1,ymm1,0x55
+  5b:	62 f2 fd 28 55 c0    	vpopcntq ymm0,ymm0
+  61:	62 f2 fd 28 55 c9    	vpopcntq ymm1,ymm1
+  67:	62 f2 65 28 7e c1    	vpermt2d ymm0,ymm3,ymm1
+  6d:	c5 ed fe d0          	vpaddd ymm2,ymm2,ymm0
+  71:	48 39 c7             	cmp    rdi,rax
+  74:	75 ca                	jne    40 <views+0x40>
+  76:	62 f3 7d 28 39 d0 01 	vextracti32x4 xmm0,ymm2,0x1
+  7d:	c5 f9 fe c2          	vpaddd xmm0,xmm0,xmm2
+  81:	c5 f1 73 d8 08       	vpsrldq xmm1,xmm0,0x8
+  86:	c5 f9 fe c1          	vpaddd xmm0,xmm0,xmm1
+  8a:	c5 f1 73 d8 04       	vpsrldq xmm1,xmm0,0x4
+  8f:	c5 f9 fe c1          	vpaddd xmm0,xmm0,xmm1
+  93:	c5 f9 7e c0          	vmovd  eax,xmm0
+  97:	c5 f8 77             	vzeroupper
+  9a:	c3                   	ret
+
+Disassembly of section .text.copied:
+
+0000000000000000 <copied>:
+   0:	55                   	push   rbp
+   1:	48 89 f1             	mov    rcx,rsi
+   4:	ba 00 10 00 00       	mov    edx,0x1000
+   9:	48 89 fe             	mov    rsi,rdi
+   c:	48 89 cf             	mov    rdi,rcx
+   f:	48 89 e5             	mov    rbp,rsp
+  12:	48 83 e4 e0          	and    rsp,0xffffffffffffffe0
+  16:	e8 00 00 00 00       	call   1b <copied+0x1b>
+			17: R_X86_64_PLT32	memcpy-0x4
+  1b:	c5 fd 6f 1d 00 00 00 	vmovdqa ymm3,YMMWORD PTR [rip+0x0]        # 23 <copied+0x23>
+  22:	00 
+			1f: R_X86_64_PC32	.LC0-0x4
+  23:	c5 e9 ef d2          	vpxor  xmm2,xmm2,xmm2
+  27:	48 89 c6             	mov    rsi,rax
+  2a:	48 8d 80 00 10 00 00 	lea    rax,[rax+0x1000]
+  31:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  38:	00 00 00 00 
+  3c:	0f 1f 40 00          	nop    DWORD PTR [rax+0x0]
+  40:	c5 fe 6f 06          	vmovdqu ymm0,YMMWORD PTR [rsi]
+  44:	c5 fe 6f 4e 20       	vmovdqu ymm1,YMMWORD PTR [rsi+0x20]
+  49:	48 83 c6 40          	add    rsi,0x40
+  4d:	62 f3 fd 28 25 c0 55 	vpternlogq ymm0,ymm0,ymm0,0x55
+  54:	62 f3 f5 28 25 c9 55 	vpternlogq ymm1,ymm1,ymm1,0x55
+  5b:	62 f2 fd 28 55 c0    	vpopcntq ymm0,ymm0
+  61:	62 f2 fd 28 55 c9    	vpopcntq ymm1,ymm1
+  67:	62 f2 65 28 7e c1    	vpermt2d ymm0,ymm3,ymm1
+  6d:	c5 ed fe d0          	vpaddd ymm2,ymm2,ymm0
+  71:	48 39 f0             	cmp    rax,rsi
+  74:	75 ca                	jne    40 <copied+0x40>
+  76:	62 f3 7d 28 39 d0 01 	vextracti32x4 xmm0,ymm2,0x1
+  7d:	c5 f9 fe c2          	vpaddd xmm0,xmm0,xmm2
+  81:	c5 f1 73 d8 08       	vpsrldq xmm1,xmm0,0x8
+  86:	c5 f9 fe c1          	vpaddd xmm0,xmm0,xmm1
+  8a:	c5 f1 73 d8 04       	vpsrldq xmm1,xmm0,0x4
+  8f:	c5 f9 fe c1          	vpaddd xmm0,xmm0,xmm1
+  93:	c5 f9 7e c0          	vmovd  eax,xmm0
+  97:	c5 f8 77             	vzeroupper
+  9a:	c9                   	leave
+  9b:	c3                   	ret
+
+Disassembly of section .text.range_loop:
+
+0000000000000000 <range_loop>:
+   0:	c5 fd 6f 1d 00 00 00 	vmovdqa ymm3,YMMWORD PTR [rip+0x0]        # 8 <range_loop+0x8>
+   7:	00 
+			4: R_X86_64_PC32	.LC0-0x4
+   8:	48 8d 87 00 10 00 00 	lea    rax,[rdi+0x1000]
+   f:	c5 e9 ef d2          	vpxor  xmm2,xmm2,xmm2
+  13:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  1a:	00 00 00 00 
+  1e:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  25:	00 00 00 00 
+  29:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  30:	00 00 00 00 
+  34:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  3b:	00 00 00 00 
+  3f:	90                   	nop
+  40:	c5 fe 6f 07          	vmovdqu ymm0,YMMWORD PTR [rdi]
+  44:	c5 fe 6f 4f 20       	vmovdqu ymm1,YMMWORD PTR [rdi+0x20]
+  49:	48 83 c7 40          	add    rdi,0x40
+  4d:	62 f3 fd 28 25 c0 55 	vpternlogq ymm0,ymm0,ymm0,0x55
+  54:	62 f3 f5 28 25 c9 55 	vpternlogq ymm1,ymm1,ymm1,0x55
+  5b:	62 f2 fd 28 55 c0    	vpopcntq ymm0,ymm0
+  61:	62 f2 fd 28 55 c9    	vpopcntq ymm1,ymm1
+  67:	62 f2 65 28 7e c1    	vpermt2d ymm0,ymm3,ymm1
+  6d:	c5 ed fe d0          	vpaddd ymm2,ymm2,ymm0
+  71:	48 39 c7             	cmp    rdi,rax
+  74:	75 ca                	jne    40 <range_loop+0x40>
+  76:	62 f3 7d 28 39 d0 01 	vextracti32x4 xmm0,ymm2,0x1
+  7d:	c5 f9 fe c2          	vpaddd xmm0,xmm0,xmm2
+  81:	c5 f1 73 d8 08       	vpsrldq xmm1,xmm0,0x8
+  86:	c5 f9 fe c1          	vpaddd xmm0,xmm0,xmm1
+  8a:	c5 f1 73 d8 04       	vpsrldq xmm1,xmm0,0x4
+  8f:	c5 f9 fe c1          	vpaddd xmm0,xmm0,xmm1
+  93:	c5 f9 7e c0          	vmovd  eax,xmm0
+  97:	c5 f8 77             	vzeroupper
+  9a:	c3                   	ret
