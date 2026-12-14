@@ -6,7 +6,7 @@ Take exactly the [same two sets of Ember observations](../../rram/). Change just
 |---:|---:|---:|---:|
 | 1 | 5 | 5 | 6 |
 | 2 | 25 | 25 | 36 |
-| 3 | 125 | **at least 131** | 216 |
+| 3 | 125 | **131** | 216 |
 
 This first difference at length three lets us store any seven-bit value (128 possibilities) in three modeled positions. The underlying data are already quantized, limited, and collected at different addresses for different settings. The guarantee depends on the named support sets, including the absence of unseen indices. No new chip writes, calibration or generalization to arbitrary addresses is claimed.
 
@@ -32,7 +32,7 @@ Strip those two settings to obtain the 13-letter core. Let aₖ be the largest c
 
     Σₖ binomial(m,k) · 2^(m−k) · aₖ.
 
-The empty word gives a₀=1. For k=1,2 the script forms the confusion graph on all 13ᵏ words. It removes a vertex whose closed neighborhood contains that of another vertex, a safe replacement in any independent set. On what remains it recursively includes or excludes a chosen vertex, deleting its neighbors when included. This gives a₁=3 and a₂=9. Thus 5 and 25 are tight. The explicit code proves a₃≥33.
+The empty word gives a₀=1. For k=1,2 the script forms the confusion graph on all 13ᵏ words. It removes a vertex whose closed neighborhood contains that of another vertex, a safe replacement in any independent set. On what remains it recursively includes or excludes a chosen vertex, deleting its neighbors when included. This gives a₁=3 and a₂=9. Thus 5 and 25 are tight. The explicit code proves a₃≥33. A [separate integer certificate](THREE.md) proves a₃≤33 and therefore proves 131 is optimal in the complete three-position problem.
 
 This is a finite **compound channel** with a common encoder and decoder. See [Nayak and Rose, IEEE Transactions on Information Theory](https://doi.org/10.1109/TIT.2005.858987) for the corresponding capacity framework.
 

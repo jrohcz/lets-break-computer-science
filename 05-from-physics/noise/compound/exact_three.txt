@@ -1,0 +1,5 @@
+core words: 2197 after dominance: 928 closure: 931
+checked clique masks: 1042 scale: 1000000
+remaining words: 760 final cover numerator: 33998728 < 34000000
+branches: 32 positive weights checked: 5895
+PASS: three-symbol core optimum 33, plus 98 gives exactly 131 messages

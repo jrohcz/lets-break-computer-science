@@ -71,4 +71,4 @@ Run with Python 3 and a C++20 compiler for the common trace generator.
 
 [Continuous state and noisy readout](INFORMATION.md) gives a lower bound before choosing a storage alphabet and checks the channel capacities of the two empirical tables.
 
-[Fixed-device follow-up](compound/README.md). If a whole word stays on a single unknown chip, three positions already carry at least 131 messages instead of 125, using the same read sets.
+[Fixed-device follow-up](compound/README.md). If a whole word stays on a single unknown chip, three positions carry exactly 131 messages instead of 125, using the same read sets.
