@@ -1,0 +1,36 @@
+# Nandland Go Board, iCE40HX1K VQ100. Pin provenance in PLAN.md.
+set_io clk 15
+set_io sw[0] 53
+set_io sw[1] 51
+set_io sw[2] 54
+set_io sw[3] 52
+set_io led[0] 56
+set_io led[1] 57
+set_io led[2] 59
+set_io led[3] 60
+# Segment A in bit 6, G in bit 0. Left display is segment 1.
+set_io left[6] 3
+set_io left[5] 4
+set_io left[4] 93
+set_io left[3] 91
+set_io left[2] 90
+set_io left[1] 1
+set_io left[0] 2
+set_io right[6] 100
+set_io right[5] 99
+set_io right[4] 97
+set_io right[3] 95
+set_io right[2] 94
+set_io right[1] 8
+set_io right[0] 96
+set_io hsync 26
+set_io vsync 27
+set_io red[0] 36
+set_io red[1] 37
+set_io red[2] 40
+set_io green[0] 29
+set_io green[1] 30
+set_io green[2] 33
+set_io blue[0] 28
+set_io blue[1] 41
+set_io blue[2] 42
