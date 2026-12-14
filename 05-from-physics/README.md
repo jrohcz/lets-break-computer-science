@@ -13,6 +13,7 @@ This is a research notebook. The initial hypothesis is a question, not a conclus
 - [Order-sensitive calendar with one extra mutable bit](free-window/README.md)
 - [Earlier controls](controls/README.md)
 - [Live calendar with two interrupt sources in 512 bytes](live-calendar/README.md)
+- [Reboot recovery and live migration using a 13-byte medium](durable-calendar/README.md)
 - [Geometry, communication and two different errors](geometry/README.md)
 - [17 candidate machines](machine/README.md), [frozen predictions](machine/frozen.json) and [held-out results](machine/RESULTS.md)
 - [Address locality and memory size on a virtual CPU](scale/README.md)
