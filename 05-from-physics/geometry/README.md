@@ -46,6 +46,8 @@ On a tree each edge of the minimal connecting subtree separates sources, so it m
 
 The gap between 1.5 n and √3 n on the triangle is left open by this analysis. The perimeter formula alone does not exhibit a classical protocol at its price.
 
+[Follow-up for exact classical messages](three/README.md). A simultaneous three-way cut improves the lower bound to 1.507393356… n, strictly separating the exact classical problem from the half-perimeter benchmark, even with arbitrary relays. The 1% error statement above continues to use the original bound.
+
 ## Two meanings of “allow 1% error”
 
 The exact lower bound survives a 1% chance of getting the integer wrong. It need not survive a tolerance of **one percentage point of the population**. With input-independent common randomness, sample m distinct coordinates uniformly without replacement. A and B each send those m bits to C, which uses its local C bits. Count sample successes x and return the nearest integer to nx/m. Inputs must be fixed before the sample is drawn. If the parties have to send a new random seed or sample list, charge that separately.
