@@ -7,6 +7,7 @@ This is a research notebook. The initial hypothesis is a question, not a conclus
 - [Experiment contract and failure conditions](PROTOCOL.md)
 - [Mathematical sources and the gap between tensor wires and physical wires](SOURCES.md)
 - [Earlier controls](controls/README.md)
+- [What future edits force a machine to remember](one-bit/README.md)
 
 ## Initial questions
 
