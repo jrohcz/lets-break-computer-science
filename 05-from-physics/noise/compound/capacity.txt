@@ -1,0 +1,7 @@
+upper: every weighted clique, exponent and setting passed on 13 settings
+lower: mask 1 acyclic groups 4 same symbol counts, entropy passed
+lower: mask 8 acyclic groups 3 same symbol counts, entropy passed
+lower: mask 2 acyclic groups 3 same symbol counts, entropy passed
+5.651988792425212198 < effective alphabet < 5.651988792425212199
+2.498758604891845609 < bits per position < 2.498758604891845610
+PASS

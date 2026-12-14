@@ -35,3 +35,7 @@ Strip those two settings to obtain the 13-letter core. Let aₖ be the largest c
 The empty word gives a₀=1. For k=1,2 the script forms the confusion graph on all 13ᵏ words. It removes a vertex whose closed neighborhood contains that of another vertex, a safe replacement in any independent set. On what remains it recursively includes or excludes a chosen vertex, deleting its neighbors when included. This gives a₁=3 and a₂=9. Thus 5 and 25 are tight. The explicit code proves a₃≥33.
 
 This is a finite **compound channel** with a common encoder and decoder. See [Nayak and Rose, IEEE Transactions on Information Theory](https://doi.org/10.1109/TIT.2005.858987) for the corresponding capacity framework.
+
+## What happens at long lengths?
+
+The [capacity calculation and proof](CAPACITY.md) narrow the fixed-device rate to **2.49875860489… bits per position**. The upper and lower certificates use exactly the same word constraints, including cross-chip ambiguity. Neither the finite nor the asymptotic result presumes independent probabilities of errors.
