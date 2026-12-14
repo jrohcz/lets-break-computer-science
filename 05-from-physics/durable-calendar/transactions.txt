@@ -1,0 +1,9 @@
+all pairs enumerated for t=4..9
+V=12357644145419496 distance 1=4115389435817579646012, 2=926465818330218843918306208, 3=76354757942476646967355337785040
+lower bounds for atomic time changes of at most k meetings
+r=1 k=1 raw=54 crash>=67
+r=1 k=2 raw=54 crash>=85
+r=1 k=3 raw=54 crash>=101
+r=5 k=1 raw=61 crash>=74
+r=5 k=2 raw=61 crash>=92
+r=5 k=3 raw=61 crash>=108

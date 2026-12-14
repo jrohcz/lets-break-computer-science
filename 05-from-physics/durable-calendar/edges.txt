@@ -1,0 +1,22 @@
+independently enumerated small sizes 50
+all physical pairs checked in 40 small partitions
+T=1440, m=3; V states, E undirected time edits only
+r=1 V=12357644145419496 E=4115389435817579646012 raw=54 crash>=67
+r=4 V=790889225306847744 E=263384923892325097344768 raw=60 crash>=73
+r=5 V=1544705518177437000 E=514423679477197455751500 raw=61 crash>=74
+73 and 74 bit edge budgets 344732753249484100599808 698910239464707491627008
+r=5 maximum field=1 lower bound=74
+r=5 maximum field=2 lower bound=73
+r=5 maximum field=4 lower bound=72
+r=5 maximum field=8 lower bound=69
+r=5 maximum field=16 lower bound=63
+r=5 maximum field=32 lower bound=61
+r=5 maximum field=64 lower bound=61
+T m=3 r=1 raw lower upper
+16 15 17 31
+64 27 32 47
+256 39 48 63
+1440 54 67 83
+86400 89 114 131
+86400000 149 193 211
+86400000000 209 272 291
