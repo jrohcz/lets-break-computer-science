@@ -1,0 +1,7 @@
+125 labels 5 observed-support products 128421 used tuples 125 admitted after coarsening 274625 added 146204
+128 labels 11 observed-support products 123392 used tuples 940 admitted after coarsening 206393 added 83001
+131 labels 12 observed-support products 128004 used tuples 1288 admitted after coarsening 196640 added 68636
+12-label clique: [2, 9, 10, 12, 27, 28, 30, 34, 42, 44, 50, 58]
+after any three deletions all but these pairs must persist: [(12, 27), (12, 28), (27, 28)]
+for the three remaining pairs together, three deletions never suffice
+PASS: minimum labels 5, 11 (best 128-subset), 12, for these readers
