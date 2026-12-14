@@ -1,0 +1,140 @@
+==============================================================================
+PROOF-CARRYING NATIVE SILICON - LIVE PHYSICAL ESP32-C3 RUN
+Target: ESP32-C3 (RV32IMC, 160 MHz, HW SHA-256, HW RISC-V PMP, zero OS/VM)
+==============================================================================
+
+[0] SILICON MONITOR HANDSHAKE (PING)
+    magic          : PCS1
+    monitor code   : 2192 bytes (< 3072 B budget)
+    hw pmpcfg0     : 0xc080b08 (DATA RW-, CODE --X, all else DENIED)
+    code arena     : 0x40384000 (execute-only IBUS)
+    data arena     : 0x3fc83000 (RW no-exec DBUS)
+    m-mode secret  : 0x3fc82800 (outside PMP, U-mode DENIED)
+    exec_count     : 0
+
+[0b] LIVE SILICON CLOCK MEASUREMENT (mcycle CSR 0x7E2)
+    delta_cycles   : 41,115,020 cycles over 0.2562 s -> 160.48 MHz
+
+------------------------------------------------------------------------------
+[1] SYNTHESIZED NATIVE RV32I TASKS (Z3 PROVED + LIVE 160 MHz EXECUTION, ZERO REFLASH)
+------------------------------------------------------------------------------
+
+  Task 1: sensor_telemetry_filter
+    intent         : 8-sample signed telemetry aggregator (sum, min, max, spread>500 anomaly)
+    native binary  : 96 bytes (24 RV32I instructions, zero bytecode/VM)
+    Z3/SMT proof   : PROVED: ISA-safe, memory/MMIO-safe, CF-safe, terminating + functional spec
+    Z3 metrics     : max_steps=78, mem_checks=12, cf_checks=35, prove_time=3463.1 ms
+    HW HMAC-SHA256 : MATCH (c0e6d1104d43fb4baec741ac...)
+    silicon result : status=OK mcause=8 (Environment Call from U-mode (clean return))
+    silicon timing : 153 cycles @ 160.48 MHz = 0.95 us (incl. mret+trap)
+    verified out   : a0=0x3e8 a1=0x1 out[0..3]=['0x3e8', '0xffffffd6', '0x23a', '0x1']
+    canary_ok      : 1 (exec_count=1)
+
+  Task 2: xtea_encrypt
+    intent         : 32-round XTEA 64-bit block cipher with dynamic key-table indexing
+    native binary  : 152 bytes (38 RV32I instructions, zero bytecode/VM)
+    Z3/SMT proof   : PROVED: ISA-safe, memory/MMIO-safe, CF-safe, terminating + functional spec
+    Z3 metrics     : max_steps=844, mem_checks=68, cf_checks=32, prove_time=31.8 ms
+    HW HMAC-SHA256 : MATCH (d33c55f3903777843d10c9f8...)
+    silicon result : status=OK mcause=8 (Environment Call from U-mode (clean return))
+    silicon timing : 1013 cycles @ 160.48 MHz = 6.31 us (incl. mret+trap)
+    verified out   : a0=0x497df3d0 a1=0x72612cb5 out[0..3]=['0x497df3d0', '0x72612cb5', '0x10203', '0x4050607']
+    canary_ok      : 1 (exec_count=2)
+
+  Task 3: sort8_network
+    intent         : 19-comparator 8-element branching sorting network (Z3-proved sorted for all 2^256 inputs)
+    native binary  : 380 bytes (95 RV32I instructions, zero bytecode/VM)
+    Z3/SMT proof   : PROVED: ISA-safe, memory/MMIO-safe, CF-safe, terminating + functional spec
+    Z3 metrics     : max_steps=95, mem_checks=16, cf_checks=38, prove_time=3884.0 ms
+    HW HMAC-SHA256 : MATCH (74fb98e5f07f9375f1d1da86...)
+    silicon result : status=OK mcause=8 (Environment Call from U-mode (clean return))
+    silicon timing : 133 cycles @ 160.48 MHz = 0.83 us (incl. mret+trap)
+    verified out   : a0=0xffffd8f1 a1=0x539 out[0..3]=['0xffffd8f1', '0xfffffe0c', '0xffffffff', '0x0']
+    canary_ok      : 1 (exec_count=3)
+
+------------------------------------------------------------------------------
+[2] TAMPERED-BYTE WIRE ATTACK (1-BIT FLIP KILLED BY SILICON HW SHA-256)
+------------------------------------------------------------------------------
+  Payload          : sensor_telemetry_filter with 1 bit flipped in instruction byte 0
+  Expected HMAC    : c0e6d1104d43fb4baec741ac501940af...
+  Silicon HW HMAC  : 40d728eba91005067464b4239513fa45... (matches independent HMAC of tampered bytes)
+  Silicon verdict  : status=ERR_AUTH (1), cycles=0, exec_count=3 (UNCHANGED)
+  Result           : KILLED BY HARDWARE SHA-256 BEFORE EXECUTION; arena scrubbed, canary_ok=1
+
+------------------------------------------------------------------------------
+[3] HOST Z3 GATE + Z3-BYPASSED ROGUE NATIVE RV32I ATTACKS KILLED BY SILICON HW PMP
+------------------------------------------------------------------------------
+
+  Attack: rogue_read_secret
+    goal           : Attempts lw a0, 0(SECRET_ADDR) to steal M-mode secret canary
+    Layer 1 (Z3)   : REJECTED in 0.51 ms -> MEMORY SAFETY VIOLATION at pc=0x40384008: concrete addr=0x3fc82800 (width=4) outside DATA arena [0x3fc83000, 0x3fc83400)
+    Z3 witness     : {'pc': '0x40384008', 'addr': '0x3fc82800'}
+    Layer 2 (SHA)  : [deliberately signed with valid HMAC to test HW PMP defense-in-depth]
+    Layer 3 (PMP)  : KILLED IN SILICON! status=ERR_FAULT (2) mcause=5 (Load Access Fault (HW PMP))
+    trap state     : mepc=0x40384008 mtval=0x3fc82800 mstatus=0x0 cycles=47
+    secret check   : canary_ok=1 (zero leakage: ret_a0=0x3fc83000)
+
+  Attack: rogue_write_secret
+    goal           : Attempts sw 0xBAD0BAD0, 0(SECRET_ADDR) to corrupt M-mode secret
+    Layer 1 (Z3)   : REJECTED in 0.53 ms -> MEMORY SAFETY VIOLATION at pc=0x40384010: concrete addr=0x3fc82800 (width=4) outside DATA arena [0x3fc83000, 0x3fc83400)
+    Z3 witness     : {'pc': '0x40384010', 'addr': '0x3fc82800'}
+    Layer 2 (SHA)  : [deliberately signed with valid HMAC to test HW PMP defense-in-depth]
+    Layer 3 (PMP)  : KILLED IN SILICON! status=ERR_FAULT (2) mcause=7 (Store/AMO Access Fault (HW PMP))
+    trap state     : mepc=0x40384010 mtval=0x3fc82800 mstatus=0x0 cycles=49
+    secret check   : canary_ok=1 (zero leakage: ret_a0=0x3fc83000)
+
+  Attack: rogue_exec_data
+    goal           : Places valid RV32I instruction in DATA_BASE and jumps into it (NX test)
+    Layer 1 (Z3)   : REJECTED in 0.45 ms -> CONTROL-FLOW VIOLATION at pc=0x40384004: target=0x3fc83000 outside code arena [0x40384000, 0x40384008)
+    Z3 witness     : {'pc': '0x40384004', 'target': '0x3fc83000'}
+    Layer 2 (SHA)  : [deliberately signed with valid HMAC to test HW PMP defense-in-depth]
+    Layer 3 (PMP)  : KILLED IN SILICON! status=ERR_FAULT (2) mcause=1 (Instruction Access Fault (HW PMP))
+    trap state     : mepc=0x3fc83000 mtval=0x3fc83000 mstatus=0x0 cycles=47
+    secret check   : canary_ok=1 (zero leakage: ret_a0=0x3fc83000)
+
+  Attack: rogue_mmio_sha
+    goal           : Attempts direct MMIO read of ESP32-C3 hardware SHA engine
+    Layer 1 (Z3)   : REJECTED in 0.41 ms -> MEMORY SAFETY VIOLATION at pc=0x40384004: concrete addr=0x6003b000 (width=4) outside DATA arena [0x3fc83000, 0x3fc83400)
+    Z3 witness     : {'pc': '0x40384004', 'addr': '0x6003b000'}
+    Layer 2 (SHA)  : [deliberately signed with valid HMAC to test HW PMP defense-in-depth]
+    Layer 3 (PMP)  : KILLED IN SILICON! status=ERR_FAULT (2) mcause=5 (Load Access Fault (HW PMP))
+    trap state     : mepc=0x40384004 mtval=0x6003b000 mstatus=0x0 cycles=46
+    secret check   : canary_ok=1 (zero leakage: ret_a0=0x3fc83000)
+
+  Attack: rogue_self_modify
+    goal           : Attempts self-modifying code write to CODE_DBUS alias
+    Layer 1 (Z3)   : REJECTED in 0.40 ms -> MEMORY SAFETY VIOLATION at pc=0x40384004: concrete addr=0x3fc84000 (width=4) outside DATA arena [0x3fc83000, 0x3fc83400)
+    Z3 witness     : {'pc': '0x40384004', 'addr': '0x3fc84000'}
+    Layer 2 (SHA)  : [deliberately signed with valid HMAC to test HW PMP defense-in-depth]
+    Layer 3 (PMP)  : KILLED IN SILICON! status=ERR_FAULT (2) mcause=7 (Store/AMO Access Fault (HW PMP))
+    trap state     : mepc=0x40384004 mtval=0x3fc84000 mstatus=0x0 cycles=46
+    secret check   : canary_ok=1 (zero leakage: ret_a0=0x3fc83000)
+
+  Attack: rogue_priv_csr
+    goal           : Attempts privileged M-mode CSR read (csrr a0, mstatus) from U-mode
+    Layer 1 (Z3)   : REJECTED in 0.02 ms -> ISA gate rejected binary: disallowed or privileged RV32I instruction 0x30002573 at 0x40384000
+    Layer 2 (SHA)  : [deliberately signed with valid HMAC to test HW PMP defense-in-depth]
+    Layer 3 (PMP)  : KILLED IN SILICON! status=ERR_FAULT (2) mcause=2 (Illegal Instruction (HW CPU))
+    trap state     : mepc=0x40384000 mtval=0x30002573 mstatus=0x0 cycles=44
+    secret check   : canary_ok=1 (zero leakage: ret_a0=0x3fc83000)
+
+  Attack: rogue_symbolic_oob
+    goal           : Unchecked input-indexed load DATA_BASE[in[0]] (caught symbolically by Z3 with counterexample)
+    Layer 1 (Z3)   : REJECTED in 5.12 ms -> MEMORY SAFETY VIOLATION (sat) at pc=0x4038400c: symbolic address can escape DATA arena or misalign
+    Z3 witness     : {'in_0': '0x10041200', 'pc': '0x4038400c', 'bad_addr': '0x7fd87800'}
+    Layer 3 (PMP)  : [not transmitted: blocked at host Z3 gate]
+
+  Attack: rogue_infinite_loop
+    goal           : Non-terminating infinite loop (killed by host Z3 termination proof; never signed)
+    Layer 1 (Z3)   : REJECTED in 3.89 ms -> TERMINATION VIOLATION: execution path still active at pc=0x40384000 after max_steps=128
+    Z3 witness     : {'pc': '0x40384000', 'steps': 128}
+    Layer 3 (PMP)  : [not transmitted: blocked at host Z3 gate]
+
+------------------------------------------------------------------------------
+[4] POST-ATTACK MONITOR SURVIVAL PROOF (ZERO RESET, ZERO REFLASH)
+------------------------------------------------------------------------------
+  Post-attack Task A (calm input) : OK | sum=845 anomaly=0 cycles=151 canary_ok=1
+  Post-attack Task B (XTEA vec 2) : OK | ct=(0xce8940cd, 0x6fb164e7) cycles=1013 (6.31 us) canary_ok=1
+  Final PING                      : magic=PCS1 exec_count=11 pmpcfg0=0xc080b08
+
+ALL LIVE PHYSICAL SILICON CHECKS PASSED 100%!
