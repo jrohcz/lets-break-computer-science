@@ -1,0 +1,7 @@
+horizon=0 local classes=2 predicates=1
+horizon=1 local classes=5 predicates=5
+horizon=2 local classes=8 predicates=8
+360 small minimax optimizations match exhaustive search including ties
+training repeat exact; primary comparison identical on all 455 index/question pairs
+training index overlap, occupied windows to number of indices: [(0, 6), (1, 45), (2, 14)]
+positive control: direct predicate rule wins on constructed three-way ambiguity
