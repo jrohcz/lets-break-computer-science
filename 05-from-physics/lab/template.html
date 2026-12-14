@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Kolik počítače je potřeba? · Laboratoř 05</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<header>
+<div class="mast"><span class="mark" aria-hidden="true"></span> LET'S BREAK COMPUTER SCIENCE <span class="sep">/</span> 05 <a class="source" href="https://github.com/jrohcz/lets-break-computer-science/tree/main/05-from-physics" target="_blank" rel="noopener">GitHub ↗</a></div>
+<h1>Kolik počítače <em>je potřeba?</em></h1>
+<p>Začni tím, co se musí stát. Změň jeden předpoklad a sleduj, co si tím vynutíš.</p>
+<nav aria-label="Pokusy">
+<a href="#adresy">01 · Adresy</a>
+<a href="#stav">02 · Jeden bit</a>
+<a href="#vypadek">03 · Výpadek</a>
+<a href="#sum">04 · Šum</a>
+<a href="#obvod">05 · Obvod</a>
+<a href="#energie">06 · Energie</a>
+</nav>
+</header>
+<noscript>Pro ovládání pokusů zapni v prohlížeči JavaScript. Výsledky i důkazy najdeš také v repozitáři.</noscript>
+<main>
+<section id="adresy" hidden>
+<div class="over">Měření · jedno virtuální jádro</div>
+<h2>Co udělá samotná změna adres?</h2>
+<p>Každý příkaz nastaví jeden ze tří příznaků u jednoho člověka. Hned poté chceme přesný počet lidí, kteří splňují všechny tři podmínky. V obou bězích je stejných 32 768 aktivních lidí, stejných 524 288 příkazů a stejný strojový kód.</p>
+<div class="panel">
+<div class="inputs">
+<label>Celkový počet lidí <select id="size"></select></label>
+<label>Uložení stavů <select id="layout"><option value="byte">Jeden člověk na bajt</option><option value="pair">Dva lidé na bajt</option><option value="dense">Těsně po třech bitech</option><option value="word">21 lidí na 64 bitů</option></select></label>
+</div>
+<div class="lead">
+<div><output id="ratio" class="figure"></output><strong>Čas po rozptýlení / čas vedle sebe</strong><small id="range"></small></div>
+<div class="memory">
+<div><div class="topline">Vedle sebe <b id="chunk0"></b></div><canvas id="map0" width="640" height="80" role="img"></canvas></div>
+<div><div class="topline">Rozptýleně <b id="chunk1"></b></div><canvas id="map1" width="640" height="80" role="img"></canvas></div>
+<small>Mapa ukazuje polohu aktivních záznamů. Každý čtvereček představuje 1/512 celého pole. Čísla udávají počet různých adresovaných bloků po 64 B.</small>
+</div>
+</div>
+<div class="rule"></div>
+<div class="topline"><b>Všech 27 poměrů časů</b><span id="wins"></span></div>
+<div class="dotplot" id="dots" role="img"></div>
+<div class="topline foot"><span>← rozptýlení rychlejší</span><span>rozptýlení pomalejší →</span></div>
+<small>Vodorovná osa je logaritmická. Tři řádky odpovídají třem sadám vstupů. Čára označuje shodný čas. Velké číslo je medián 27 poměrů.</small>
+<details class="numbers"><summary>Časy a jednotlivé poměry</summary>
+<p id="timing"></p>
+<div class="tablewrap"><table><thead><tr><th>Běh</th><th>Sada 1</th><th>Sada 2</th><th>Sada 3</th></tr></thead><tbody id="pairs"></tbody></table></div></details>
+</div>
+<details><summary>Která část adresy hrála roli?</summary>
+<p>V navazujícím pokusu měníme počet bloků a počet oblastí zvlášť. B a C používají přesně stejné oblasti po 4 KiB. C a D zasahují stejný počet různých bloků. Každý řádek shrnuje 63 měření.</p>
+<div class="tablewrap"><table><thead><tr><th>Volba</th><th>Bloky 64 B</th><th>Oblasti 4 KiB</th><th>ns / příkaz</th></tr></thead><tbody id="pages"></tbody></table></div>
+<p>Vidíme změnu času. Skutečné přenosy po sběrnici, zásahy do mezipaměti ani energii na tomto stroji změřené nemáme.</p>
+</details>
+<div class="links"><a data-path="scale/">Původní měření</a><a data-path="scale/pages/">Rozklad adres</a></div>
+</section>
+<section id="stav" hidden>
+<div class="over">Důkaz · přesná odpověď bez přístupu k minulým vstupům</div>
+<h2>Budoucí změny určují, co musí zůstat.</h2>
+<p>Každý člověk má tři nezávislé příznaky. Počítáme ty, kteří mají všechny tři. Kolik informace musí pozorovatel udržet, když může kdykoli přijít dotaz?</p>
+<div class="panel">
+<div class="inputs">
+<label>Počet lidí <select id="people"></select></label>
+<label>Kolik změn ještě může přijít? <select id="horizon"><option value="0">Žádná</option><option value="1">Nejvýš jedna</option><option value="2" selected>Dvě nebo více</option></select></label>
+</div>
+<div class="lead">
+<div><output class="figure" id="storage"></output><strong id="bitUnit"></strong><small id="worlds"></small></div>
+<div><h3 id="whyTitle"></h3><p id="why"></p><div id="classes" class="classes"></div></div>
+</div>
+<div class="rule"></div>
+<h3>Když povolíme libovolný počet úprav</h3>
+<p>Kolik bitů musí samotný dotaz v nejhorším případě přečíst? Každé čtení odhalí jeden bit. Vlastní výpočet a pevné tabulky jsou v tomto modelu zdarma.</p>
+<div id="probeBars"></div>
+<p id="bitNote" class="note"></p>
+</div>
+<details><summary>Kam se poděla práce?</summary><p>Pro 32 768 lidí zabírá holý stav 98 304 bitů. Po přidání jediného bitu lze možné stavy přečíslovat podle výsledku. Úvodních 16 bitů pak stačí k určení počtu. Současně nesou i část informace o ostatních datech.</p>
+<p>Jednoduché přečíslování při jedné konkrétní změně přepsalo 48 991 bitů. Strom přepsal na stejném vstupu 171 a při každé změně čte nejvýš 324 bitů proměnného stavu. Jeho zhuštěné pevné tabulky ale zabírají dalších 12 722 bajtů.</p></details>
+<div class="links"><a data-path="one-bit/">Důkaz počtu stavů</a><a data-path="path/">Strom a měření</a><a data-path="free-window/">První dva volné termíny</a></div>
+</section>
+<section id="vypadek" hidden>
+<div class="over">Model zápisu · ověřený v emulátoru PC</div>
+<h2>Vypni kalendář uprostřed zápisu.</h2>
+<p>Tři schůzky, čtyři místa v paměti. Které místo se při startu přeskočí, určují tři bity. Nový záznam se připraví na volném místě. Teprve pak se změní jediný bit výběru.</p>
+<div class="panel">
+<div class="inputs"><label>Co se má uložit?<select id="scenario"><option value="time">Přesun oběda na 12:00</option><option value="room">Přidání místnosti k obědu</option><option value="migrate">Změna formátu všech schůzek</option><option value="early">Chyba · potvrzení před daty</option></select></label>
+<label>Bod výpadku <span id="stageTag"></span><input id="stage" type="range" min="0" max="4" value="3" step="1"></label></div>
+<div class="clockline"><button id="prev" aria-label="Předchozí krok">←</button><b id="cutlabel"></b><button id="next" aria-label="Následující krok">→</button></div>
+<div class="dump" id="dump" aria-label="Třináct bajtů kalendáře v šestnáctkové soustavě"></div>
+<small id="decoder"></small>
+<div class="rule"></div>
+<div class="recovery"><div><div class="over">Po restartu</div><h3 id="survival" aria-live="polite"></h3><p id="cutExplain"></p></div><div id="schedule"></div></div>
+</div>
+<details><summary>Co fyzicky musí zápis zaručit?</summary><p>Dřívější zápis musí být trvalý, než se trvalým stane další. Při přerušení se může uložit libovolná část právě měněných bitů. Každá schůzka se potvrzuje samostatně. Změny pořadí a překryvy jsou zakázané. V QEMU přežívá mezi procesy jen těchto 13 bajtů. Na počítači, na kterém běží emulátor, se proud nevypínal.</p>
+<div class="inputs"><label>Společná změna časů<select id="transaction"><option value="1">Jedna schůzka</option><option value="2">Až dvě schůzky</option><option value="3">Až tři schůzky</option></select></label>
+<label>Největší nedělitelný zápis<select id="atomic"></select></label></div>
+<p class="note" id="persistentMin"></p>
+<p>Dolní mez počítá, kolik různých dvojic stavů musí paměť oddělit hranou, přes kterou se při zápisu přejde. Skutečný prototyp používá 104 bitů včetně parity a výplně. Umí potvrzovat jen jednu schůzku v jednom kroku.</p>
+</details>
+<div class="links"><a data-path="durable-calendar/">Program a zkoušky</a><a data-path="durable-calendar/BOUND.md">Důkaz dolní meze</a></div>
+</section>
+<section id="sum" hidden>
+<div class="over">Pozorování ze dvou čipů · model dovoleného šumu</div>
+<h2>Kolik hodnot může mít jedna buňka?</h2>
+<p>U dvou pamětí Ember máme 32 768 naměřených výsledků čtení. Pro každý cíl zápisu připustíme každý index, který se u něj objevil. Posuvníkem můžeš přidat další nejistotu.</p>
+<div class="panel">
+<div class="inputs"><label>Přidaný posun při čtení <b id="noiseTag"></b><input id="noise" type="range" min="0" max="9" value="0" step="1"></label></div>
+<div class="lead"><div><output class="figure" id="alphabet"></output><strong id="alphabetUnit"></strong><small id="noisySize"></small></div>
+<div><div class="topline"><b>Cíl zápisu</b><span>Možné indexy čtení</span></div><div id="channels"></div><small>Každá řádka je jedno nastavení zápisu. Vodorovná poloha značí index čtení od 0 do 64. Vybrané množiny se nepřekrývají.</small></div></div>
+<p class="note" id="witness"></p>
+<div class="rule"></div>
+<h3>Jak uložit devět příznaků do čtyř pozic</h3>
+<p>V tomto samostatném příkladu má každá pozice pět spolehlivě rozlišitelných hodnot. Přepni jeden příznak a sleduj, co se přepíše. Pátá pozice udržuje počet lidí, kteří splňují všechny podmínky.</p>
+<div class="recordgrid"><div id="flags"></div><div><div id="digits" class="digits"></div><div id="flips" aria-live="polite"></div></div></div>
+<small id="noiseFoot"></small>
+</div>
+<details><summary>Co o šumu dosud nevíme?</summary><p>Každé nastavení se měřilo jen na části adres. Poloha a cílová hodnota spolu souvisejí. Výstup je už kvantovaný. Připouštíme libovolnou kombinaci pozorovaných hodnot a pro první polohu posuvníku žádnou dosud nepozorovanou. Nové měření může množiny změnit.</p></details>
+<div class="links"><a data-path="rram/">Původ měření</a><a data-path="noise/">Důkaz kapacity</a><a data-path="noise/local/grid/">Kód pro tři lidi</a></div>
+</section>
+<section id="obvod" hidden>
+<div class="over">Simulace zapojení · iCE40 HX8K</div>
+<h2>Které části paměti musí odpovědět?</h2>
+<p>Zapojení ukládá tři příznaky pro každého z 32 768 lidí do 24 paměťových bloků. Po změně vrací přesný počet. Výpočet neprovádí žádné instrukce procesoru.</p>
+<div class="panel">
+<div class="inputs"><label>Zapojení<select id="variant"><option value="flat">Výběr po přečtení</option><option value="banked">Výběr banky před čtením</option><option value="2">Slova široká 2 bity</option><option value="4">Slova široká 4 bity</option><option value="8">Slova široká 8 bitů</option><option value="16" selected>Slova široká 16 bitů</option></select></label>
+<label>Index člověka od nuly <input id="person" type="number" step="1" min="0" max="32767" value="12309"></label></div>
+<div class="lead"><div><output class="figure" id="active"></output><strong>aktivní bloky při jednom čtení</strong><small>Izolovaná úprava bez využití výsledku předchozího zápisu. Zvýrazněné bloky dostanou signál ke čtení.</small></div><div><div id="banks"></div><small>Osm bank, v každé tři bloky RAM. Čísla označují banky.</small></div></div>
+<div class="rule"></div>
+<h3>Stejných 65 536 příkazů ve všech zapojeních</h3>
+<div id="chipbars"></div><p id="chipExplain" class="note"></p>
+</div>
+<details><summary>Co v simulaci chybí?</summary><p>Čtení a zápisy počítáme na povolovacích vstupech bloků v syntetizovaném obvodu. Odhad frekvence uvádí rozsah tří rozvržení v čipu. Chybí měření na desce, napájení, vnější vstupy a výstupy i přenos konfigurace. Jiná otázka může vyžadovat jiné zapojení.</p></details>
+<div class="links"><a data-path="fpga/">Logika a důkazy</a><a data-path="fpga/packing/">Rozložení do bloků</a></div>
+</section>
+<section id="energie" hidden>
+<div class="over">Přepočet laboratorních měření · Alt a kol., ICPE 2024</div>
+<h2>Co je úspornější podle kterého měřidla?</h2>
+<p>Při kopírování dat měřili autoři přímo napájení paměťových modulů a souběžně četli energetický čítač procesoru. Porovnej počty vláken a přepni mezi příkonem a energií.</p>
+<div class="panel">
+<div class="inputs"><label>Konfigurace měření<select id="platform"></select></label><label>Veličina<select id="unit"><option value="0">Průměrný příkon ve wattech</option><option value="2">Energie běhu v joulech</option></select></label></div>
+<div class="inputs"><label>Varianta A<select id="thA"></select></label><label>Varianta B<select id="thB"></select></label></div>
+<div id="wattbars"></div><p class="note" id="comparePower" aria-live="polite"></p><small id="length"></small>
+</div>
+<details><summary>Jak je srovnání omezené?</summary><p>Příkon porovnáváme v celých 200ms blocích po odečtení sekundy na začátku a na konci. Pro energii používáme celý záznam podle postupu autorů. V měření jsou i režijní činnosti. Nejde o spotřebu celého počítače. Každá konfigurace a zátěž má jediný záznam.</p><p>Výrazně opačné pořadí příkonu splnilo kritérium u 7 ze 138 porovnání, všech sedm v jediné sestavě. U energie za celý běh se ani jednou neobjevil obrat s odstupem nejméně 5 % na obou přístrojích. Pět procent je zvolený práh, nikoli odhad chyby sond.</p></details>
+<div class="links"><a data-path="energy/">Přepočet a kontrola</a><a href="https://doi.org/10.5281/zenodo.10783503" target="_blank" rel="noopener">Měření Alt a kol. · CC BY 4.0 ↗</a></div>
+</section>
+</main>
+<footer><span>05 · Od fyziky k výpočtu</span><span>Údaje a ovládání fungují offline. Odkazy vedou k podkladům.</span></footer>
+<script id="data" type="application/json">{{RESULTS}}</script>
+<script>{{LOGIC}}</script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Kolik počítače je potřeba? · Laboratoř 05</title>
+<style>:root {
+  color-scheme: light;
+  --paper:#f6f5f0; --surface:#fffefa; --ink:#192a2b; --dim:#526163; --line:#ccd3ce;
+  --soft:#e7ebe7; --green:#00694f; --tint:#e1f3ea; --amber:#984521; --alt:#f9e9d8;
+  --blue:#345c94; --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--paper); color:var(--ink); font-variant-numeric:tabular-nums;
+}
+@media (prefers-color-scheme:dark) {
+ :root {color-scheme:dark;--paper:#121b1b;--surface:#192525;--ink:#eff4ef;--dim:#b3c1bf;--line:#405453;
+ --soft:#2f4141;--green:#73e0b4;--tint:#193b31;--amber:#ffb786;--alt:#3d2c22;--blue:#8ebeff}
+}
+* {box-sizing:border-box}
+body {margin:0 auto;width:min(1040px,93%);padding:24px 12px 30px}
+[hidden]{display:none!important}
+a {color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover {text-decoration-thickness:2px}
+button,input,select {font:inherit;accent-color:var(--green);color:var(--ink);max-width:100%}
+button,select,input[type=number] {border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:9px 12px;min-height:44px}
+button,select,summary,input[type=range] {cursor:pointer}
+button:disabled {opacity:.35;cursor:default}
+button:not(:disabled):hover,select:hover {border-color:var(--green)}
+:focus-visible {outline:3px solid var(--blue);outline-offset:3px}
+p {color:var(--dim);margin:.5rem 0 1rem;max-width:82ch}
+h1,h2,h3 {margin:0;line-height:1.13;text-wrap:balance}
+h1 {font-size:clamp(2.15rem,4.7vw,3.55rem);letter-spacing:-.05em;margin-top:27px;font-weight:650}
+h1 em {color:var(--green);font:italic 1.07em Georgia,serif;letter-spacing:-.045em}
+h2 {font-size:clamp(1.48rem,3.3vw,2.1rem);letter-spacing:-.035em;font-weight:650}
+h3 {font-size:1.12rem;line-height:1.25;letter-spacing:-.015em}
+small,.foot {font-size:.82rem;display:block;color:var(--dim);line-height:1.45}
+.mast {display:flex;align-items:center;font:600 .75rem var(--mono);letter-spacing:.065em;gap:12px}
+.mark {width:23px;height:20px;display:inline-block;background:linear-gradient(to right,var(--green) 0 27%,transparent 27% 36%,var(--green) 36% 63%,transparent 63% 72%,var(--green) 72% 100%);transform:skew(-16deg);margin:0 3px}
+.source {margin-left:auto;font:500 .84rem var(--mono);letter-spacing:0}
+.sep {color:var(--dim)}
+nav {display:flex;justify-content:space-between;margin:24px 0 26px;gap:0;border-block:1px solid var(--line)}
+nav a {color:var(--dim);padding:13px 10px 11px;text-align:center;text-decoration:none;font-size:.92rem;font-weight:550;border-bottom:3px solid transparent;flex-grow:1}
+nav a:hover {color:var(--green);background:var(--soft)}
+nav a[aria-current] {border-color:var(--green);color:var(--green);background:var(--tint)}
+.over {font:600 .73rem/1.4 var(--mono);letter-spacing:.095em;text-transform:uppercase;color:var(--green);margin:0 0 9px}
+.panel,details {border:1px solid var(--line);border-radius:16px;background:var(--surface);margin:22px 0 0;padding:clamp(17px,3vw,29px)}
+.inputs {display:flex;align-items:end;gap:clamp(12px,3vw,28px);flex-wrap:wrap}
+.inputs + .inputs {margin-top:13px}
+label {font-size:.86rem;font-weight:600;display:block;flex:1 1 270px;min-width:0}
+label>input,label>select {display:block;width:100%;margin-top:5px;font-size:1rem;font-weight:400;background-color:var(--paper)}
+input[type=range]{margin:2px 0 0;height:44px}
+.lead {display:grid;grid-template-columns: minmax(0, .87fr) minmax(0,1.3fr);gap:clamp(16px,4vw,48px);margin-top:23px;align-items:center}
+.figure {color:var(--green);font-size:clamp(2.9rem,7.1vw,4.75rem);letter-spacing:-.065em;font-weight:600;display:block;line-height:1.12;margin-bottom:8px}
+strong+small {margin-top:7px}
+.memory {display:grid;gap:13px}
+canvas {display:block;width:100%;height:auto;margin-top:5px;max-height:74px}
+.topline {display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;font-size:.9rem}
+.topline>b{font-weight:600}
+.topline.foot{font-size:.81rem}
+.rule {height:1px;background:var(--line);margin:23px 0}
+.dotplot {height:115px;position:relative;margin:10px 22px 0}
+.guide {border-left:1px solid var(--line);position:absolute;height:79px;top:3px}
+.guide i {position:absolute;top:84px;transform:translateX(-50%);white-space:nowrap;color:var(--dim);font:normal .78rem var(--mono)}
+.guide.mid {border-color:var(--ink);border-left-width:2px}
+.dot {position:absolute;display:block;width:10px;height:10px;border-radius:50%;background:var(--green);transform:translate(-50%,-50%);opacity:.7}
+.dot.before {background:var(--amber);border-radius:1px}
+.foot+small{margin-top:10px}
+details {background:transparent;padding:16px 21px;margin-top:14px;border-radius:12px}
+summary {font-weight:600}
+details[open] summary {margin-bottom:13px}
+details p:last-child,.panel p:last-child{margin-bottom:0}
+.links {display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-size:.9rem}
+.links a[data-path]::after{content:" ↗";font-family:var(--mono)}
+.numbers{margin:12px 0 0;padding:8px 0;border:none;background:transparent}
+.note {background:var(--tint);padding:14px 18px;color:var(--ink);border-radius:9px;max-width:none;margin:17px 0}
+.warn {color:var(--amber)}
+.note.warn{background:var(--alt)}
+.tablewrap {overflow-x:auto}
+table {border-collapse:collapse;min-width:100%;font-size:.94rem}
+th,td {padding:8px 11px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child {text-align:left}
+th{font-size:.87rem}
+.disp {font:500 .82rem var(--mono)}
+.classes {display:flex;flex-wrap:wrap;gap:6px}
+.classes span {background:var(--tint);color:var(--green);padding:6px 9px;border-radius:6px;font-size:.9rem}
+.metric {margin-top:15px}
+.metric .topline{font-size:.95rem;margin-bottom:6px}
+.track {background:var(--soft);border-radius:3px;overflow:hidden;height:13px}
+.track i {display:block;height:100%;background:var(--green);min-width:1px}
+.track i.alt {background:var(--blue)}
+.track i.hot {background:var(--amber)}
+.clockline {display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;gap:8px;margin:18px 0}
+.clockline button {font-size:1.16rem;padding:5px 0}
+.dump {display:grid;grid-template-columns:.75fr repeat(4,1fr);gap:9px;margin:18px 0 10px}
+.block {padding:10px 4px;background:var(--paper);text-align:center;border-radius:9px;min-width:0}
+.block code {font:500 clamp(.85rem,1.65vw,1.17rem) var(--mono);display:block;margin:7px auto;white-space:nowrap}
+.block.changed code{color:var(--green);font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+.block.spare {background:var(--alt)}
+.block.selected{background:var(--tint)}
+.block .disp{font-size:.93rem;display:block;white-space:nowrap}
+.recovery,.recordgrid {display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:26px}
+.recovery h3{font-size:1.5rem}
+.meeting {display:flex;align-items:center;justify-content:space-between;gap:6px 15px;flex-wrap:wrap;padding:9px 14px;border-radius:6px}
+.meeting:nth-child(2) {background:var(--tint)}
+.meeting time{font-weight:600}
+.meeting small{flex:1 0 100%}
+#banks {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#banks>div {display:grid;gap:6px;text-align:center;font:.87rem var(--mono)}
+#banks i {display:grid;place-items:center;font-style:normal;height:36px;border-radius:6px;background:var(--soft);color:var(--dim)}
+#banks i.on{background:var(--green);color:var(--surface)}
+#banks+small{margin-top:12px}
+#channels {margin:12px 0;font:.79rem var(--mono)}
+.band {display:grid;gap:7px;grid-template-columns:49px 1fr;align-items:center;margin-bottom:5px}
+.band>span{display:grid;grid-template-columns:repeat(65,minmax(0,1fr));gap:1px;height:20px}
+.band i {background:var(--soft)}
+.band .yes{background:var(--green)}
+.axis {display:flex;justify-content:space-between;color:var(--dim);padding-left:56px}
+.recordgrid{grid-template-columns:1fr 1fr}
+#flags {display:grid;align-items:center;grid-template-columns:1fr repeat(3,minmax(46px,1fr));gap:7px}
+#flags strong {font-weight:550}
+#flags>.disp{text-align:center}
+#flags button {padding:6px 5px}
+#flags button[aria-pressed=true]{color:var(--surface);background:var(--green);border-color:var(--green)}
+.digits{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.digits div {text-align:center;background:var(--soft);padding:12px 2px;border-radius:6px}
+.digits div:last-child{margin-left:3px;background:var(--tint)}
+.digits .on {outline:2px solid var(--amber);outline-offset:-2px}
+.digits b {display:block;font:500 1.55rem var(--mono)}
+.digits small{font-size:.76rem}
+#flips {margin-top:14px;text-align:center;font-weight:550}
+#noiseFoot{margin-top:16px}
+#wattbars{margin-top:21px}
+.groupTitle {font-size:1rem;font-weight:650;margin:22px 0 4px}
+footer {display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin-top:27px;border-top:1px solid var(--line);padding-top:18px;color:var(--dim);font-size:.8rem}
+@media(max-width:820px) {
+  nav{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 20px}
+  .recovery,.recordgrid {grid-template-columns:1fr}
+  .dump {grid-template-columns:1fr 1fr}
+  .block:first-child {grid-column:span 2;display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;gap:4px 8px;padding:8px}
+  .block:first-child code{margin:0}
+}
+@media(max-width:680px){
+  :root{font-size:16px}
+  body{width:auto;padding:17px 15px}
+  .mast {font-size:.68rem;letter-spacing:0;gap:7px}
+  h1{margin-top:19px}
+  .mark{width:16px;min-width:16px;height:16px}
+  .source{font-size:.76rem;white-space:nowrap}
+  nav a{padding:10px 4px;font-size:.84rem;min-height:44px;display:grid;place-items:center}
+  .lead {grid-template-columns:minmax(0,1fr);gap:21px;margin-top:16px}
+  .panel,details {padding:16px 14px}
+  .rule{margin:18px 0}
+  .note{padding:12px 13px}
+  th,td{font-size:.8rem;padding:6px}
+  .clockline{font-size:.93rem}
+  #flags{grid-template-columns:1.25fr repeat(3,minmax(44px,1fr));gap:5px}
+  #flags .disp{font-size:.73rem}
+  .band>span{gap:0}
+  .digits small{font-size:.72rem}
+  .topline.foot{font-size:.75rem;gap:4px}
+}
+@media(max-width:375px){
+  nav{grid-template-columns:repeat(2,1fr)}
+  .mast .sep{display:none}
+  .mast {font-size:.62rem}
+  h1{font-size:2rem}
+  #flags .disp {font-size:.69rem}
+  .recordgrid{gap:18px}
+  #banks,#banks>div{gap:4px}
+  .clockline{grid-template-columns:44px 1fr 44px}
+}
+@media print{body{width:100%;padding:0}nav,button,footer{display:none}section{break-inside:avoid}a{text-decoration:none}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+<div class="mast"><span class="mark" aria-hidden="true"></span> LET'S BREAK COMPUTER SCIENCE <span class="sep">/</span> 05 <a class="source" href="https://github.com/jrohcz/lets-break-computer-science/tree/main/05-from-physics" target="_blank" rel="noopener">GitHub ↗</a></div>
+<h1>Kolik počítače <em>je potřeba?</em></h1>
+<p>Začni tím, co se musí stát. Změň jeden předpoklad a sleduj, co si tím vynutíš.</p>
+<nav aria-label="Pokusy">
+<a href="#adresy">01 · Adresy</a>
+<a href="#stav">02 · Jeden bit</a>
+<a href="#vypadek">03 · Výpadek</a>
+<a href="#sum">04 · Šum</a>
+<a href="#obvod">05 · Obvod</a>
+<a href="#energie">06 · Energie</a>
+</nav>
+</header>
+<noscript>Pro ovládání pokusů zapni v prohlížeči JavaScript. Výsledky i důkazy najdeš také v repozitáři.</noscript>
+<main>
+<section id="adresy" hidden>
+<div class="over">Měření · jedno virtuální jádro</div>
+<h2>Co udělá samotná změna adres?</h2>
+<p>Každý příkaz nastaví jeden ze tří příznaků u jednoho člověka. Hned poté chceme přesný počet lidí, kteří splňují všechny tři podmínky. V obou bězích je stejných 32 768 aktivních lidí, stejných 524 288 příkazů a stejný strojový kód.</p>
+<div class="panel">
+<div class="inputs">
+<label>Celkový počet lidí <select id="size"></select></label>
+<label>Uložení stavů <select id="layout"><option value="byte">Jeden člověk na bajt</option><option value="pair">Dva lidé na bajt</option><option value="dense">Těsně po třech bitech</option><option value="word">21 lidí na 64 bitů</option></select></label>
+</div>
+<div class="lead">
+<div><output id="ratio" class="figure"></output><strong>Čas po rozptýlení / čas vedle sebe</strong><small id="range"></small></div>
+<div class="memory">
+<div><div class="topline">Vedle sebe <b id="chunk0"></b></div><canvas id="map0" width="640" height="80" role="img"></canvas></div>
+<div><div class="topline">Rozptýleně <b id="chunk1"></b></div><canvas id="map1" width="640" height="80" role="img"></canvas></div>
+<small>Mapa ukazuje polohu aktivních záznamů. Každý čtvereček představuje 1/512 celého pole. Čísla udávají počet různých adresovaných bloků po 64 B.</small>
+</div>
+</div>
+<div class="rule"></div>
+<div class="topline"><b>Všech 27 poměrů časů</b><span id="wins"></span></div>
+<div class="dotplot" id="dots" role="img"></div>
+<div class="topline foot"><span>← rozptýlení rychlejší</span><span>rozptýlení pomalejší →</span></div>
+<small>Vodorovná osa je logaritmická. Tři řádky odpovídají třem sadám vstupů. Čára označuje shodný čas. Velké číslo je medián 27 poměrů.</small>
+<details class="numbers"><summary>Časy a jednotlivé poměry</summary>
+<p id="timing"></p>
+<div class="tablewrap"><table><thead><tr><th>Běh</th><th>Sada 1</th><th>Sada 2</th><th>Sada 3</th></tr></thead><tbody id="pairs"></tbody></table></div></details>
+</div>
+<details><summary>Která část adresy hrála roli?</summary>
+<p>V navazujícím pokusu měníme počet bloků a počet oblastí zvlášť. B a C používají přesně stejné oblasti po 4 KiB. C a D zasahují stejný počet různých bloků. Každý řádek shrnuje 63 měření.</p>
+<div class="tablewrap"><table><thead><tr><th>Volba</th><th>Bloky 64 B</th><th>Oblasti 4 KiB</th><th>ns / příkaz</th></tr></thead><tbody id="pages"></tbody></table></div>
+<p>Vidíme změnu času. Skutečné přenosy po sběrnici, zásahy do mezipaměti ani energii na tomto stroji změřené nemáme.</p>
+</details>
+<div class="links"><a data-path="scale/">Původní měření</a><a data-path="scale/pages/">Rozklad adres</a></div>
+</section>
+<section id="stav" hidden>
+<div class="over">Důkaz · přesná odpověď bez přístupu k minulým vstupům</div>
+<h2>Budoucí změny určují, co musí zůstat.</h2>
+<p>Každý člověk má tři nezávislé příznaky. Počítáme ty, kteří mají všechny tři. Kolik informace musí pozorovatel udržet, když může kdykoli přijít dotaz?</p>
+<div class="panel">
+<div class="inputs">
+<label>Počet lidí <select id="people"></select></label>
+<label>Kolik změn ještě může přijít? <select id="horizon"><option value="0">Žádná</option><option value="1">Nejvýš jedna</option><option value="2" selected>Dvě nebo více</option></select></label>
+</div>
+<div class="lead">
+<div><output class="figure" id="storage"></output><strong id="bitUnit"></strong><small id="worlds"></small></div>
+<div><h3 id="whyTitle"></h3><p id="why"></p><div id="classes" class="classes"></div></div>
+</div>
+<div class="rule"></div>
+<h3>Když povolíme libovolný počet úprav</h3>
+<p>Kolik bitů musí samotný dotaz v nejhorším případě přečíst? Každé čtení odhalí jeden bit. Vlastní výpočet a pevné tabulky jsou v tomto modelu zdarma.</p>
+<div id="probeBars"></div>
+<p id="bitNote" class="note"></p>
+</div>
+<details><summary>Kam se poděla práce?</summary><p>Pro 32 768 lidí zabírá holý stav 98 304 bitů. Po přidání jediného bitu lze možné stavy přečíslovat podle výsledku. Úvodních 16 bitů pak stačí k určení počtu. Současně nesou i část informace o ostatních datech.</p>
+<p>Jednoduché přečíslování při jedné konkrétní změně přepsalo 48 991 bitů. Strom přepsal na stejném vstupu 171 a při každé změně čte nejvýš 324 bitů proměnného stavu. Jeho zhuštěné pevné tabulky ale zabírají dalších 12 722 bajtů.</p></details>
+<div class="links"><a data-path="one-bit/">Důkaz počtu stavů</a><a data-path="path/">Strom a měření</a><a data-path="free-window/">První dva volné termíny</a></div>
+</section>
+<section id="vypadek" hidden>
+<div class="over">Model zápisu · ověřený v emulátoru PC</div>
+<h2>Vypni kalendář uprostřed zápisu.</h2>
+<p>Tři schůzky, čtyři místa v paměti. Které místo se při startu přeskočí, určují tři bity. Nový záznam se připraví na volném místě. Teprve pak se změní jediný bit výběru.</p>
+<div class="panel">
+<div class="inputs"><label>Co se má uložit?<select id="scenario"><option value="time">Přesun oběda na 12:00</option><option value="room">Přidání místnosti k obědu</option><option value="migrate">Změna formátu všech schůzek</option><option value="early">Chyba · potvrzení před daty</option></select></label>
+<label>Bod výpadku <span id="stageTag"></span><input id="stage" type="range" min="0" max="4" value="3" step="1"></label></div>
+<div class="clockline"><button id="prev" aria-label="Předchozí krok">←</button><b id="cutlabel"></b><button id="next" aria-label="Následující krok">→</button></div>
+<div class="dump" id="dump" aria-label="Třináct bajtů kalendáře v šestnáctkové soustavě"></div>
+<small id="decoder"></small>
+<div class="rule"></div>
+<div class="recovery"><div><div class="over">Po restartu</div><h3 id="survival" aria-live="polite"></h3><p id="cutExplain"></p></div><div id="schedule"></div></div>
+</div>
+<details><summary>Co fyzicky musí zápis zaručit?</summary><p>Dřívější zápis musí být trvalý, než se trvalým stane další. Při přerušení se může uložit libovolná část právě měněných bitů. Každá schůzka se potvrzuje samostatně. Změny pořadí a překryvy jsou zakázané. V QEMU přežívá mezi procesy jen těchto 13 bajtů. Na počítači, na kterém běží emulátor, se proud nevypínal.</p>
+<div class="inputs"><label>Společná změna časů<select id="transaction"><option value="1">Jedna schůzka</option><option value="2">Až dvě schůzky</option><option value="3">Až tři schůzky</option></select></label>
+<label>Největší nedělitelný zápis<select id="atomic"></select></label></div>
+<p class="note" id="persistentMin"></p>
+<p>Dolní mez počítá, kolik různých dvojic stavů musí paměť oddělit hranou, přes kterou se při zápisu přejde. Skutečný prototyp používá 104 bitů včetně parity a výplně. Umí potvrzovat jen jednu schůzku v jednom kroku.</p>
+</details>
+<div class="links"><a data-path="durable-calendar/">Program a zkoušky</a><a data-path="durable-calendar/BOUND.md">Důkaz dolní meze</a></div>
+</section>
+<section id="sum" hidden>
+<div class="over">Pozorování ze dvou čipů · model dovoleného šumu</div>
+<h2>Kolik hodnot může mít jedna buňka?</h2>
+<p>U dvou pamětí Ember máme 32 768 naměřených výsledků čtení. Pro každý cíl zápisu připustíme každý index, který se u něj objevil. Posuvníkem můžeš přidat další nejistotu.</p>
+<div class="panel">
+<div class="inputs"><label>Přidaný posun při čtení <b id="noiseTag"></b><input id="noise" type="range" min="0" max="9" value="0" step="1"></label></div>
+<div class="lead"><div><output class="figure" id="alphabet"></output><strong id="alphabetUnit"></strong><small id="noisySize"></small></div>
+<div><div class="topline"><b>Cíl zápisu</b><span>Možné indexy čtení</span></div><div id="channels"></div><small>Každá řádka je jedno nastavení zápisu. Vodorovná poloha značí index čtení od 0 do 64. Vybrané množiny se nepřekrývají.</small></div></div>
+<p class="note" id="witness"></p>
+<div class="rule"></div>
+<h3>Jak uložit devět příznaků do čtyř pozic</h3>
+<p>V tomto samostatném příkladu má každá pozice pět spolehlivě rozlišitelných hodnot. Přepni jeden příznak a sleduj, co se přepíše. Pátá pozice udržuje počet lidí, kteří splňují všechny podmínky.</p>
+<div class="recordgrid"><div id="flags"></div><div><div id="digits" class="digits"></div><div id="flips" aria-live="polite"></div></div></div>
+<small id="noiseFoot"></small>
+</div>
+<details><summary>Co o šumu dosud nevíme?</summary><p>Každé nastavení se měřilo jen na části adres. Poloha a cílová hodnota spolu souvisejí. Výstup je už kvantovaný. Připouštíme libovolnou kombinaci pozorovaných hodnot a pro první polohu posuvníku žádnou dosud nepozorovanou. Nové měření může množiny změnit.</p></details>
+<div class="links"><a data-path="rram/">Původ měření</a><a data-path="noise/">Důkaz kapacity</a><a data-path="noise/local/grid/">Kód pro tři lidi</a></div>
+</section>
+<section id="obvod" hidden>
+<div class="over">Simulace zapojení · iCE40 HX8K</div>
+<h2>Které části paměti musí odpovědět?</h2>
+<p>Zapojení ukládá tři příznaky pro každého z 32 768 lidí do 24 paměťových bloků. Po změně vrací přesný počet. Výpočet neprovádí žádné instrukce procesoru.</p>
+<div class="panel">
+<div class="inputs"><label>Zapojení<select id="variant"><option value="flat">Výběr po přečtení</option><option value="banked">Výběr banky před čtením</option><option value="2">Slova široká 2 bity</option><option value="4">Slova široká 4 bity</option><option value="8">Slova široká 8 bitů</option><option value="16" selected>Slova široká 16 bitů</option></select></label>
+<label>Index člověka od nuly <input id="person" type="number" step="1" min="0" max="32767" value="12309"></label></div>
+<div class="lead"><div><output class="figure" id="active"></output><strong>aktivní bloky při jednom čtení</strong><small>Izolovaná úprava bez využití výsledku předchozího zápisu. Zvýrazněné bloky dostanou signál ke čtení.</small></div><div><div id="banks"></div><small>Osm bank, v každé tři bloky RAM. Čísla označují banky.</small></div></div>
+<div class="rule"></div>
+<h3>Stejných 65 536 příkazů ve všech zapojeních</h3>
+<div id="chipbars"></div><p id="chipExplain" class="note"></p>
+</div>
+<details><summary>Co v simulaci chybí?</summary><p>Čtení a zápisy počítáme na povolovacích vstupech bloků v syntetizovaném obvodu. Odhad frekvence uvádí rozsah tří rozvržení v čipu. Chybí měření na desce, napájení, vnější vstupy a výstupy i přenos konfigurace. Jiná otázka může vyžadovat jiné zapojení.</p></details>
+<div class="links"><a data-path="fpga/">Logika a důkazy</a><a data-path="fpga/packing/">Rozložení do bloků</a></div>
+</section>
+<section id="energie" hidden>
+<div class="over">Přepočet laboratorních měření · Alt a kol., ICPE 2024</div>
+<h2>Co je úspornější podle kterého měřidla?</h2>
+<p>Při kopírování dat měřili autoři přímo napájení paměťových modulů a souběžně četli energetický čítač procesoru. Porovnej počty vláken a přepni mezi příkonem a energií.</p>
+<div class="panel">
+<div class="inputs"><label>Konfigurace měření<select id="platform"></select></label><label>Veličina<select id="unit"><option value="0">Průměrný příkon ve wattech</option><option value="2">Energie běhu v joulech</option></select></label></div>
+<div class="inputs"><label>Varianta A<select id="thA"></select></label><label>Varianta B<select id="thB"></select></label></div>
+<div id="wattbars"></div><p class="note" id="comparePower" aria-live="polite"></p><small id="length"></small>
+</div>
+<details><summary>Jak je srovnání omezené?</summary><p>Příkon porovnáváme v celých 200ms blocích po odečtení sekundy na začátku a na konci. Pro energii používáme celý záznam podle postupu autorů. V měření jsou i režijní činnosti. Nejde o spotřebu celého počítače. Každá konfigurace a zátěž má jediný záznam.</p><p>Výrazně opačné pořadí příkonu splnilo kritérium u 7 ze 138 porovnání, všech sedm v jediné sestavě. U energie za celý běh se ani jednou neobjevil obrat s odstupem nejméně 5 % na obou přístrojích. Pět procent je zvolený práh, nikoli odhad chyby sond.</p></details>
+<div class="links"><a data-path="energy/">Přepočet a kontrola</a><a href="https://doi.org/10.5281/zenodo.10783503" target="_blank" rel="noopener">Měření Alt a kol. · CC BY 4.0 ↗</a></div>
+</section>
+</main>
+<footer><span>05 · Od fyziky k výpočtu</span><span>Údaje a ovládání fungují offline. Odkazy vedou k podkladům.</span></footer>
+<script id="data" type="application/json">{"cuts":{"early":["ab1cd2911b431ae8e31fb23216","a91cd2911b431ae8e31fb23216","a91cd2911b431ae8e31fd03216","a91cd2911b431ae8e31fd0ea16","a91cd2911b431ae8e31fd0ea17"],"migrate":["ab1cd2911b431ae8e31fb23216","ab1cd2911b431ae8e31f913216","ab1cd2911b431ae8e31f917b16","ab1cd2911b431ae8e31f917bc2","af1cd2911b431ae8e31f917bc2","af1cd2911b431ae8e31f917bc2","af97d2911b431ae8e31f917bc2","af9763911b431ae8e31f917bc2","af9763451b431ae8e31f917bc2","ae9763451b431ae8e31f917bc2","ae9763451b431ae8e31f917bc2","ae976345f2431ae8e31f917bc2","ae976345f2f11ae8e31f917bc2","ae976345f2f147e8e31f917bc2","aa976345f2f147e8e31f917bc2"],"room":["ab1cd2911b431ae8e31fb23216","ab1cd2911b431ae8e31f973216","ab1cd2911b431ae8e31f976316","ab1cd2911b431ae8e31f9763d5","a91cd2911b431ae8e31f9763d5"],"time":["ab1cd2911b431ae8e31fb23216","ab1cd2911b431ae8e31fd03216","ab1cd2911b431ae8e31fd0ea16","ab1cd2911b431ae8e31fd0ea17","a91cd2911b431ae8e31fd0ea17"]},"drift":[[[0,21,36,47,56],[10,30,42,50,58],42338],[[0,23,41,54],[11,33,48,57],49152],[[0,24,42,55],[2,25,44,56],49152],[[0,26,44,58],[1,19,39,55],49152],[[0,27,47],[12,38,54],62023],[[0,28,47],[0,31,53],62023],[[0,29,54],[0,28,52],62023],[[0,33,59],[0,27,51],62023],[[0,34,59],[0,19,50],62023],[[0,35],[15,49],98304]],"energy":{"ddr4-16gb-2400":{"1":[3.928981,5.733614,131.486829,192.2288,33.597],"4":[4.495687,6.160706,135.095319,185.318,30.124],"8":[4.787149,6.382689,135.348182,180.5626,28.331],"16":[5.177199,6.593863,132.145887,168.5179,25.608],"24":[5.274872,6.682544,118.803942,150.7695,22.606],"32":[5.313763,6.724877,110.085273,139.6231,20.808]},"ddr4-2x16gb-2400-both":{"1":[4.848684,5.050615,181.660949,189.5918,37.876],"4":[8.479713,8.204391,135.354289,131.0681,16.274],"8":[9.105018,8.61295,138.212437,130.8959,15.443],"16":[8.326918,7.693236,155.115629,143.7111,18.893],"24":[10.045558,9.048824,150.512758,135.9589,15.282],"32":[8.448269,7.797979,157.694963,145.8529,18.91]},"ddr4-2x16gb-2400-socket0":{"1":[3.95534,3.862872,147.161174,143.8288,37.621],"4":[4.523351,4.245907,135.330919,127.3812,30.133],"8":[4.88972,4.455108,144.426542,131.725,29.737],"16":[4.901396,4.469446,145.706868,133.0456,29.941],"24":[5.02291,4.539426,149.455919,135.2087,29.969],"32":[4.995648,4.515955,148.501563,134.3889,29.94]},"ddr4-2x16gb-2400-socket1":{"1":[4.078387,4.013847,143.825493,141.7039,35.686],"4":[4.628505,4.354931,134.485746,126.6224,29.227],"8":[4.919352,4.508383,144.862928,132.9283,29.645],"16":[4.944813,4.508796,145.627076,132.926,29.65],"24":[5.043342,4.559533,149.661929,135.5102,29.886],"32":[5.015413,4.542697,148.434629,134.6414,29.809]},"ddr4-2x32gb-3200":{"1":[7.22152,8.895494,168.617581,208.0469,23.491],"4":[9.690392,10.787934,130.820896,146.0019,13.604],"8":[10.256016,11.299175,125.714462,138.7128,12.359],"16":[10.792234,11.707357,117.236686,127.4933,10.978],"24":[11.067896,11.938866,108.373439,117.2292,9.905],"32":[11.278428,12.167065,100.781528,109.1438,9.059]},"ddr4-32gb-3200":{"1":[4.089247,5.847408,120.144769,171.9343,29.537],"4":[4.815456,6.354733,116.533945,153.967,24.259],"8":[5.115193,6.570982,116.877751,150.249,22.916],"16":[5.527216,6.818268,114.047092,140.984,20.722],"24":[5.596935,6.904902,102.010546,126.155,18.32],"32":[5.703605,6.980093,96.483778,118.3124,17.016]},"ddr4-32gb-3200-socket0":{"1":[6.051893,11.157385,177.966633,328.6547,29.498],"4":[6.784123,11.662424,164.152162,282.4736,24.245],"8":[7.110637,11.912342,162.71727,273.0138,22.944],"16":[7.450947,12.151451,154.104444,251.6749,20.748],"24":[7.544758,12.240815,137.686317,223.8709,18.322],"32":[7.628639,12.33476,129.663965,210.0924,17.067]},"ddr4-32gb-3200-socket1":{"1":[5.977979,12.073546,175.452515,354.5735,29.461],"4":[6.717649,12.690896,162.303216,304.3956,24.218],"8":[7.009722,10.023359,160.65121,229.8778,22.963],"16":[7.368766,10.228706,152.441988,212.2762,20.766],"24":[7.468881,10.277579,136.615533,188.4354,18.369],"32":[7.589525,10.315562,128.623595,175.4964,17.033]},"dram":{"1":[7.347336,9.528249,216.470604,281.1213,29.546],"4":[8.110628,10.110726,195.931286,244.4489,24.214],"8":[8.391289,10.332699,190.366086,234.6463,22.736],"16":[8.389929,10.474528,169.172478,211.2964,20.212],"24":[8.421443,10.538482,146.544045,183.5138,17.452],"32":[8.6449,10.712606,146.230487,181.3825,16.98]},"optane":{"1":[12.374744,14.426628,376.092741,438.8012,30.463],"2":[12.393548,14.468236,358.44016,418.94,28.981],"4":[12.337742,14.497421,363.412861,427.0417,29.502]}},"fpga":{"16":[73671,32845,855,46.514,48.195],"2":[131072,32845,236,62.235,67.641],"4":[98259,32845,301,60.764,61.595],"8":[81983,32845,460,51.967,55.298],"banked":[196605,98535,182,57.395,59.001],"flat":[1572840,98535,160,60.577,67.281]},"grid":{"extra":[[[[1,4],[4,1],[3,4],[4,3]],[[3,2],[1,4],[3,0],[4,1]]],[[[3,4],[4,1],[1,4],[4,3]],[[3,1],[2,4],[4,0],[4,3]]],[[[0,4],[4,2],[3,2],[4,4]],[[3,1],[2,4],[4,0],[4,3]]],[[[2,4],[3,1],[3,3],[4,0]],[[3,1],[2,4],[4,0],[4,3]]],[[[2,4],[3,1],[3,3],[4,0]],[[3,0],[0,4],[3,2],[4,1]]],[[[1,4],[4,1],[3,4],[4,3]],[[3,3],[3,4],[4,2],[4,4]]],[[[4,4],[3,2],[3,0],[4,2]],[[3,3],[3,4],[4,2],[4,4]]],[[[2,4],[3,1],[3,3],[4,0]],[[3,3],[3,4],[4,2],[4,4]]]],"grid":[[0,2],[0,0],[2,0],[1,0],[1,2],[0,1],[2,1],[1,1]]},"limits":{"1":[74,73,72,69,63,61,61],"2":[92,91,90,87,80,65,61],"3":[108,107,106,103,96,81,61]},"pages":[[512,8,3.849],[512,512,4.321],[32768,512,12.086],[32768,32768,47.274]],"scale":{"32768":{"byte":{"chunks":[512,512],"ns":[2.1964,1.91436],"quartiles":[0.657675,0.991676,1.34976],"values":[1.227156,0.731467,0.591285,0.659328,1.58454,1.121565,1.090067,1.27662,0.531631,0.390897,1.733346,0.916934,1.829535,0.52176,0.656021,0.755384,3.308473,3.745111,1.305491,0.874664,0.561697,0.481802,0.716561,0.991676,1.028411,1.394029,1.679509]},"dense":{"chunks":[193,193],"ns":[3.47734,3.75153],"quartiles":[0.741368,1.024323,1.470531],"values":[1.724048,4.181318,1.622483,1.321338,0.931106,1.083267,0.688614,1.49788,1.024323,0.915173,1.423212,2.584371,1.009881,0.470651,0.92312,0.86707,0.63174,2.035533,0.768867,0.713869,0.519976,1.258362,0.297967,1.395458,1.443181,2.698106,0.513396]},"pair":{"chunks":[256,256],"ns":[3.01013,2.40402],"quartiles":[0.553906,0.848799,1.235986],"values":[0.347514,1.04551,0.580864,0.848799,1.289674,0.881727,0.435086,1.155237,0.650469,0.438967,0.56509,0.410169,0.478295,0.542721,1.522153,1.373373,2.218386,1.033929,1.182297,0.649927,1.295435,1.402061,0.695246,1.058697,2.081454,0.35786,0.592598]},"word":{"chunks":[196,196],"ns":[5.31666,4.84139],"quartiles":[0.796376,1.107621,1.527293],"values":[0.895074,1.048348,0.906811,0.75117,1.155811,1.568999,1.545126,1.509459,0.841582,1.389273,2.379324,0.528741,1.75657,1.973126,0.634843,0.399937,1.374698,0.594194,1.261568,1.567125,1.558582,0.660526,0.946189,1.107621,1.20153,0.479443,0.976355]}},"524288":{"byte":{"chunks":[512,7144],"ns":[3.01474,2.8756],"quartiles":[0.805704,1.224899,1.739381],"values":[1.224899,1.389988,1.005844,1.406049,0.836277,1.800763,1.188666,0.603888,1.501804,2.650303,2.58412,0.343036,0.994674,0.914148,2.313076,1.294313,0.567432,0.637859,1.678,0.541148,5.801313,2.27596,1.544295,4.039062,1.034382,0.77513,0.612005]},"dense":{"chunks":[193,3072],"ns":[3.78183,4.34172],"quartiles":[0.832786,1.189157,1.539542],"values":[1.59334,1.198491,0.586863,1.189157,1.386559,2.390727,0.635961,1.570455,1.029767,2.613384,1.254123,0.802689,1.85023,0.977793,1.469291,2.609905,0.624811,1.508629,0.842649,0.575256,1.111338,1.118183,0.928771,2.134885,0.726299,1.493105,0.822923]},"pair":{"chunks":[256,4096],"ns":[2.48924,3.03561],"quartiles":[0.849806,1.169531,1.553303],"values":[1.228199,2.735922,1.172252,1.169531,0.686791,2.134043,1.154193,1.615351,1.524001,4.145905,0.471305,0.540801,1.294207,0.464491,1.138282,1.068131,0.889198,1.283897,2.745401,1.582604,0.810413,2.42671,1.078918,0.443615,0.362908,1.37508,1.066662]},"word":{"chunks":[196,3121],"ns":[7.22599,6.16534],"quartiles":[0.671714,1.051633,1.492314],"values":[0.628447,0.594802,1.201406,0.969246,1.084978,1.794252,0.403202,1.068316,0.690673,0.619734,1.716363,0.065795,1.647697,0.652755,0.740963,1.370302,0.912803,1.46937,0.744917,1.713011,1.051633,1.113972,0.604498,1.80124,1.515258,5.308402,0.975962]}},"8388608":{"byte":{"chunks":[512,32768],"ns":[2.31244,10.01959],"quartiles":[3.093262,4.730495,7.449232],"values":[9.859401,6.387909,7.718704,11.892804,10.407711,7.588629,4.332903,4.781614,4.730495,7.074566,3.11425,11.934295,2.512472,7.309835,2.366419,1.68401,6.130634,4.68943,1.735839,12.260162,2.232064,4.377832,4.297425,3.072274,3.335042,2.378817,4.893377]},"dense":{"chunks":[193,20787],"ns":[4.17649,7.12416],"quartiles":[1.116027,1.836624,2.568349],"values":[10.969574,1.608775,1.666,1.836624,1.407813,2.028558,3.188873,1.430408,0.982623,4.377862,2.495146,1.683532,0.618842,0.582592,0.483276,2.139456,0.563129,1.074627,0.892883,6.029275,6.229337,2.641552,8.140301,1.882574,1.157427,1.962125,2.018141]},"pair":{"chunks":[256,26847],"ns":[3.31582,8.88522],"quartiles":[1.975745,2.525106,4.184848],"values":[1.925188,2.094246,7.073254,9.410401,2.525106,1.983187,2.511294,4.084378,4.329223,2.587544,3.935085,1.631484,1.318781,1.129119,2.011222,3.695776,2.935462,3.439992,4.285319,4.954722,6.043484,1.166729,2.381551,6.826176,1.968304,2.512546,1.150952]},"word":{"chunks":[196,21039],"ns":[6.79601,12.31455],"quartiles":[1.436485,1.71565,2.364408],"values":[1.508006,2.942651,4.3682,0.842255,2.179023,1.5501,2.612855,1.974804,1.386065,1.020563,1.71565,2.063068,1.495564,2.163951,2.785222,2.415474,1.26557,1.642831,2.976236,2.313342,3.243035,1.025637,1.52168,0.763969,0.598848,2.02887,1.486906]}},"67108864":{"byte":{"chunks":[512,32768],"ns":[2.68587,16.74193],"quartiles":[3.74688,5.691034,8.367331],"values":[14.769761,8.406138,7.900119,5.67282,8.328525,2.475361,6.280482,3.275448,3.918486,5.803684,3.127463,15.666139,5.281033,2.40616,13.80522,4.449001,26.481771,3.575274,5.931817,9.518577,5.30274,5.691034,2.417457,7.213921,93.14086,1.693185,5.322291]},"dense":{"chunks":[193,33280],"ns":[4.14834,20.31205],"quartiles":[2.536742,4.47574,6.598698],"values":[1.29977,5.248681,0.849239,4.47574,2.336127,1.835463,3.254575,6.088912,4.05709,2.737357,15.648933,8.90278,5.84059,1.902836,8.84579,7.110071,18.858839,2.174552,1.592837,10.088827,5.875285,4.078212,6.721269,3.447929,6.298933,6.476127,4.113481]},"pair":{"chunks":[256,32768],"ns":[3.5604,20.10929],"quartiles":[2.825591,5.753336,9.802539],"values":[0.697557,2.684963,10.044575,9.448025,3.352615,5.666504,9.560502,17.941662,2.814057,5.815118,2.955173,4.613974,7.016986,19.051089,14.862752,10.551783,8.899773,1.269892,2.837125,4.545335,9.480576,1.898828,2.750981,5.753336,2.172885,11.95226,10.723855]},"word":{"chunks":[196,32768],"ns":[6.19205,16.89038],"quartiles":[2.115975,2.810758,4.622657],"values":[5.11381,1.29502,2.411385,4.555477,0.907123,4.689836,2.660073,1.023573,2.84893,2.779266,4.533161,2.86621,0.820152,7.619597,6.255237,2.810758,4.388452,5.379216,1.493471,1.961579,1.16262,6.964324,4.926542,2.606706,3.267143,2.273077,2.270371]}},"134217728":{"byte":{"chunks":[512,32768],"ns":[3.21043,22.587],"quartiles":[5.244949,7.417492,10.727671],"values":[10.098958,5.643065,6.671774,8.257493,9.335585,17.962076,14.460794,11.712668,11.733993,3.70366,26.024991,11.356385,7.228961,1.741971,3.820858,12.630152,6.707855,3.033223,1.98508,7.417492,4.995731,8.264722,5.494168,3.845457,5.55977,7.605663,7.777993]},"dense":{"chunks":[193,33280],"ns":[4.82073,17.66042],"quartiles":[2.282433,4.139021,5.791022],"values":[5.611812,2.137669,4.970738,3.453406,7.715071,4.139021,4.989485,1.891047,1.79579,2.13415,1.128614,4.979368,8.543492,7.38465,3.759328,3.563442,6.526068,1.779588,3.026078,1.58015,4.163693,6.279923,4.738483,6.146026,5.970233,2.427197,2.753317]},"pair":{"chunks":[256,32768],"ns":[4.52866,21.5412],"quartiles":[3.459587,5.972858,9.166391],"values":[9.565292,1.685715,3.582267,5.972858,7.071078,2.036031,14.869352,10.600469,3.252052,6.074269,4.966915,15.652731,1.751642,8.863954,5.515169,9.714404,3.336906,6.437077,9.468829,5.470013,11.195843,2.731945,5.607704,5.617951,7.636413,3.115051,8.099827]},"word":{"chunks":[196,32768],"ns":[8.41382,28.40579],"quartiles":[2.717638,3.754724,6.607884],"values":[2.62096,5.840815,2.879512,2.955926,0.901417,10.803427,1.859193,2.457622,4.172535,13.768834,1.949421,6.552692,4.669984,1.579857,6.663076,3.754724,8.673331,2.814315,2.160942,2.87376,6.85666,3.174878,3.392624,8.490563,5.012817,13.218143,5.927751]}}},"supports":[[2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,13],[2,3,4,5,6,7,8,9,10,11,12,13],[3,4,5,6,7,8,9,10,11,12,13,14,15],[3,4,5,6,7,8,9,10,11,12,13],[4,5,6,7,8,9,10,11,12,13,14,15],[4,5,6,7,8,9,10,11,12,13,14,15,16],[4,6,7,8,9,10,11,12,13,14,15,16],[4,5,6,7,8,9,10,11,12,13,14,15,17],[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20],[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],[4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],[2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22],[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,28],[5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25],[5,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,29],[9,10,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28],[10,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27],[7,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28],[10,12,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28],[12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30],[9,12,13,14,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,33],[13,14,15,16,17,18,19,20,22,23,24,25,26,27,28,29,30,31,34],[15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,34],[16,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33],[17,18,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34],[20,24,25,26,27,28,29,30,31,32,33,34,35,36],[22,23,24,25,26,27,28,29,30,31,32,33,34],[24,26,27,28,29,30,31,32,33,34,35,36,37,38],[22,24,26,27,28,29,30,31,32,33,34,35,36,37,38],[21,23,26,27,28,29,30,31,32,33,34,35,36,37,40],[22,25,28,29,30,31,32,33,34,35,36,37,38,40],[28,29,30,31,32,33,34,35,36,37,38,39,41,42],[27,30,31,32,33,34,35,36,37,38,39,40,41],[29,30,32,33,34,35,36,37,38,39,40,41,42],[34,35,36,37,38,39,40,41,42],[34,35,36,37,38,39,40,41,42,43],[32,35,36,37,38,39,40,41,42,43,44,46,47],[31,34,36,38,39,40,41,42,43,44,45],[36,38,39,40,41,42,43,44,45,47],[38,39,40,41,42,43,44,45,46,47,48],[39,40,41,42,43,44,45,46,47,48],[40,41,42,43,44,45,46,47,48],[42,44,45,46,47,48,49],[42,43,44,45,46,47,48,49,50],[38,45,46,47,48,49,50,51],[46,47,48,49,50,51,52,53],[47,48,49,50,51,52,53,54],[47,48,49,50,51,52,53,54,55],[48,49,50,51,52,53,54,55,56],[49,50,51,52,53,54,55],[50,52,53,54,55,56,57],[50,52,53,54,55,56,57,58,59],[52,53,54,55,56,57,58,60],[53,54,55,56,57,58,59,60],[55,56,57,58,59,60],[55,56,57,58,59,60,61],[56,57,58,59,60,61,62],[58,59,60,61,62,63,64]]}</script>
+<script>'use strict';
+(() => {
+const data=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const set=(id,x)=>{$(id).textContent=x;};
+const html=(id,x)=>{$(id).innerHTML=x;};
+const on=(ids,fn,type='input')=>ids.split(' ').forEach(id=>$(id).addEventListener(type,fn));
+const options=(id,records,value)=>{
+  $(id).replaceChildren(...records.map(([x,v])=>new Option(v,String(x))));
+  $(id).value=String(value);
+};
+const formats=new Map();
+function fmt(n,p=0) {
+  if(!formats.has(p))formats.set(p,new Intl.NumberFormat('cs-CZ',{minimumFractionDigits:p,maximumFractionDigits:p}));
+  return formats.get(p).format(n);
+}
+const pct=n=>(n>0?'+':'')+fmt(100*n,1)+' %';
+const num=id=>Number($(id).value);
+const scaleLabel=['Vedle sebe','Rozptýleně'];
+const assert=(ok,msg)=>{if(!ok)throw new Error(msg);};
+const repo='https://github.com/jrohcz/lets-break-computer-science/tree/main/05-from-physics/';
+for(const a of document.querySelectorAll('a[data-path]')) {
+  a.href=(a.dataset.path.endsWith('.md')?repo.replace('/tree/','/blob/'):repo)+a.dataset.path;
+  a.target='_blank';a.rel='noopener';
+}
+function bar(label,value,max,tag='',suffix='',p=0) {
+  const ratio=100*value/max;
+  return '<div class="metric"><div class="topline"><span>'+label+'</span><b>'+fmt(value,p)+suffix+
+    '</b></div><div class="track" aria-hidden="true"><i class="'+tag+'" style="width:'+ratio+
+    '%"></i></div></div>';
+}
+function addressMap(n,kind,scatter) {
+  const canvas=$('map'+scatter);
+  const c=canvas.getContext('2d');
+  const css=getComputedStyle(document.documentElement);
+  const length={byte:n,pair:n/2,dense:3*n/8+1,word:Math.ceil(n/21)*8}[kind];
+  const pixels=new Uint8Array(512);
+  for(let i=0;i<32768;i++) {
+    const person=scatter?(Math.imul(i,0x9e3779b1)&(n-1)):i;
+    const pos=kind==='byte'?person:kind==='pair'?person>>1:kind==='dense'?(3*person)>>3:Math.floor(person/21)*8;
+    const last=pos+(kind==='dense'?1:kind==='word'?7:0);
+    for(let b=Math.floor(pos*512/length);b<=Math.floor(last*512/length);b++)pixels[b]=1;
+  }
+  canvas.setAttribute('aria-label',scaleLabel[scatter]+'. Aktivní záznamy zasahují '+pixels.reduce((x,y)=>x+y)+' z 512 částí pole.');
+  c.clearRect(0,0,640,80);
+  const colors=['--soft',scatter?'--amber':'--green'].map(key=>css.getPropertyValue(key).trim());
+  for(let i=0;i<512;i++) {
+    c.fillStyle=colors[pixels[i]];
+    c.fillRect(10*(i%64),10*Math.floor(i/64),8.65,8.65);
+  }
+}
+function addresses() {
+  const n=num('size'), layout=$('layout').value;
+  const row=data.scale[n][layout];
+  const [a,b,c]=row.quartiles;
+  set('ratio',fmt(b,2)+'×');
+  set('range','Prostřední polovina poměrů od '+fmt(a,2)+'× do '+fmt(c,2)+'×.');
+  for(let j=0;j<2;j++) {
+    set('chunk'+j,fmt(row.chunks[j])+' bloků');
+    addressMap(n,layout,j);
+  }
+  const v=row.values;
+  set('timing','Mediány času na příkaz jsou '+fmt(row.ns[0],3)+' ns při uložení vedle sebe a '+
+      fmt(row.ns[1],3)+' ns při rozptýlení. Medián poměrů se může lišit od poměru mediánů.');
+  html('pairs',Array.from({length:9},(_,i)=>'<tr><td>'+(i+1)+'</td>'+
+    [0,9,18].map(j=>'<td>'+fmt(v[i+j],3)+'×</td>').join('')+'</tr>').join(''));
+  set('wins','Pomalejší v '+v.filter(x=>x>1).length+' z 27 běhů');
+  const lo=Math.min(-1,Math.floor(Math.log2(Math.min(...v))));
+  const hi=Math.max(1,Math.ceil(Math.log2(Math.max(...v))));
+  const pos=x=>100*(x-lo)/(hi-lo);
+  const marks=new Set([lo,0,hi]);
+  if(hi>3)marks.add(Math.floor(hi/2));
+  if(lo< -3)marks.add(Math.ceil(lo/2));
+  let lines='';
+  for(const x of marks) {
+    const label=x<0?'1/'+(2**(-x))+'×':(2**x)+'×';
+    lines+='<span class="guide '+(!x?'mid':'')+'" style="left:'+pos(x)+'%"><i>'+label+'</i></span>';
+  }
+  for(const [i,x] of v.entries()) {
+    lines+='<span class="dot '+(x<1?'before':'')+'" style="left:'+pos(Math.log2(x))+'%;top:'+
+      (15+Math.floor(i/9)*25+((i%3)-1)*6)+'px" title="Sada '+(1+Math.floor(i/9))+', běh '+
+      (1+i%9)+' · '+fmt(x,3)+'×"></span>';
+  }
+  html('dots',lines);
+  $('dots').setAttribute('aria-label','Poměry časů ve třech sadách po devíti bězích. '+v.map(x=>fmt(x,3)).join(', '));
+}
+options('size',Object.keys(data.scale).map(x=>[x,fmt(x)]),134217728);
+html('pages',data.pages.map(([x,y,z],i)=>'<tr><td>'+'ABCD'[i]+'</td><td>'+fmt(x)+'</td><td>'+fmt(y)+'</td><td>'+fmt(z,3)+'</td></tr>').join(''));
+on('size layout',addresses);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',addresses);
+addresses();
+
+function state() {
+  const n=num('people'), h=num('horizon'), q=Math.log2(n)+1;
+  const bits=[q,(5n**BigInt(n)-1n).toString(2).length,n*3][h];
+  set('storage',fmt(bits));
+  set('bitUnit',(bits<5?'bity':'bitů')+' v nejmenší možné paměti');
+  set('worlds',['Možných odpovědí je '+fmt(n+1)+'.','Počet rozlišitelných stavů je 5 na '+fmt(n)+'.','Počet rozlišitelných stavů je 8 na '+fmt(n)+'.'][h]);
+  set('whyTitle',['Stačí výsledek','Pět případů na člověka','Je potřeba rozlišit každou trojici'][h]);
+  set('why',[
+    'Když už nic nezměníme, všechny seznamy se stejným počtem vedou ke stejné odpovědi.',
+    'U každého člověka stačí vědět, zda už vyhovuje, zda chybí právě A, B nebo C, anebo zda chybí aspoň dvě podmínky.',
+    'Když se dva záznamy liší v jednom příznaku, nastav zbývající dva na ano. Rozdíl ve výsledku prozradí původní příznak.'][h]);
+  const labels=[n===2?['0','1','2']:['0','1','…',fmt(n)],['ABC','–BC','A–C','AB–','chybí ≥ 2'],['000','001','010','011','100','101','110','111']][h];
+  html('classes',labels.map(x=>'<span class="disp">'+x+'</span>').join(''));
+  html('probeBars',bar('Paměť '+fmt(3*n)+' bitů',3*n,3*n,'',' čtení')+
+       bar('Paměť '+fmt(3*n+1)+' bitů',q,3*n,'alt',' čtení'));
+  set('bitNote','Jeden bit navíc umožní zkrátit nejhorší dotaz z '+fmt(3*n)+' čtení na '+fmt(q)+
+    '. Délka dotazu sama o sobě neudává rychlost změny ani spotřebu čipu.');
+}
+options('people',Array.from({length:15},(_,j)=>[2**(j+1),fmt(2**(j+1))]),32768);
+on('people horizon',state);state();
+
+const time=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function readSlot(bytes) {
+  let x=bytes[0]+256*bytes[1]+65536*bytes[2];
+  if(x.toString(2).split('1').length%2===0)return null;
+  let a,b,v,room;
+  if((x>>22)&1) {
+    v=2;room=(x>>20)&3;
+    const rank=x&0xfffff;
+    b=Math.floor((Math.sqrt(1+8*rank)+1)/2);a=rank-b*(b-1)/2;
+  } else {
+    v=1;room=0;a=x&2047;b=(x>>11)&2047;
+  }
+  return 0<=a&&a<b&&b<=1439?{a,b,v,room}:null;
+}
+function decode(s) {
+  const bytes=s.match(/../g).map(x=>parseInt(x,16));
+  const mask=bytes[0]&7;
+  const spare=(mask&3)^((mask&4)?3:0);
+  const raw=Array.from({length:4},(_,i)=>readSlot(bytes.slice(3*i+1,3*i+4)));
+  const events=raw.filter((_,i)=>i!==spare).sort((a,b)=>(a?.a||0)-(b?.a||0));
+  const good=(bytes[0]&248)===168 && events.every((e,i)=>e&&(!i||events[i-1].b<=e.a));
+  return {events,spare,mask,good};
+}
+function stage() {
+  const mode=$('scenario').value,stream=data.cuts[mode],step=num('stage'),phase=step%5;
+  const word=stream[step],before=stream[step-1]||word;
+  const {events,spare,mask,good}=decode(word);
+  const broken=mode==='early'&&phase>0&&phase<4;
+  const actions=mode==='early'?['Před zápisem','Předčasné potvrzení','První bajt dat','Druhý bajt dat','Třetí bajt dat']:
+    ['Před zápisem','První bajt dat','Druhý bajt dat','Třetí bajt dat','Potvrzení jediným bitem'];
+  set('stageTag',(step+1)+' / '+stream.length);
+  const phaseInfo=(mode==='migrate'?'Záznam '+(1+Math.floor(step/5))+' · ':'')+actions[phase];
+  set('cutlabel',phaseInfo);
+  $('stage').setAttribute('aria-valuetext',phaseInfo);
+  $('next').disabled=step===stream.length-1;$('prev').disabled=step===0;
+  let htmlCode='';
+  for(let i=-1;i<4;i++) {
+    const a=i===-1?0:2+i*6,b=i===-1?2:a+6,x=word.slice(a,b);
+    const changed=x!==before.slice(a,b);
+    htmlCode+='<div class="block '+(i===spare?'spare':i<0?'selected':'')+(changed?' changed':'')+'">'+
+      '<small>'+(i<0?'Výběr':'Místo '+'ABCD'[i])+'</small><code>'+x.match(/../g).join(' ').toUpperCase()+
+      '</code><small>'+(i===spare?'Přeskočit':i<0?'1 bajt':'Přečíst')+'</small></div>';
+  }
+  html('dump',htmlCode);
+  set('decoder','Bity výběru '+mask.toString(2).padStart(3,'0')+' vyřazují místo '+'ABCD'[spare]+
+      '. Podtržení označuje změněnou část oproti předchozímu kroku.');
+  const msg=!good?'Odmítnuto':broken?'Chybná schůzka':mode==='migrate'?'Verze '+events.map(e=>e.v).join(''):
+    mode==='room'?'Místnost '+events[1].room:'Oběd v '+time(events[1].a);
+  set('survival',msg);
+  $('survival').className=broken||!good?'warn':'';
+  set('cutExplain',!good?'Vybraná data neprošla kontrolou. Kalendář zastaví start.':
+    broken?'Potvrzení přišlo moc brzy. Přes kontrolu prošel údaj, který nebyl původní ani požadovaný.':
+    mode==='migrate'?'Každý potvrzený záznam se dá přečíst. Převod lze po restartu dokončit.':
+    phase===4?'Nový záznam je úplný. Původní místo se stalo rezervou.':'Rozpracovaná data na rezervním místě se při startu přeskočí.');
+  html('schedule',good?events.map((e,j)=>'<div class="meeting"><span>'+['Porada','Oběd s Evou','Telefonát s Janem'][j]+
+    '</span><time>'+time(e.a)+'–'+time(e.b)+'</time><small>Formát '+e.v+' · místnost '+e.room+'</small></div>').join(''):
+    '<p class="note warn">Zobrazení rozvrhu by nebylo bezpečné.</p>');
+}
+function scenario() {
+  const sel=$('stage');sel.max=data.cuts[$('scenario').value].length-1;
+  sel.value=({time:3,room:4,migrate:9,early:1})[$('scenario').value];stage();
+}
+function bound() {
+  const min=data.limits[$('transaction').value][num('atomic')];
+  set('persistentMin','Pro zvolenou záruku potřebuješ nejméně '+fmt(min)+' bitů trvalého stavu. '+
+    'Bez požadavku na obnovu rozvrhů s oběma formáty vychází 61 bitů.');
+}
+options('atomic',[1,2,4,8,16,32,64].map((v,i)=>[i,v+(v===1?' bit':v<5?' bity':' bitů')]),0);
+on('transaction atomic',bound);
+on('scenario',scenario);on('stage',stage);
+on('prev',()=>{$('stage').stepDown();stage();},'click');
+on('next',()=>{$('stage').stepUp();stage();},'click');
+scenario();bound();
+
+let triples=[7,6,3];
+const names=['Ada','Bára','Cyril'], labels=['Čas','Doklad','Místo'];
+const exact=[7,3,5,6], remainder=[0,1,2,4];
+function encode(values) {
+  const [a,b,w]=values;
+  const pair=(x,t)=>exact.includes(x)?[data.grid.grid[w][t],exact.indexOf(x)]:data.grid.extra[w][t][remainder.indexOf(x)];
+  return [...pair(a,0),...pair(b,1),values.filter(x=>x===7).length];
+}
+function flags(previous) {
+  const code=encode(triples);
+  for(const [i,t] of triples.entries())for(let j=0;j<3;j++) {
+    const button=$('v'+i+j),yes=((t>>j)&1)!==0;
+    button.setAttribute('aria-pressed',String(yes));
+    button.textContent=yes?'Ano':'Ne';
+  }
+  let diff=0;
+  html('digits',code.map((x,j)=>{
+    const changed=previous&&previous[j]!==x;
+    if(changed)diff++;
+    return '<div class="'+(changed?'on':'')+'"><small>'+(j===4?'Počet':'D'+(j+1))+'</small><b>'+
+      x+'</b><small>'+(changed?previous[j]+' → '+x:'·')+'</small></div>';
+  }).join(''));
+  if(previous)assert(diff>=1&&diff<=2,'Chyba kódu pro tři osoby');
+  set('flips',previous?(diff===1?'Změnila se jedna pozice.':'Změnily se dvě pozice.'):'Čtyři pozice pro data a jedna pro počet.');
+}
+html('flags','<div></div>'+labels.map(s=>'<span class="disp">'+s+'</span>').join('')+
+  names.map((s,i)=>'<strong>'+s+'</strong>'+labels.map((v,j)=>'<button aria-label="'+s+', '+v+
+    '" id="v'+i+j+'"></button>').join('')).join(''));
+for(let i=0;i<3;i++)for(let j=0;j<3;j++)on('v'+i+j,()=>{
+  const old=encode(triples);triples[i]^=1<<j;flags(old);
+},'click');
+function channel() {
+  const r=num('noise'), [targets,hits,count]=data.drift[r];
+  set('noiseTag','±'+r);
+  set('alphabet',fmt(targets.length));
+  set('alphabetUnit',(targets.length<5?'rozlišitelné hodnoty':'rozlišitelných hodnot')+' na pozici');
+  set('noisySize','Pro 98 304 nezávislých bitů je třeba aspoň '+fmt(count)+' pozic.');
+  const supp=data.supports.map(list=>Array.from({length:65},(_,i)=>list.some(x=>Math.abs(x-i)<=r)));
+  html('channels',targets.map(t=>{
+    const v=supp[t],indices=v.map((b,i)=>b?i:-1).filter(x=>x>=0);
+    return '<div class="band" role="img" aria-label="Cíl '+t+' až '+(t+4)+', indexy '+indices.join(', ')+'">'+t+'–'+
+      (t+4)+'<span>'+v.map(b=>'<i class="'+(b?'yes':'')+'"></i>').join('')+'</span></div>';
+  }).join('')+'<div class="axis"><span>0</span><span>16</span><span>32</span><span>48</span><span>64</span></div>');
+  assert(supp.every(v=>hits.some(i=>v[i])),'Neplatná horní mez');
+  set('witness','Každý ze 60 cílů připouští aspoň jeden index ze seznamu '+hits.join(', ')+
+      '. Kdyby se vracely jen tyto indexy, víc hodnot by nešlo spolehlivě odlišit.');
+  set('noiseFoot',r?'Pětihodnotový příklad při tomto posunu už nemá zaručenou čitelnost. Zobrazuje ideální zápis.':
+    'Zkouška přes všech 512 kombinací a 4 608 přechodů ověřila nejvýš dvě změněné pozice včetně počtu.');
+}
+flags();on('noise',channel);channel();
+
+function circuit() {
+  const k=$('variant').value, i=num('person');
+  if(!$('person').value||!Number.isInteger(i)||i<0||i>32767) {
+    $('person').setCustomValidity('Zadej celé číslo od 0 do 32 767.');
+    $('active').textContent='–';html('banks','Zadej index od 0 do 32 767.');
+    $('banks').removeAttribute('aria-label');$('banks').setAttribute('role','alert');
+    html('chipbars','');set('chipExplain','Pro pokračování oprav index.');
+    return;
+  }
+  $('person').setCustomValidity('');
+  const [read,write,lut,min,max]=data.fpga[k], width=Number(k)||2;
+  const start=3*(i%width),lo=Math.floor(start/width),hi=Math.floor((start+2)/width);
+  let numBlocks=0,grid='';
+  for(let b=0;b<8;b++) {
+    grid+='<div><span>'+b+'</span>';
+    for(let w=0;w<3;w++) {
+      const active=k==='flat'||(b===(i>>12)&&(k==='banked'||(lo<=w&&w<=hi)));
+      if(active)numBlocks++;
+      grid+='<i class="'+(active?'on':'')+'">'+(active?'●':'·')+'</i>';
+    }
+    grid+='</div>';
+  }
+  set('active',numBlocks+' / 24');
+  html('banks',grid);
+  $('banks').setAttribute('role','img');
+  $('banks').setAttribute('aria-label',numBlocks+' aktivních bloků, '+(k==='flat'?'všechny banky':'banka '+(i>>12)));
+  html('chipbars',bar('Povolená čtení bloků RAM',read,data.fpga.flat[0])+
+    bar('Povolené zápisy do bloků RAM',write,data.fpga.flat[1],'alt')+
+    bar('Logické tabulky LUT4',lut,data.fpga['16'][2],'hot'));
+  set('chipExplain','Počet povolených čtení oproti prvnímu zapojení klesl o '+
+      fmt((1-read/data.fpga.flat[0])*100,1)+' %. Odhad nejvyšší vnitřní frekvence je '+
+      fmt(min,1)+' až '+fmt(max,1)+' MHz. Každý pruh má vlastní stupnici podle nejvyšší hodnoty ze šesti zapojení.');
+}
+on('variant person',circuit);circuit();
+
+const configurations={
+  'ddr4-32gb-3200-socket1':'Ice Lake · 32 GB, práce na patici 1',
+  'ddr4-32gb-3200-socket0':'Ice Lake · 32 GB, práce na patici 0',
+  'ddr4-32gb-3200':'Ice Lake · 32 GB, měření patice 0',
+  'ddr4-16gb-2400':'Ice Lake · 16 GB',
+  'ddr4-2x32gb-3200':'Ice Lake · 2 × 32 GB',
+  'ddr4-2x16gb-2400-both':'Broadwell · 2 × 16 GB, obě patice',
+  'ddr4-2x16gb-2400-socket0':'Broadwell · 2 × 16 GB, patice 0',
+  'ddr4-2x16gb-2400-socket1':'Broadwell · 2 × 16 GB, patice 1',
+  'dram':'Ice Lake · DRAM + PMM, data v DRAM',
+  'optane':'Ice Lake · DRAM + PMM, data v PMM'
+};
+const threadName=x=>x+(x==1?' vlákno':x<=4?' vlákna':' vláken');
+function energy() {
+  const platform=$('platform').value, group=data.energy[platform];
+  const a=num('thA'), b=num('thB'), off=num('unit');
+  const unit=off?' J':' W';
+  const x=group[a], y=group[b];
+  const max=Math.max(x[off],y[off],x[off+1],y[off+1]);
+  const m=y[off]/x[off]-1,r=y[off+1]/x[off+1]-1;
+  let code='';
+  for(const [i,name] of ['Sondy na napájení pamětí','Čítač RAPL pro paměť'].entries()) {
+    code+='<h3 class="groupTitle">'+name+'</h3>'+
+      bar('A · '+threadName(a),x[off+i],max,'',unit,3)+bar('B · '+threadName(b),y[off+i],max,'alt',unit,3);
+  }
+  html('wattbars',code);
+  const agree=m*r<0?'Opačné pořadí.':'Stejné pořadí.';
+  set('comparePower',a===b?'Obě volby ukazují tentýž běh.':agree+' Při přechodu z A na B ukazují sondy změnu '+
+    pct(m)+' a čítač '+pct(r)+'.');
+  $('comparePower').className='note'+(m*r<0?' warn':'');
+  set('length','Celá délka záznamu A je přibližně '+fmt(x[4],2)+' s a B '+fmt(y[4],2)+
+    ' s. '+(off?'Celková energie závisí na příkonu i délce běhu.':'Průměry využívají střed záznamu. Prohlédni si i energii za celý běh.'));
+}
+function choosePlatform() {
+  const threads=Object.keys(data.energy[$('platform').value]).map(Number).sort((a,b)=>a-b);
+  const choices=threads.map(x=>[x,threadName(x)]);
+  options('thA',choices,threads[0]);options('thB',choices,threads.at(-1));energy();
+}
+options('platform',Object.entries(configurations),'ddr4-32gb-3200-socket1');
+on('platform',choosePlatform);on('thA thB unit',energy);choosePlatform();
+
+function show() {
+  const links=[...document.querySelectorAll('nav a')];
+  const current=links.find(a=>a.hash===location.hash)||links[0];
+  for(const a of links) {
+    $(a.hash.slice(1)).hidden=a!==current;
+    if(a===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange',()=>{show();document.querySelector('nav').scrollIntoView({block:'nearest'});});
+show();
+})();
+</script>
+</body>
+</html>

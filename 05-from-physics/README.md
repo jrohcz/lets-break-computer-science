@@ -4,6 +4,7 @@ Start with what independent observers must be able to distinguish. Allow the des
 
 This is a research notebook. The initial hypothesis is a question, not a conclusion. This folder does not change the original boot sector or the [physics map](../00-physics-map/README.md).
 
+- [Six interactive experiments in Czech](lab/README.md) · [Download the standalone file](laborator.html)
 - [Experiment contract and failure conditions](PROTOCOL.md)
 - [Mathematical sources and the gap between tensor wires and physical wires](SOURCES.md)
 - [A circuit with no CPU and the cost of waking a memory bank](fpga/README.md)

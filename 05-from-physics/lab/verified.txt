@@ -1,0 +1,8 @@
+laborator.html 57291 bytes 637c4f00ff2bd2e50db6d24b9188f6fccef234000bcf975eb222013cc95b096b
+Chromium 156.0.8078.79
+layout: 84 views, light and dark, details open, 320–1220 CSS pixels, keyboard steps
+restart: 30 steps, 13-byte images, 2 refusals, 1 stale lunch, 21 bounds
+grid: all 512 states, 4,608 distinct directed edits, every changed marker
+models: 20 address comparisons, 540 paired ratios, 45 horizons, 10 support radii
+physical evidence: 666 ordered comparisons and units, 816 circuit selections, 4 invalid inputs
+PASS: offline, no network requests or uncaught JS errors
