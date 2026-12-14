@@ -30,3 +30,5 @@ Assign shared messages first to shared slots. Fill the chip-specific slots, then
 Induct on d. A branch with at most one surviving message needs no more reads. Every other branch fits a checked template with one fewer read. The root has 32,769 messages, each possible on both devices. All 724 templates and 47,060 possible observation branches are checked using integers. The policy is a finite witness. No numerical optimizer is trusted by the checker.
 
 The result assumes that every possible read is among the recorded indices of the actual device at that target. The original measurements are finite, quantized, and couple address to target. A single additional index could invalidate a branch. No hardware was reprogrammed. Query count alone says nothing about read latency, decoding work, update cost or energy.
+
+[Search and explicit static layout](BUILD.md). A first address-sharing implementation reduces the upper bound from 1,178,420,166 positions to 112,645. There is still a severe cost for saving a single query probe.

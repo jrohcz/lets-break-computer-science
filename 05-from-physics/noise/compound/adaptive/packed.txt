@@ -1,0 +1,29 @@
+depth 1 templates 2 width range 1 1 branches 12
+depth 2 templates 50 width range 3 12 branches 795
+depth 3 templates 465 width range 19 92 branches 12251
+depth 4 templates 186 width range 46 880 branches 5105
+depth 5 templates 20 width range 1124 9865 branches 519
+depth 6 templates 1 width range 112645 112645 branches 33
+expanded JSON bytes 4182331 sha256 7a88d7fc1505adc8d1d9c640ad4820e3c476fd5a255a51568bab6e867c8d44b4
+read depth 6, programmed positions 112645
+Five queries have at most 7776 leaves on the restricted responses of chip 1
+1 reads remaining, templates 2 distinct new triples 4
+2 reads remaining, templates 50 distinct new triples 82
+3 reads remaining, templates 465 distinct new triples 4672
+4 reads remaining, templates 186 distinct new triples 7491
+5 reads remaining, templates 20 distinct new triples 915
+6 reads remaining, templates 1 distinct new triples 55
+PASS 47060 observation branches, 32769 messages, 6 reads sufficient and necessary
+static positions 112645
+0 chip 1 [(0, 2), (9866, 7), (10588, 4), (10646, 10), (10653, 3), (10654, 26)]
+0 chip 2 [(0, 2), (9866, 7), (10588, 4), (10646, 9), (10658, 24), (10660, 58)]
+1 chip 1 [(0, 3), (9866, 8), (9867, 4), (9925, 10), (9932, 3), (9933, 31)]
+1 chip 2 [(0, 3), (9866, 8), (9867, 4), (9925, 9), (9937, 44), (9940, 46)]
+99 chip 1 [(0, 5), (9866, 2), (10588, 7), (10646, 53), (10652, 10), (10653, 59)]
+99 chip 2 [(0, 5), (9866, 2), (10588, 7), (10646, 56), (10655, 7), (10656, 52)]
+16384 chip 1 [(0, 39), (29570, 60), (29571, 57), (29591, 59), (29592, 42), (29595, 4)]
+16384 chip 2 [(0, 39), (29570, 60), (29571, 53), (29591, 59), (29592, 42), (29595, 4)]
+32767 chip 1 [(0, 58), (1, 62), (2, 59), (3, 63), (4, 51), (17, 33)]
+32767 chip 2 [(0, 58), (1, 62), (2, 59), (3, 63), (4, 50), (6, 6)]
+32768 chip 1 [(0, 59), (1, 63), (2, 60), (3, 64), (4, 54), (7, 8)]
+32768 chip 2 [(0, 59), (1, 63), (2, 60), (3, 64), (4, 56), (7, 8)]
