@@ -1,0 +1,7 @@
+4200 plans passed including 64 binary power-of-two cases
+1751 additional plans checked without a spare digit
+n=32767 radix=2 spare=1 k=68 total=98302 query=16 path=777 labels=65310/65536
+n=32768 radix=2 spare=1 k=68 total=98305 query=16 path=777 labels=65319/65536
+n=32769 radix=2 spare=1 k=72 total=98308 query=17 path=820 labels=98060/131072
+n=32768 radix=5 spare=1 k=35 total=42339 query=8 path=387 labels=55122/390625
+n=32768 radix=5 spare=0 k=35 total=42338 query=7 path=386 labels=55122/78125

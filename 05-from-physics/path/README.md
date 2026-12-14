@@ -69,3 +69,7 @@ The five-symbol table occupies 11,394 bytes. Each visited run pair contributes t
     sh compare.sh
 
 This checks every used header and coefficient, the five explicit edits, both alternative decoders on each query, the entire bit array for the unchanged order after each edit, and complete decodes and centered reconstructions every 4,096 edits.
+
+## General guarantee
+
+[Proof for arbitrary record counts, heterogeneous local states and radices](GENERAL.md) · [Integer checks](general.py). One extra mutable digit suffices for O(log² n) update probes and at most one query probe beyond answer length, for fixed radix and bounded record alphabet. The proof also gives a sufficient condition for dropping the extra digit and a construction for observables that compose along a tree.
