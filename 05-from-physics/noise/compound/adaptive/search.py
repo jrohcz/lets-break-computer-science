@@ -10,6 +10,9 @@ from scipy.optimize import linprog, milp, Bounds, LinearConstraint
 from scipy.sparse import csr_matrix
 from check import SETS, COUNT, verify, fits
 
+LIMITED=(0,1,16,17,19,21,22,28,31,34,37,44,46,52,59)
+ALPHABET=range(60)
+
 # Each column says which readouts can follow one of the 60 write targets.
 A,B = (np.array([[int(y in SETS[d][x]) for x in range(60)]
                  for y in range(65)]) for d in (0,1))
@@ -38,10 +41,11 @@ def estimate():
     points=[0,.25,.5,.75,.875,1]
     for d in range(2,6):
         mat,rhs=constraints(cuts[d-1])
-        mat=csr_matrix(mat)
+        ids=[i for i in range(180) if i%60 in ALPHABET]
+        mat=csr_matrix(mat[:,ids])
         next_level=[]
         for a,b in product(points,repeat=2):
-            r=linprog(-np.repeat([a,b,1],60),A_ub=mat,b_ub=rhs,method='highs-ds')
+            r=linprog(-np.repeat([a,b,1],60)[ids],A_ub=mat,b_ub=rhs,method='highs-ds')
             if not r.success:
                 raise RuntimeError(r.message)
             next_level.append([a,b,1,-r.fun])
@@ -53,7 +57,7 @@ def estimate():
 def matrix(d,mask):
     mat,rhs=constraints(CUTS[d-1])
     mat=mat/rhs[:,None]
-    cols=[i for i in range(180) if mask[i//60]]
+    cols=[i for i in range(180) if mask[i//60] and i%60 in ALPHABET]
     # Discard a target if a cheaper target is available for that message kind.
     cols=[i for i in cols if not any(j!=i and (mat[:,i]>=mat[:,j]).all()
           and (i>j or np.any(mat[:,i]!=mat[:,j])) for j in cols if i//60==j//60)]
@@ -132,8 +136,12 @@ def search():
 
 
 if __name__=='__main__':
-    if not __debug__ or len(sys.argv)!=2:
-        raise SystemExit('usage: python3 search.py fresh.json.gz')
+    if len(sys.argv)==3 and sys.argv[2]=='--limited':
+        ALPHABET=LIMITED
+    elif len(sys.argv)!=2:
+        sys.exit('usage: python3 search.py fresh.json.gz [--limited]')
+    if not __debug__:
+        raise SystemExit('Run without -O')
     CUTS=estimate()
     raw=json.dumps(search(),separators=(',',':')).encode()
     with Path(sys.argv[1]).open('xb') as f:

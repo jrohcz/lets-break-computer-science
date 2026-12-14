@@ -34,3 +34,5 @@ The result assumes that every possible read is among the recorded indices of the
 [Search and explicit static layout](BUILD.md). A first address-sharing implementation reduces the upper bound from 1,178,420,166 positions to 112,645. There is still a severe cost for saving a single query probe.
 
 [Simple construction for arbitrary lengths](RATE.md). With q adaptive probes and 2q−2 positions one can always carry half of 6^q messages. This gives the full known-device rate of log₂ 6 bits per probe asymptotically.
+
+[Restricting the available settings](compact/README.md) reduces the initial 112,645-position layout to 8,178. A second solution gives 9,334. Both layouts can be built and checked independently.
