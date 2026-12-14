@@ -1,0 +1,8 @@
+Five queries have at most 7776 leaves on the restricted responses of chip 1
+1 reads remaining, templates 2 distinct new triples 4
+2 reads remaining, templates 50 distinct new triples 82
+3 reads remaining, templates 465 distinct new triples 4672
+4 reads remaining, templates 186 distinct new triples 7491
+5 reads remaining, templates 20 distinct new triples 915
+6 reads remaining, templates 1 distinct new triples 55
+PASS 47060 observation branches, 32769 messages, 6 reads sufficient and necessary

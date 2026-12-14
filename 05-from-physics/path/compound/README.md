@@ -45,3 +45,5 @@ From this directory with GCC, Python 3.11+ and assertions enabled:
     sh run.sh
 
 The runner redoes the shortest-path search, checks its archived certificate, rebuilds the mappings and common trace, compiles the service and compares the new change histogram to the archive.
+
+[Follow-up with adaptive reads](../../noise/compound/adaptive/README.md). Allowing extra storage, the optimal worst-case query is six when later addresses may depend on earlier observations. The seven-position header above remains optimal with fixed addresses.

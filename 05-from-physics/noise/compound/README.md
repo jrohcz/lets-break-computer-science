@@ -43,3 +43,5 @@ The [capacity calculation and proof](CAPACITY.md) narrow the fixed-device rate t
 [Readout and synthesized logic](logic/README.md). A common scalar readout needs exactly 12 labels for this 131-message code, or 11 for the best 128-message subset. Both interfaces were mapped to FPGA primitives and their complete truth tables checked.
 
 [Working count service](../../path/compound/README.md). The 41,931-position upper bound is attained including a seven-read count and an update path of 111 positions, tested against both empirical support sets.
+
+[Adaptive reader](adaptive/README.md). Choosing the next position after observing the previous one takes the exact query cost for 32,769 possible answers from seven fixed reads to six adaptive reads, at a cost in extra storage.
