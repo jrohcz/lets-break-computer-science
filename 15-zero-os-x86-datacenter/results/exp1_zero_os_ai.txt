@@ -1,0 +1,36 @@
+
+====================================================================
+=== M92p ZERO-OS BARE-METAL AI + atg-radix + RAPL X-RAY (Exp 1) ===
+====================================================================
+CPU:        Intel(R) Core(TM) i5-3470T CPU @ 2.90GHz
+Mode: 64-bit Long Mode | ZERO OS | CLI (0 interrupts) | XCR0=0x07 (AVX=ACTIVE) | TSC=2900 MHz | P-state=2900 MHz | RAPL esu=16
+
+[TEST A] Physical Memory Wall (AVX 256-bit Sequential Read + RAPL pJ/byte)
+  16 KiB (L1D)  | BW=91.42 GB/s | PKG=9.79 W (107.07 pJ/B) | Core=82.90 pJ/B | 2900 MHz
+  128 KiB (L2)  | BW=33.57 GB/s | PKG=10.02 W (298.70 pJ/B) | Core=235.72 pJ/B | 2900 MHz
+  1.5 MiB (L3)  | BW=27.13 GB/s | PKG=10.45 W (385.21 pJ/B) | Core=306.85 pJ/B | 2900 MHz
+  64 MiB (DDR3) | BW=16.19 GB/s | PKG=12.33 W (761.74 pJ/B) | Core=495.05 pJ/B | 2899 MHz
+
+[TEST B] Zero-OS GEMV Showdown 2048x2048 (4.19M weights — L3 is 3072 KiB)
+  1. FP32 Scalar     | RAM=16384 KiB | 4660.87 us | 0.89 GMAC/s | PKG=10077.65 pJ/MAC (42268.75 uJ/op) | Core=7207.72 pJ/MAC | err=0
+  2. FP32 AVX-256    | RAM=16384 KiB | 1097.95 us | 3.82 GMAC/s | PKG=3161.97 pJ/MAC (13262.30 uJ/op) | Core=2063.15 pJ/MAC | err=0
+  3. Ternary 2b AVX  | RAM=1024 KiB | 1087.41 us | 3.85 GMAC/s | PKG=2320.42 pJ/MAC (9732.55 uJ/op) | Core=1774.02 pJ/MAC | err=0
+  4. atg-radix 5t/B  | RAM=824 KiB | 398.84 us | 10.51 GMAC/s | PKG=913.98 pJ/MAC (3833.51 uJ/op) | Core=713.98 pJ/MAC | err=0
+
+[TEST B] Zero-OS GEMV Showdown 4096x2048 (8.38M weights — L3 is 3072 KiB)
+  1. FP32 Scalar     | RAM=32768 KiB | 9328.25 us | 0.89 GMAC/s | PKG=10092.19 pJ/MAC (84659.50 uJ/op) | Core=7212.72 pJ/MAC | err=0
+  2. FP32 AVX-256    | RAM=32768 KiB | 2231.16 us | 3.75 GMAC/s | PKG=3208.09 pJ/MAC (26911.41 uJ/op) | Core=2089.71 pJ/MAC | err=0
+  3. Ternary 2b AVX  | RAM=2048 KiB | 2179.56 us | 3.84 GMAC/s | PKG=2339.43 pJ/MAC (19624.56 uJ/op) | Core=1788.30 pJ/MAC | err=0
+  4. atg-radix 5t/B  | RAM=1648 KiB | 783.80 us | 10.70 GMAC/s | PKG=913.95 pJ/MAC (7666.77 uJ/op) | Core=716.02 pJ/MAC | err=0
+
+[TEST C] Bare-Metal Peak Compute: Blocked FP32 AVX-256 GEMM (512x512, 1 core)
+  512x512 GEMM x160 | 21.72 GFLOPS (7.49 FLOP/cyc @ 2900 MHz) | PKG=10.51 W (483.81 pJ/FLOP) | Core=386.14 pJ/FLOP
+
+[TEST D] Zero-OS 4-Layer Transformer (d=512, d_ff=1536, 10.49M params) x 200 tokens
+  FP32 AVX-256      | RAM=40960 KiB (DDR3) | 357.15 tok/s | PKG=33.601 mJ/tok | Core=21.813 mJ/tok | 12.00 W
+    Per-token latency (200 tok, 0 OS interrupts): min=2709 us | med=2807 us | p99=2818 us | max=2820 us | jitter(p99-min)=109 us
+  atg-radix 5t/Byte | RAM=2072 KiB (L3-FIT!) | 837.39 tok/s | PKG=11.470 mJ/tok | Core=8.936 mJ/tok | 9.60 W
+    Per-token latency (200 tok, 0 OS interrupts): min=1129 us | med=1199 us | p99=1201 us | max=1202 us | jitter(p99-min)=72 us
+  200-token end-to-end activation drift |FP32 - atg5| = 0.10000 (total_params=10485760)
+
+=== EXP1_DONE — HALTED ON BARE SILICON ===

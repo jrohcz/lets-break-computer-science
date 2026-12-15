@@ -1,0 +1,23 @@
+[CONNECTED] First bare-metal Ethernet reply! RTT=277.6 us | M92p CPU=0.45 us | res=0x391f7d53
+
+[1. RAW ETHERNET PING (Zero-OS 82579LM)] (200 RPCs over Gigabit Ethernet -> Zero-OS M92p)
+  End-to-end RTT (Mac->M92p->Mac): min=124.0 us | med=181.8 us | p99=242.5 us | max=243.0 us
+  M92p Bare-Metal Compute:         min=0.4 us | med=0.5 us | p99=0.5 us
+  Wire + macOS UDP Overhead:       med=181.3 us (min=123.5 us)
+  M92p Hardware RAPL Energy:       avg PKG=0.0 uJ/RPC | Core=0.0 uJ/RPC
+
+[2. 2048x2048 atg-radix GEMV RPC (4.19M weights)] (100 RPCs over Gigabit Ethernet -> Zero-OS M92p)
+  End-to-end RTT (Mac->M92p->Mac): min=508.1 us | med=542.0 us | p99=672.8 us | max=672.8 us
+  M92p Bare-Metal Compute:         min=405.0 us | med=406.2 us | p99=418.2 us
+  Wire + macOS UDP Overhead:       med=135.7 us (min=98.2 us)
+  M92p Hardware RAPL Energy:       avg PKG=4031.1 uJ/RPC | Core=3092.7 uJ/RPC
+  Sustained wire throughput: 1820.0 RPC/s (7.63 GMAC/s over Ethernet!)
+
+[3. 10.49M-PARAM 4-LAYER TRANSFORMER OVER ETHERNET (100 autoregressive tokens)] (100 RPCs over Gigabit Ethernet -> Zero-OS M92p)
+  End-to-end RTT (Mac->M92p->Mac): min=1263.3 us | med=1391.2 us | p99=1456.7 us | max=1456.7 us
+  M92p Bare-Metal Compute:         min=1124.0 us | med=1194.3 us | p99=1206.6 us
+  Wire + macOS UDP Overhead:       med=198.0 us (min=131.8 us)
+  M92p Hardware RAPL Energy:       avg PKG=10988.5 uJ/RPC | Core=8462.2 uJ/RPC
+  End-to-end wire generation: 724.36 tok/s | sample tokens=[61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]
+
+[LIVE] M92p Zero-OS Ethernet Compute Node left RUNNING on 10.92.0.10:9292!
