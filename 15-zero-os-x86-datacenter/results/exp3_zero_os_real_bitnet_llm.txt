@@ -1,0 +1,67 @@
+[PING] Connected to Zero-OS M92p LLM Node! RTT=322.6 us
+[LOAD] Uploaded 2,267,088 B (2214.0 KiB) in 2214 UDP chunks: tx=502.5 ms (36.1 Mbps), commit+repack=22.38 ms, total=525.2 ms | CRC32=0x2a9820a4
+
+--- Golden #1: Once upon a time, there was a little girl named Lily. ---
+Once upon a time, there was a little girl named Lily. She loved to play outside in the sun. One day, she saw a big, scary dog. The dog was barking and Lily was scared. She ran inside to tell her mommy.
+
+Her mommy hugged her and said, "Don't worry, Lily. The dog won't hurt you. It's just a big, friendly dog." Lily felt better knowing that the dog was friendly.
+
+From that day on, Lily always remembered to be careful when playing outside. She knew that the dog was not a bad dog, but a friendly dog. And whenever she saw
+  [EXACT MATCH!] 120 toks in 143.4 ms => 837.0 tok/s (CPU 845.8 tok/s, 1.18 ms/tok) | RAPL 11.50 mJ/tok (Core 8.77 mJ/tok)
+
+--- Golden #2: One day, a small dog found a shiny red ball in the park. ---
+One day, a small dog found a shiny red ball in the park. He was very happy and wanted to play with it. He ran to the ball and started to bark. The ball was so soft and soft.
+
+The dog saw a little girl named Lily. Lily was sad because she lost her ball. The dog wanted to help Lily find her ball. They looked for the ball together. They looked under the trees, behind the trees, and behind the trees.
+
+Finally, they found the ball. The ball was so happy and thanked Lily. The dog and Lily played together all day. They had so much fun and became good friends.
+  [EXACT MATCH!] 120 toks in 143.4 ms => 837.1 tok/s (CPU 845.8 tok/s, 1.18 ms/tok) | RAPL 11.42 mJ/tok (Core 8.71 mJ/tok)
+
+--- Golden #3: Tom and his mom went to the forest to pick berries. ---
+Tom and his mom went to the forest to pick berries. They saw a big tree with many branches. They wanted to climb the tree and see what was on the other side.
+
+"Mom, can we climb the tree?" Tom asked.
+
+"No, Tom, we can't climb the tree. It is too high and too high. You might fall and hurt yourself," mom said.
+
+"But mom, I want to climb the tree. It is fun and easy. I want to see the birds and the sky," Tom said.
+
+Mom smiled and said, "You are right, Tom.
+  [EXACT MATCH!] 120 toks in 143.1 ms => 838.7 tok/s (CPU 847.3 tok/s, 1.18 ms/tok) | RAPL 11.50 mJ/tok (Core 8.77 mJ/tok)
+
+--- Golden #4: Once upon a time, a tiny robot lived in a blue house. ---
+Once upon a time, a tiny robot lived in a blue house. He was very happy and loved to play with his friends. One day, he saw a big box in the corner of the room. He wanted to see what was inside, so he opened it. Inside was a toy car! The robot was so excited and he wanted to play with it.
+
+He started to play with the car, but then he heard a loud noise. It was a big truck coming towards him! The robot was scared and he ran away as fast as he could.
+
+The robot was so happy that he decided to keep
+  [EXACT MATCH!] 120 toks in 143.4 ms => 836.5 tok/s (CPU 845.0 tok/s, 1.18 ms/tok) | RAPL 11.41 mJ/tok (Core 8.71 mJ/tok)
+
+--- Golden #5: In a big green garden, there was a happy frog. ---
+In a big green garden, there was a happy frog. He loved to jump and play in the sun. One day, he saw a big, green leaf. He wanted to jump on it, but he was too small.
+
+The frog saw a little bird on the leaf. The bird was sad. The frog wanted to help the bird. He jumped and jumped, but he couldn't jump. The bird was sad.
+
+Then, the frog had an idea. He jumped on the leaf and jumped on it. The bird was happy and flew away. The frog was happy too.
+  [EXACT MATCH!] 113 toks in 133.9 ms => 844.1 tok/s (CPU 853.3 tok/s, 1.17 ms/tok) | RAPL 11.44 mJ/tok (Core 8.73 mJ/tok)
+
+=== SUMMARY: 5/5 EXACT TOKEN-FOR-TOKEN MATCHES | avg 838.7 tok/s | 11.45 mJ/tok ===
+
+=== LIVE CUSTOM PROMPT (PURE-PYTHON BPE -> ZERO-OS M92p UDP BURST) ===
+[PING] Connected to Zero-OS M92p LLM Node! RTT=249.1 us
+Once upon a time, a little girl named Alice found a glowing blue star. She was so excited and wanted to show it to her friends. She ran to her house and asked her mom if she could keep it.
+
+"Mom, can I keep it?" Alice asked.
+
+"Yes, you can keep it," her mom said.
+
+Alice was so happy that she put the glowing blue star on her head. She ran outside to show it to her friends.
+
+"Look, I found a star!" she said.
+
+Her friends looked at the star and smiled. They were so amazed that they wanted to keep it.
+
+"Can we keep it?" Alice asked.
+
+"Yes
+[STATS] 140 toks in 171.0 ms => 818.5 tok/s (CPU 826.7 tok/s) | RAPL 11.74 mJ/tok

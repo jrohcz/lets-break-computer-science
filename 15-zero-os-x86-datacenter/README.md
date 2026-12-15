@@ -2,7 +2,7 @@
 
 Třetí fyzická architektura v repozitáři (po `ESP8266EX` a `ESP32-C3`): 14 let starý 64bitový x86-64 desktop **Lenovo ThinkCentre M92p Tiny** nabootovaný po Ethernetu (PXE) do 64bitového Long Mode **bez operačního systému, bez Linuxu, bez Dockeru, bez TCP/IP stacku a s vypnutými přerušeními (`cli`)**.
 
-Experiment navazuje přímo na teorii blokového kódování v `05-from-physics/geometry/radix` (`codex/atg-radix`, 5 tritů v 1 bajtu: `3^5 = 243 ≤ 256`) a spojuje ji s přímým hardwarovým měřením energie v pikojoulech přes Intel `RAPL` MSR (`0x611` Package, `0x639` Core PP0) a vlastním DMA ovladačem gigabitové síťovky **Intel 82579LM** (`PCI 00:19.0`).
+Experiment navazuje přímo na teorii blokového kódování v `05-from-physics/geometry/radix` (`codex/atg-radix`, 5 tritů v 1 bajtu: `3^5 = 243 ≤ 256`) a spojuje ji s přímým hardwarovým měřením energie v pikojoulech přes Intel `RAPL` MSR (`0x611` Package, `0x639` Core PP0), vlastním DMA ovladačem gigabitové síťovky **Intel 82579LM** (`PCI 00:19.0`) a v **15C** se skutečným natrénovaným **BitNet b1.58** jazykovým modelem běžícím ze 100 % uvnitř `3 MiB` L3 cache přes `838 tok/s` po Gigabit Ethernetu.
 
 ---
 
@@ -73,24 +73,70 @@ U `atg-radix` je 5 ternárních vah `{-1, 0, +1}` sbaleno do jediného bajtu (`3
 
 ---
 
-## Poctivé hranice a otevřené body (red-team poznámky)
+## Experiment 15C — Skutečný natrénovaný BitNet b1.58 LLM v 3 MiB L3 cache (`zero_os_llm.c`)
 
-1. **Syntetické váhy a pevný bod `[61, 61, ...]`:** Transformer v 15A/15B používá deterministicky generované pseudonáhodné ternární váhy; v 15B `reset_kv` správně nuluje KV-cache při začátku dávky, ale deterministický `argmax` nad náhodnými vahami rychle spadne do atraktoru (`61 -> 61`). Další krok: nahrát reálné natrénované ternární váhy (`BitNet b1.58` / malý LM) a ověřit shodu `< 1e-5` s FP32.
-2. **RAPL kvantizace u pingu (`avg PKG = 0.0 uJ/RPC`) a účet za spin-poll:** Krok RAPL na Ivy Bridge je `2^-16 J = 15,26 µJ` s periodou aktualizace ~1 ms, takže okno `0,5 µs` typicky zachytí `0` tiků. Navíc se nepočítá klidová spotřeba spin-poll smyčky (`pause` při `2,9 GHz`, `~8–9 W`) během `~180 µs` čekání na klienta. Řešení do v2: dávkový odečet RAPL přes celý běh + otestovat `MONITOR`/`MWAIT` nad RX deskriptorem v ring-0 s `cli`.
-3. **Oddělení přínosu `atg-radix` vs `Zero-OS` a test mimo L3:** Zatím chybí párový kontrolní běh identického kódu pod Linuxem (`taskset -c 0`) na stejném i5-3470T (který oddělí zrychlení z komprese od 3µs tail-jitteru z absence OS) a test matice větší než `3 MiB` L3.
-4. **Bezpečnost Rung 3:** `zero_os_node.c` je zatím nešifrovaný UDP dataplane důkaz na přímém kabelu. Pro plné uzavření Rung 3 chybí hardwarová `AES-NI` autentizace rámců + formální ověření parseru paketů (podobně jako `08` + `12`).
+Experiment 15C přímo uzavírá bod 1 red-team auditu: místo syntetických vah z 15A/15B běží na holém křemíku M92p **skutečný, od nuly natrénovaný 7,88M BitNet b1.58 (`W1.58A32`) jazykový model**, jehož kompletní komprimované váhy se vejdou do **`2,16 MiB` (`2 267 088 B`)** — tedy celé přímo dovnitř `3 MiB` L3 cache procesoru i5-3470T.
+
+- **Velikost celého LLM serveru:** **`38 552 B`** (`1 024 B` trampoline + `37 528 B` C payload — ovladač 82579LM + ARP + UDP:9292 + CRC32 + L3 repacking + kompletní Transformer inference s RoPE, GQA, SubLN, ReLU², AVX1 `int8` tied `lm_head`, přesným `fast_expf` bez `libm`, RDTSC a RAPL)
+- **Zdrojové soubory a model:** [`payloads/zero_os_llm.c`](payloads/zero_os_llm.c), [`scripts/train_m92p_bitnet.py`](scripts/train_m92p_bitnet.py), [`scripts/m92p_llm_client.py`](scripts/m92p_llm_client.py), [`model/m92p_bitnet_v1.bin`](model/m92p_bitnet_v1.bin) (`2,16 MiB`), [`model/tokenizer.json`](model/tokenizer.json), [`model/golden_eval.json`](model/golden_eval.json), [`model/train_meta.json`](model/train_meta.json)
+- **Syrový výpis z živého křemíku:** [`results/exp3_zero_os_real_bitnet_llm.txt`](results/exp3_zero_os_real_bitnet_llm.txt)
+
+### Architektura `M92P_BITNET_V1` a trénink
+- **Konfigurace:** `6` vrstev, `d_model = 384`, `d_ff = 1024` (`ReLU²`), GQA `6` Q hlav / `2` KV hlavy (`head_dim = 64`), `SubLN` (`RMSNorm`, `ε = 1e-5`), `RoPE` (`θ = 10 000`), `max_seq_len = 256`, vlastní `2 048`-tokenový ByteLevel BPE tokenizer, sdílené per-row `int8` QAT embedding / `lm_head`.
+- **Parametry a paměť:** `7 877 760` parametrů celkem (`7 077 888` ternárních v `atg-radix` 5 tritů/bajt + `786 432` sdílených `int8` embedding/`lm_head` + `13 440` `FP32` vah norem a škál). Exportovaný soubor `model/m92p_bitnet_v1.bin` má přesně **`2 267 088 B` (`2 213,95 KiB`, IEEE `CRC32 = 0x2a9820a4`)**.
+- **Trénink (`scripts/train_m92p_bitnet.py`):** `12 000` kroků (`393,2M` tokenů z `roneneldan/TinyStories`, `bs = 128`, `seq = 256`) na NVIDIA RTX 4090 za **`359,9 s`** (~6 minut) → finální **`val_loss = 1,5704` (`perplexity = 4,81`)**.
+
+### Živá verifikace na Lenovo M92p přes Gigabit Ethernet (`10.92.0.1` ↔ `10.92.0.10:9292`)
+- **Nahrání vah po surovém UDP (`OP_LOAD_CHUNK=10` + `OP_LOAD_COMMIT=11`):**
+  - `2 267 088 B` v `2 214` chuncích za `502,5 ms` (`36,1 Mbps`) + ověření IEEE `CRC32 = 0x2a9820a4` a přebalení všech 36 ternárních matic do L3-optimálního layoutu `[ng4, M, 4]` za **`22,38 ms`** → celkem **`525,2 ms`** od studeného startu k připravenému LLM serveru.
+- **Bitová věrnost proti referenčnímu PyTorch/NumPy výstupu (`model/golden_eval.json`):**
+  - **5 / 5 příběhů = `593 / 593` tokenů 100 % EXACT TOKEN-FOR-TOKEN MATCH** bez jediné odchylky (vlastní bare-metal `fast_expf`, `rsqrt`, `RoPE` a `atg-radix` LUT bez `libm`).
+- **Propustnost a spotřeba (streaming `OP_LLM_BURST=15` po Gigabit Ethernetu):**
+  - Průměr přes 5 golden příběhů: **`838,7 tok/s` po drátě** (`CPU 845,0–853,3 tok/s`, **`1,17–1,18 ms/tok`**) | RAPL **`11,45 mJ/tok`** Package (Core **`8,71–8,77 mJ/tok`**, tj. ~`9,6 W`).
+  - Živý vlastní prompt (`"Once upon a time, a little girl named Alice found a glowing blue star."`, kódovaný bez externích knihoven čistým Python BPE encoderem přímo z `model/tokenizer.json`): `140` tokenů za `171,0 ms` = **`818,5 tok/s` po drátě** (`826,7 tok/s` CPU) | RAPL **`11,74 mJ/tok`**.
+
+Ukázka syrového výstupu generovaného živě na holém i5-3470T bez OS:
+> *Once upon a time, a little girl named Alice found a glowing blue star. She was so excited and wanted to show it to her friends. She ran to her house and asked her mom if she could keep it.*
+> *"Mom, can I keep it?" Alice asked.*
+> *"Yes, you can keep it," her mom said.*
+> *Alice was so happy that she put the glowing blue star on her head. She ran outside to show it to her friends.*
 
 ---
 
-## Reprodukce buildu (bez potřeby M92p)
+## Poctivé hranice a otevřené body (red-team poznámky)
+
+1. **Syntetické váhy z 15A/15B (VYŘEŠENO v 15C):** Původní náhodné váhy s pevným bodem `[61, 61, ...]` byly v **15C** nahrazeny reálným natrénovaným BitNet b1.58 modelem (`val_loss = 1,5704`, `ppl = 4,81`) se streamingem tokenů po UDP (`OP_LLM_BURST=15`) a 100 % přesnou token-za-tokenem shodou `593/593` proti PyTorch/NumPy. Jde ale stále o malý doménový model (`7,88M` parametrů na TinyStories, kontext `256` tokenů) — ne o obecného asistenta.
+2. **RAPL kvantizace u pingu (`avg PKG = 0.0 uJ/RPC`) a účet za spin-poll:** Krok RAPL na Ivy Bridge je `2^-16 J = 15,26 µJ` s periodou aktualizace ~1 ms, takže okno `0,5 µs` typicky zachytí `0` tiků. Navíc se nepočítá klidová spotřeba spin-poll smyčky (`pause` při `2,9 GHz`, `~8–9 W`) během čekání na klienta. Řešení do další verze: dávkový odečet RAPL přes celý běh + otestovat `MONITOR`/`MWAIT` nad RX deskriptorem v ring-0 s `cli`.
+3. **Oddělení přínosu `atg-radix` vs `Zero-OS` a test mimo L3:** Zatím chybí párový kontrolní běh identického kódu pod Linuxem (`taskset -c 0`) na stejném i5-3470T (který oddělí zrychlení z komprese od minimálního tail-jitteru z absence OS) a test matice větší než `3 MiB` L3.
+4. **Bezpečnost Rung 3:** `zero_os_node.c` i `zero_os_llm.c` jsou zatím nešifrované UDP dataplane důkazy na přímém kabelu. Pro plné uzavření Rung 3 chybí hardwarová `AES-NI` autentizace rámců + formální ověření parseru paketů (podobně jako `08` + `12`).
+
+---
+
+## Reprodukce buildu a spuštění
+
+Build všech tří Zero-OS obrazů (bez potřeby M92p):
 
 ```bash
 python3 scripts/build_x64_avx.py payloads/zero_os_ai.c /tmp/exp15a_ai.pxe
 python3 scripts/build_x64_avx.py payloads/zero_os_node.c /tmp/exp15b_node.pxe
+python3 scripts/build_x64_avx.py payloads/zero_os_llm.c /tmp/exp15c_llm.pxe
 ```
 
 Po nabootování `/tmp/exp15b_node.pxe` na M92p přes PXE:
 
 ```bash
 python3 scripts/m92p_client.py --keep-alive
+```
+
+Po nabootování `/tmp/exp15c_llm.pxe` na M92p přes PXE (nahraje `model/m92p_bitnet_v1.bin` po UDP, ověří CRC32 a 5/5 golden příběhů; bez externích Python balíčků):
+
+```bash
+python3 scripts/m92p_llm_client.py --verify-golden
+python3 scripts/m92p_llm_client.py --skip-load --prompt "Once upon a time, a little girl named Alice found a glowing blue star." --max-new 140
+```
+
+Volitelné přetrénování modelu od nuly na CUDA GPU (`PyTorch` + `datasets` + `tokenizers`):
+
+```bash
+OUT_DIR=./m92p_out python3 scripts/train_m92p_bitnet.py
 ```
