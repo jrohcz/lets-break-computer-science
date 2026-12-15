@@ -1,0 +1,20 @@
+<div class="card panel" id="workload">
+<div>
+<h3>Kdy se vyplatí změnit tvar?</h3>
+<p class="space">Nech součástky stejné, změň jenom provoz. Někdy čas běží dlouho bez úprav. Jindy se lidé předhánějí, kdo dřív obsadí místo.</p>
+<div class="slider"><div class="label"><label for="demandTime">Podíl časových kroků</label><output id="demandTimeOut" for="demandTime"></output></div><input id="demandTime" type="range" min="0" max="1" step="any"></div>
+<div class="label"><label for="demandPattern">Sled příkazů</label>
+<select id="demandPattern"><option value="iid">Nezávislé</option><option value="alternating">Co nejvíc střídání</option><option value="bursts">Dlouhé souvislé úseky</option></select></div>
+<div class="space label"><label for="demandLam">Cena dalších bariér λ</label>
+<select id="demandLam"><option value="0">0 · celý prvek</option><option value="1" selected>⅓ · společná zkouška</option><option value="2">1 · samostatné průchody</option></select></div>
+<div class="presets"><button id="demandBase">Všech devět stejně</button><button id="demandSwap">38 % času</button><button id="demandOften">90 % času</button></div>
+<p class="note space">Samostatné porovnání s pevnými cenami. Šum η = 1, směr i reference po 1 000 k<sub>B</sub>T, bez chyby zachycení. Výše nastavené hodnoty sem nepřenášíme. Každý návrh musí pořád umět i nejméně častý příkaz.</p>
+</div>
+<div>
+<h3>Nejnižší cena při daném provozu</h3>
+<div id="demandPlot"></div>
+<div id="demandResult" class="score" aria-live="polite"></div>
+<p class="note space" id="demandRanges"></p>
+<p class="note space">Při úpravě vybíráme všechna místa stejně často. Výchozí polohy jsou rovnoměrné. Dlouhé úseky jsou limitou, kdy předělů mezi oběma druhy příkazů ubývá. U počátečního prázdného kalendáře bez úprav by pohyby uvnitř zapojení vypadaly jinak.</p>
+</div>
+</div>

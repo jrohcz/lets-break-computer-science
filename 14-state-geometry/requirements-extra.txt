@@ -1,0 +1,4 @@
+# Optional. Only used for a fresh design search, PDF or browser tests.
+python-sat==1.9.dev27
+reportlab==4.4.9
+playwright==1.62.0

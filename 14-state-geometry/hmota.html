@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jedna změna v hmotě · Pokus 14</title>
+<style>
+:root{--ink:#172e36;--muted:#48606a;--nav:#0d2832;--sea:#006c61;--lime:#aee7bd;--orange:#ffc577;--paper:#f5f4ed;--line:#d6dedb;--red:#a02f1d}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 system-ui,sans-serif}
+main,header>div{max-width:1076px;margin:auto;padding:0 28px}header{background:var(--nav);color:#fff;padding:22px 0 32px}
+.top,.row,.toolbar,.label,.balance,.action,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{border-bottom:1px solid #405963;padding-bottom:15px}.top a{color:inherit;text-decoration:none}
+.tag,.num,.caps,output,td:not(:first-child),.small,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.caps,.tag,.small{font-size:.77rem;letter-spacing:.07em;font-weight:700;text-transform:uppercase}.caps{color:var(--sea)}.tag{color:var(--lime)}
+h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.04em;line-height:1.13}
+h1{font-size:clamp(2.15rem,5.1vw,3.8rem);margin:29px 0 13px}h2{font-size:clamp(1.42rem,3vw,2.1rem);margin:6px 0 12px}
+h3{font-size:1.15rem}p{max-width:76ch}p+p,.space{margin-top:12px}
+header p{max-width:71ch;color:#dbedec;font-size:1.06rem}
+section{margin:36px 0}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px}
+.note,footer{font-size:.88rem;color:var(--muted)}
+button,select{font:inherit;font-weight:600;cursor:pointer;background:white;color:var(--ink);border:1px solid #aebebe;padding:9px 13px;border-radius:8px;max-width:100%}select{font-size:.91rem}
+button:hover,select:hover{border-color:var(--sea)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c76500;outline-offset:3px}
+.primary{background:var(--sea);color:white;border-color:var(--sea)}.led{font-size:.84rem;font-weight:700;color:#115e47;background:#def6e4;border-radius:9px;padding:6px 10px}.led.on{background:#ffdfb4;color:#763a13}
+#agenda{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:17px 0}#agenda button{display:grid;font-size:.81rem;padding:9px 0;gap:4px}#agenda button[aria-pressed=true]{color:white;background:#143f49}#agenda b{font-size:1.3rem;line-height:1.25}#agenda button:first-child{box-shadow:0 0 0 2px #099786}
+.action{justify-content:flex-start;gap:8px}.action button{font-size:.9rem}.toolbar{margin:12px 0 0}
+#atoms{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;align-items:flex-end;margin-top:17px;background:#102e36;border-radius:12px;padding:16px 6px}
+.atom{color:white;flex:1 1 0;min-width:61px;max-width:152px;text-align:center;padding:7px 0;border-radius:9px}
+.atom small{font-size:.76rem;display:block;color:#b9d6d5}
+.atom svg{display:block;width:100%;margin:auto}.atom.active{background:#62452b;color:var(--orange)}.atom.active small{color:#ffe7c6}
+.atom.phase{border-bottom:3px solid #73d5c6}.atom .mono{font-size:.83rem}
+#caption{margin-top:11px;min-height:1.6em;font-weight:600}.note b{color:var(--ink)}
+.panel{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:20px;align-items:start}
+.slider{margin:16px 0 0}output{color:var(--sea);font-weight:bold;font-size:1rem}
+.label{font-size:.89rem;font-weight:650}input[type=range]{width:100%;display:block;accent-color:var(--sea);margin:8px 0;cursor:pointer}input[type=checkbox]{accent-color:var(--sea)}
+.presets{margin:15px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.presets button{font-size:.84rem}
+.score{background:#e8f4ec;border:1px solid #c5e1d3;border-radius:12px;padding:18px}
+.score.bad{background:#fff0e4;border-color:#f0d7c8}.score h3{margin:6px 0}
+.score .num{font-size:1.65rem;letter-spacing:-.06em;font-weight:650}
+#bars{margin:15px 0}.bar{display:grid;grid-template-columns:50px 1fr 66px;align-items:center;gap:9px;font-size:.83rem;margin:6px 0}
+.track{background:#eef1ed;border-radius:3px;height:12px}.fill{height:100%;border-radius:3px;background:#639c97}
+.bar.sel .fill{background:#006c61}.bar.base .fill{background:#315272}.bar strong{text-align:right}
+#budget{color:#233742;font-size:.92rem;margin:14px 0 0}
+table{width:100%;text-align:right;font-size:.91rem;border-collapse:collapse}
+th,td{border-bottom:1px solid #dfe5e1;padding:9px 6px;vertical-align:middle}th{font-size:.83rem;color:var(--muted);line-height:1.26}
+td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}tbody tr.sel{background:#e3f3eb}
+.fail{color:var(--red);font-weight:bold}.pass{color:var(--sea);font-weight:bold}
+summary{cursor:pointer;color:var(--sea);font-weight:650}details{margin-top:12px}details[open] summary{margin-bottom:10px}
+.equation{margin:16px 0;padding:16px;background:#163942;color:#f6faf8;border-radius:11px;font-size:1.12rem}.equation strong{color:var(--orange)}
+footer{border-top:1px solid var(--line);padding:20px 0 36px}footer a{color:var(--sea)}
+@media(max-width:720px){
+main,header>div{padding:0 14px}.top{gap:6px}.top .tag{font-size:.68rem}
+.card{padding:14px}.panel{grid-template-columns:1fr}#agenda{gap:4px}#agenda button{font-size:.71rem}
+button{padding:8px 10px}.action button{font-size:.83rem}#atoms{padding:8px 4px;gap:2px}.atom{min-width:52px;max-width:108px;padding:4px 0}.atom small{font-size:.65rem}
+th,td{font-size:.77rem;padding:8px 3px}.tab{padding:9px}.note{font-size:.84rem}
+h1{margin-top:21px}.slider .label{font-size:.85rem}section{margin:28px 0}.num{font-size:.87rem}
+.priceTable td,.priceTable th{font-size:.74rem;padding:7px 2px}.priceTable td:first-child{width:1%;white-space:nowrap}td.hide,th.hide{display:none}.wide{display:none}
+}
+@media(max-width:365px){.priceTable td,.priceTable th{font-size:.67rem}.action button{padding:7px 8px}#atoms .atom{min-width:50px}td,th{font-size:.71rem}.label{gap:4px}}
+
+#reliefPanel{border-radius:11px;padding:18px;margin-top:12px;background:#163942;color:#f2f7f3}
+#reliefPanel:not([hidden]){display:grid;grid-template-columns: minmax(230px,365px) 1fr;align-items:center;gap:22px}
+#mesh{display:grid;grid-template-columns:repeat(16,1fr);gap:2px}
+#mesh div{aspect-ratio:1;display:grid;place-items:center;font: .79rem monospace;color:#e3eeee;background:#284b53;border-radius:3px}
+#mesh .filled{background:#386b70}
+#mesh .pin{background:#ffc577;color:#102e36;font-weight:900}#mesh .tomorrow{outline:2px solid #87e8b8;outline-offset:-2px}#mesh .eighth{outline:2px solid #dcb4ff;outline-offset:-2px}
+#reliefPanel p{font-size:.91rem}#reliefPanel button{font-size:.87rem}
+@media(max-width:670px){#reliefPanel:not([hidden]){grid-template-columns:1fr;padding:12px}#mesh div{font-size:.7rem}}
+#dialBox{background:#102e36;color:white;text-align:center;padding:8px 8px 19px;border-radius:12px}
+#dial svg{width:100%;max-width:342px;display:block;margin:auto}
+#dialBox .tag{font-size:.77rem;letter-spacing:.04em}
+#spot{font-size:.93rem;margin:6px auto 0}
+#localBars .bar{grid-template-columns:66px 1fr 54px}
+#routing details.card{padding:16px}
+#racePlot svg{display:block;width:100%;margin-top:12px}
+#raceFloor{margin-top:12px}
+#duel .card details{padding:4px 0}
+
+#cornerSlots{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+#cornerSlots button{padding:7px 0}
+#cornerSlots button[aria-pressed=true]{color:white;background:#143f49}
+#cornerOptions{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:.81rem}
+.tinySlots{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;padding:4px;border-radius:4px}
+.tinySlots i{height:9px;background:#dfe8e7;border-radius:2px}
+.tinySlots .mark{background:#105c5b}.tinySlots.match{background:#ffcb83}
+.cornerDiagram{display:block;width:100%;margin:16px auto}
+#raceCert{padding:10px 12px;border-left:3px solid #006c61;background:#e8f4ec}
+#demandPlot svg,#starMap svg,#helixClock svg{display:block;width:100%;margin:16px auto}
+#phaseMap{display:grid;grid-template-columns:30px repeat(4,1fr);gap:5px;margin:12px 0}
+#phaseMap div{align-self:center;text-align:center;font-size:.81rem;font-weight:650}
+#phaseMap button{font:600 .92rem ui-monospace,monospace;padding:10px 0}
+#phaseMap button[aria-pressed=true]{box-shadow:0 0 0 2px #c36920}
+#phaseMap .nope{color:#7b4437;background:#f8f2ec;border-color:#e6d9cd}
+@media(max-width:420px){#phaseMap{gap:4px;grid-template-columns:28px repeat(4,1fr)}#phaseMap button{font-size:.77rem}}
+#starEdit button{padding:7px 10px}#starMap svg{max-width:470px}
+#wellDisplay{margin-top:16px;background:#102e36;color:white;border-radius:12px;padding:8px 14px 14px}
+#wellGraph svg{width:100%;display:block}
+#wellCaption{font-size:.87rem;color:#dbedec}
+#wellCaption .row{margin-top:8px}#wellCaption b{color:#90eed1}
+#wellCaption span{color:white}
+#waveRisks,.riskRow,#wPrices,#waveEvidence{margin:17px 0}
+.riskRow{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:.92rem}
+.riskRow .track{grid-column:span 2;height:8px}
+#wPrices .row{font-size:.89rem;margin:7px 0}
+#mGrid td:not(:first-child){font-size:1.04rem;font-weight:650}
+#waveEvidence{border-left:3px solid #006c61;padding:10px 14px;background:#eef5f1}
+@media(max-width:365px){.riskRow,#wPrices .row{font-size:.81rem}#wellDisplay{padding:7px 9px 10px}}
+</style></head>
+<body>
+<header><div>
+<div class="top"><span class="tag">Let’s break computer science</span><a class="tag" href="#field">Pokus 14 · Tvar pole ↓</a><a class="tag" href="#duel">Šum ↓</a><a class="tag" href="#focus">Jen dnešek ↓</a><a class="tag" href="#particle">Jediná částice ↓</a></div>
+<h1>Kolik stojí jedna změna?</h1>
+<p>Pomyslné zrnko může zůstat v důlku, posunout se do sousedního nebo obíhat po kruhu. Zkus z těchto pohybů postavit kalendář. Pak přidej teplo a rozostři měření.</p>
+</div></header>
+<main>
+<section id="pos">
+<div class="caps">01 / Pohyb</div>
+<h2>Osm míst v čase, jediný pohyb v hmotě</h2>
+<p>Každé políčko přepneš dotykem. Po posunu času se druhé stane prvním. Rozvrh se opakuje dokola. Zařízení samo ukazuje pouze obsazenost právě teď. Ostatní údaje vidíš pro kontrolu.</p>
+<div class="card">
+<div class="row"><label for="design"><b>Uspořádání hmoty</b></label><select id="design"></select></div>
+<div id="agenda"></div>
+<div class="row"><div class="action"><button class="primary" id="tick">Posunout čas →</button><button id="pattern">Střídat</button><button id="empty">Vyprázdnit</button></div><div id="lamp" class="led" aria-live="polite"></div></div>
+<div id="atoms"></div>
+<div class="space"><button id="gridBtn">Vyzkoušet sdílenou plochu 16 × 16</button></div>
+<div id="reliefPanel" hidden><div id="mesh" aria-hidden="true"></div>
+<div><div class="tag">Devět os / detail plochy</div><h3 class="space">Jeden bod, dvě role</h3>
+<p id="meshText" class="space"></p>
+<p>Číslo je začátek čtení. Světlejší místa nesou osmou značku. Z oranžového místa vede krok k fialovému sousedovi, který změní jen tuto značku. Zelený soused posune čas a značku zachová. U zcela plného i prázdného rozvrhu zůstává časový pohyb vypnutý.</p>
+<div class="action space"><button id="moveMark">Přepnout osmou značku</button><button id="moveTime">Posunout čas</button></div>
+<p class="space">Daň za úsporu osy je vysoká. Návrh používá 37 prahů a 299 logických tabulek. Při η = 1 a λ = 0 vychází riziko chyby při čtení celé polohy až 83,55 %. I když započítáme různé polohy se stejnou budoucností jako úspěch, průměrná chyba rozvrhu je 82,40 %. Při otázce „Je teď obsazeno?“ je to 27,33 %.</p>
+</div></div>
+<p id="caption" aria-live="polite"></p>
+<p class="note" id="desc"></p>
+<p class="note">Oranžová označuje poslední pohyb. Tyrkysová čára označuje část, která určuje, odkud čteme. Číslice počítáme od nuly. Při změně uspořádání zachováme rozvrh a přenastavíme začátek. Ukázka pohybu je ideální, chyby prozkoumáš níž.</p>
+</div>
+</section>
+<section id="field">
+<div class="caps">02 / Tvar pole</div>
+<h2>Kolik změní příměs o velikosti 1/120?</h2>
+<p>Na pěti kruzích má každá jamka stejnou rozteč. Při výstupu ze dna musí částice překonat sílu pole. Čistý sinus narazí na mez tuhosti dřív, než využije všechnu dostupnou sílu. Zkus změnit tvar téže jamky.</p>
+<div class="presets"><button id="wSine">Čistý sinus</button><button class="primary" id="wBase">Přidat 1/120</button><button id="wLate">O 4 % delší pulz</button><button id="wTilt">Pootočit o 5°</button><button id="wLoud">Přidat šum</button></div>
+<div class="card panel">
+<div>
+<div id="waveControls"></div>
+<div id="wellDisplay"><div id="wellGraph"></div><div id="wellCaption"></div></div>
+<p class="note space">Příměs má třetinovou prostorovou periodu. Při 100 % má amplitudu 1/120 základní složky. Výšku omezujeme na 44 k<sub>B</sub>T a automaticky hlídáme sílu i tuhost. Snímač se pootočí jako celek, vzájemná fáze obou polí je pevná.</p>
+</div>
+<div>
+<div class="score" id="waveResult" aria-live="polite"></div>
+<div id="waveRisks"></div>
+<div class="note" id="waveEvidence"></div>
+<details><summary>Co přesně počítá graf</summary>
+<p class="note">Čtyři čtyřpolohové a jeden osmipolohový kruh, stejná rozteč 0,921 referenční vzdálenosti. Připnutí platí za absolutní velikosti obou složek. Sčítáme dvě čtení celé polohy, první dotyk sedla za sekundu a pohyb včetně návratu do jamky. Odchylka trvání je vůči 1,12 ns při stálé síle. Okno na návrat ke dnu je zvlášť. Orientační výpočet používá numerickou integraci, takže se může lišit od kontrolovaných jednostranných mezí.</p>
+<p class="note">Sčítání může některé chyby započíst víckrát. Překročení horního součtu samo nedokazuje selhání. Fyzikální model předpokládá ustálení, přesně vedenou dráhu a správné elektronické povely. Platnost pro skutečný čip zatím ověřená není.</p>
+</details>
+</div>
+</div>
+<div class="card panel">
+<div><h3>Kolik smí stát druhý zdroj?</h3>
+<p class="note space">Samostatné porovnání při šumu 0,8, příměsi 1/120, bez pootočení a zpoždění. Šestici a přímé referenci jsme zkrátili krok. Všem účtujeme stejné okno 260 za každý odečet.</p>
+<div id="wavePriceBox"></div>
+<div class="presets"><button id="wCheap">Levný zdroj</button><button id="wShared">Společný povel</button><button id="wSplit">Vlastní povely</button></div>
+</div>
+<div><div id="wBill" class="score" aria-live="polite"></div><div id="wPrices"></div>
+<p class="note" id="wFloor"></p></div>
+</div>
+<div class="card">
+<h3>Kdy se změní nejmenší počet prvků?</h3>
+<p class="note space">Společný násobek κ omezuje sklon i křivost potenciálu. Na jedničce má materiál meze původní přímé dvojice. Zde držíme šum 0,70 a samostatný cíl 10⁻⁹ pro každý mechanismus. Délka pohonu může být kratší než 1,12 ns při stejné maximální síle.</p>
+<div id="materialSlider"></div>
+<div class="presets"><button id="kWeak">Slabší pole</button><button id="kOriginal">Původní meze</button><button id="kFive">+ 0,413 %</button><button id="kTen">+ 6,83 %</button><button id="kStrong">+ 25,109 %</button></div>
+<div id="mGrid" class="space" aria-live="polite"></div>
+<p class="note space">U volného tvaru smí mít každá dráha jiný souměrný profil. Jeden řádek čteš vždy samostatně. Rozpětí označuje otevřenou otázku pod uvedenými mezemi. Přesná čísla v tomto panelu vycházejí z dolních mezí a přímo ověřených příkladů.</p>
+</div>
+</section>
+
+<section id="duel">
+<div class="caps">03 / Stejné meze materiálu</div>
+<h2>Co když se i dvě polohy smějí otáčet?</h2>
+<p>Na přímce se malé zachvění promítne přímo do odečtu. V pólu kruhu míří pohyb napříč měřeným směrem, takže zpočátku změní odečet jen málo. Obě dráhy mohou mít přesně dvě stabilní polohy.</p>
+<div class="card panel">
+<div>
+<h3>Tři způsoby, jak ztratit přesnost</h3>
+<div id="raceControl"></div>
+<div class="space"><label for="raceLam" class="label">Cena dalších bariér λ</label><select id="raceLam"></select></div>
+<div class="space"><label class="note"><input id="raceTuned" type="checkbox"> Platit podle potřebné doby měření</label></div>
+<div class="presets"><button id="raceBase">Stejné limity</button><button id="raceQuiet">Šum 0,8</button><button id="raceBad">Chyba 1,1°</button><button id="raceShort">Kratší čtení</button></div>
+</div>
+<div>
+<div id="raceScore" class="score" aria-live="polite"></div>
+<div id="racePlot"></div>
+<p class="note">Svislá čára je tvůj šum. Zelený pruh označuje prokázané pásmo při přesném natočení a výšce 50 k<sub>B</sub>T. Křivky ukazují chybu při jediném odečtu před případnou úpravou doby čtení. Pod přerušovanou čarou odečet vyhoví. Arc11 a Ring11 se při stejně vysoké bariéře překrývají.</p>
+</div>
+</div>
+<div class="card tab">
+<div class="row"><h3>Stejný úkol, jiné dráhy</h3><span class="note">Limit 10⁻⁹ pro každé riziko</span></div>
+<table class="priceTable space"><thead><tr><th>Tvar</th><th>LUT4</th><th>Sedlo<br>za 1 s</th><th>Odečet</th><th>Krok</th><th>Tis.<br>k<sub>B</sub>T</th></tr></thead><tbody id="raceRows"></tbody></table>
+<p class="note space" id="raceCert"></p>
+<p class="note space" id="raceFloor"></p>
+<details><summary>Co je uvnitř čtyř návrhů</summary>
+<p><b>B11</b> má jedenáct dvoupolohových přímek z předchozího pokusu. <b>C4</b> má pět čtyřpolohových kruhů a jednu dvojici na přímce. <b>Arc11</b> má jedenáct otevřených oblouků se dvěma protilehlými polohami. Každý vyžaduje volbu směru. <b>Ring11</b> dovolí mezi nimi pohyb po obou půlkružnicích. Stačí budit stále stejným směrem, zaplatí se však dvě sedla.</p>
+<p>Všechny mají jedenáct měřených složek a jedenáct prahů. Maximální rozpočet na připnutí je 550 k<sub>B</sub>T. Výšku jedné bariéry omezujeme na 50 k<sub>B</sub>T, tuhost i sklon na hodnoty B11. Platíme pohyb po oblouku. Všem dáváme stejný pulz 1,571 ns, aby ani dlouhé oblouky nepotřebovaly vyšší sílu než původní přímky. Zahrnujeme tepelné zachycení i rezervu na pozdní příchod. Čas pulzu nepředstavuje dobu celé operace.</p>
+<p>Při λ = ⅓ mají C4 i B11 stejný účet za připnutí. Pevný odečet chtějí obě sestavy za stejných podmínek. Při měnitelné době platíme navíc nebo šetříme podle potřebné délky měření. Ceny jsou odhady. Následující širší pokus má původní, volnější meze a vlastní ovládání.</p>
+</details>
+</div>
+</section>
+
+<section id="noise">
+<div class="caps">04 / Původní širší srovnání</div>
+<h2>Kdy se pořadí obrátí?</h2>
+<p>Teď povolíme prvkům využít celý vlastní podíl bariér bez předchozí meze tuhosti. Devět možností odpovídá horní ukázce kalendáře. Po 1ns pulzu předpokládáme zachycení v nejbližším důlku. Pro únik k sousednímu dnu používáme Kramersův odhad. Výpočty proto mají jiné meze než souboj výše.</p>
+<p>Všechny návrhy mají stejné celkové okno signálu a stejný rozpočet na udržení poloh. Sledujeme tři rizika. Každé musí samostatně vyjít nejvýš 10⁻⁹. Červená vyřazuje návrh, i kdyby byl levný. Ceny jsou modelové. Při dvou odečtech, držení a pohybu je společná horní mez 4 × 10⁻⁹ pro tyto čtyři příležitosti k chybě.</p>
+<div class="presets"><button id="base">Tichá laboratoř</button><button id="offset">Pootočit o 4°</button><button id="saddle">Platit za každou bariéru</button><button id="flex">Měnit dobu měření</button></div>
+<div class="card panel">
+<div>
+<h3>Podmínky pokusu</h3>
+<div id="sliders"></div>
+<div class="space"><label for="mode" class="label">Jak se platí za čas měření</label>
+<select id="mode"><option value="fixed">Jeden pevný odečet</option><option value="integer">Celé opakované odečty</option><option value="continuous">Plynule nastavitelná doba</option></select></div>
+<details><summary>Upravit modelové ceny</summary>
+<div id="prices"></div>
+<p class="note">Jednotkou je k<sub>B</sub>T při 300 K. Ceny snímačů i logiky jsou volitelné předpoklady. Ostatní koeficienty najdeš v rozpadu ceny.</p>
+</details>
+</div>
+<div>
+<div id="score" class="score" aria-live="polite"></div>
+<div id="bars"></div>
+<p class="note">Délka sloupce ukazuje modelovou energii na příkaz. Cena hardwaru není změřená. Čísla jsou v tisících k<sub>B</sub>T. Pomlčka znamená nesplněnou podmínku. Změň λ nebo zlevni B11 a sleduj pořadí.</p>
+<p id="budget"></p>
+</div>
+</div>
+<div class="card tab">
+<div class="row"><h3>Nejhorší případ</h3><span class="note">Požadavek ≤ 10⁻⁹ v každém sloupci</span></div>
+<table class="priceTable space"><thead><tr><th>Tvar</th><th>Únik<br>za 1 s</th><th>Chyba<br>odečtu</th><th>Chyba<br>kroku</th><th>Doba<br>čtení ×</th><th class="hide">Síla<br>pulzu ×</th></tr></thead><tbody id="risk"></tbody></table>
+<p class="note space">Při navýšení síly zkracujeme impulz ve stejném poměru. Při pevném odečtu sílu neměníme. Pro osm úhlů uvádíme konzervativní horní odhad chyby čtení. Únik zahrnuje i návrat po přeskoku. Čas a energie nejsou měřené na fyzickém čipu.</p>
+<details><summary id="breakTitle">Rozpad ceny</summary><div id="breakdown"></div></details>
+<details><summary>Co přesně měníš</summary>
+<p><b>Šum η.</b> Směrodatná odchylka detektoru vůči jednotkové hodnotě. Teplo chvěje polohou v důlku zvlášť. Delší odečet tlumí jen nezávislou část šumu.</p>
+<p><b>Odchylka směru.</b> Společná neopravená chyba osy odečtu u kruhových prvků. Přímku neotáčíme.</p>
+<p><b>Cena dalších bariér λ.</b> Na nule platíme výšku potenciálu jednou za celý prvek. Na jedničce ji platíme pro každý průchod mezi sousedy zvlášť. Pevnou zásobu 550 k<sub>B</sub>T dělíme mezi tolik efektivních bariér. Výsledek závisí na skutečném materiálu.</p>
+<p><b>Zpoždění.</b> Zkoušíme obě znaménka odchylky trvání impulzu. Nominální délka je 1 ns. Cena je jmenovitá. Nezapočítává energii neúspěšných pokusů, které jsme vyřadili.</p>
+<p>Čtení se řídí nejhorším stavem. Odečet kontroluje úplnou polohu, i když některé záměny zachovají stejný rozvrh. Při plynulém měření je cena úměrná délce integrace. Počet rozhodnutí na jejím konci zůstane stejný. Celé opakované odečty průměrují fyzický signál před tímto rozhodnutím. Ztracenou polohu tím neobnovíme.</p>
+</details>
+</div>
+</section>
+<section id="routing">
+<div class="caps">05 / Jde to i bez zjištění polohy?</div>
+<h2>Ať samotný úhel nasměruje dotaz</h2>
+<p>Proč číst osm míst, když potřebujeme jediné? Zkus vyslat signál vstupem označeným „za tři kroky“. Natočená soustava jej přivede k jednomu z osmi pevných přijímačů. Řízení vůbec nemusí dostat číslo natočení. Za tuto službu platíme pohybem, osmi přijímači a nepřesností zásahu.</p>
+<div class="panel card">
+<div>
+<div id="dialBox">
+<div id="dial" aria-hidden="true"></div>
+<p class="tag" id="direction"></p>
+<p id="spot" aria-live="polite"></p>
+</div>
+<div id="dialInput"></div>
+<div class="action space"><button id="dialTick" class="primary">Čas +1</button><button id="dialFlip">Přepnout vybrané místo</button></div>
+<p class="note space">Pevná čísla označují přijímače. Tečka znamená obsazené místo. Tyrkysová ukazuje „teď“, oranžová míří na zvolené místo. Zkus změnit čas bez přepisování schůzek.</p>
+</div>
+<div>
+<h3>Kolik berou nečinné přijímače?</h3>
+<p class="note space">Samostatné srovnání s pevným odečtem, λ = 0 a výchozími cenami. Každý soupeř smí číst jen potřebná místa. Čas postupuje i při úplně volném nebo plném rozvrhu.</p>
+<div id="localControl"></div>
+<div class="presets"><button id="allPads">Všechny aktivní</button><button id="onePad">Jen zasažený</button><button id="brokenPad">Zhoršit přenos</button></div>
+</div>
+</div>
+<div class="panel card">
+<div><div class="score" id="localScore" aria-live="polite"></div><p class="space" id="contactMessage"></p><p class="note space">Energie je v tisících k<sub>B</sub>T na příkaz. Červená hodnota označuje překročené riziko. Pomlčka vyřazený návrh. Vystředění a bezchybná elektronika jsou předpoklady.</p></div>
+<div><div id="localBars"></div><p class="note">Sektor má osm samostatných značek. Sektor4 je sdružuje po dvojicích na čtyřech kruzích. Oba mají jeden osmiúhlový rozvaděč. Rotor a Mix používají stejnou geometrii s elektronickým výběrem.</p></div>
+</div>
+<details class="card"><summary>Proč může fyzický výběr prohrát</summary>
+<p>V klidu může mít každý přijímač vlastní odběr. Při dotazu účtujeme jeden aktivní přijímač a sedm vedlejších podle posuvníku. Když všechny stojí stejně, zaplatíme osm měření a osm rozhodnutí. Úhlová ztráta na obou stranách výseče zmenší citlivou plochu. Prostupnost snižuje sílu signálu a větší tření zvyšuje práci pohonu.</p>
+<p>Údaj o riziku zahrnuje výběr i rozpoznání jedné značky. Při úpravě čteme cíl před pohybem a přítomnost po něm. U kruhového časového kroku stačí přímý dopředný impulz a následné čtení. Doba dvou navazujících měření ani cena zakázkové výroby rozvaděče nejsou změřené. Všechny výsledky jsou podmíněné.</p>
+<div id="localTable" class="space"></div>
+</details>
+</section>
+
+<section>
+<div class="caps">06 / Hranice</div>
+<h2>Jak může pět prvků potřebovat jedenáct směrů?</h2>
+<p>Uvažuj dvě obsazená sousední místa. Můžeš změnit kterékoli z osmi míst. Další dvě různé možnosti známe z předchozího a příštího okamžiku. Máme deset sousedů. Jeden kruh nabízí jen dva směry pohybu, takže potřebujeme nejméně pět kruhů, pokud používáme jen kruhy.</p>
+<div class="card panel" id="bends">
+<div>
+<h3>Smí čas v půli cesty zatočit?</h3>
+<p class="space">Na pěti kruzích má každý bod deset sousedů. Od chvíle o krok dřív vede jedna cesta do přítomnosti. Zbývá devět možností. Totéž platí pro okamžik o krok později, pokud se časová řada neopakuje po jednom nebo dvou krocích.</p>
+<svg viewBox="0 0 360 184" aria-label="Při změně osy by se minulost a budoucnost musely setkat také na čtvrtém rohu čtverce." role="img" class="cornerDiagram">
+<rect width="360" height="184" rx="12" fill="#102e36"/>
+<path d="M92 135V46H252" stroke="#aee7bd" stroke-width="3.6" fill="none"/>
+<path d="M92 135H252V46" stroke="#ffc577" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+<path d="M86 89l6 -10 6 10M166 40l10 6 -10 6" fill="none" stroke="#aee7bd" stroke-width="3.4"/>
+<g fill="#aee7bd"><circle cx="92" cy="135" r="6"/><circle cx="92" cy="46" r="6"/><circle cx="252" cy="46" r="6"/></g>
+<circle cx="252" cy="135" r="16" stroke="#ffc577" stroke-width="1.8" fill="#102e36"/>
+<g text-anchor="middle" fill="#fff" font-size="14" font-weight="600">
+<text x="92" y="24">Teď</text><text x="252" y="24">Potom</text>
+<text x="92" y="163">Předtím</text><text x="252" y="141" fill="#ffc577" font-size="18">?</text>
+<text x="252" y="172" fill="#ffc577" font-size="13">Společný soused</text>
+</g></svg>
+<p class="note">Kdyby se ve druhém kroku pohnul jiný prvek, dokončil by se čtverec. Do čtvrtého rohu by se musela vejít jedna z možností z každé strany. Existuje rozvrh společný oběma seznamům?</p>
+</div>
+<div>
+<h3>Změň přítomnost</h3>
+<div id="cornerSlots" class="space"></div>
+<div class="presets"><button id="cornerPair">Dvě vedle sebe</button><button id="cornerOne">Jediná</button><button id="cornerNow">Z horní ukázky</button></div>
+<div class="space" id="cornerOptions"></div>
+<p class="note space">Každý řádek je celý možný rozvrh. Dnešek je vlevo. Oranžově jsou možnosti na obou stranách.</p>
+<div id="cornerResult" class="score space" aria-live="polite"></div>
+</div>
+</div>
+<p class="space">U 192 z 256 rozvrhů čtvrtý roh nemá řešení. Stačí sledovat dvě sousední schůzky. Po každém posunu zůstávají vedle sebe, takže se po celou dobu musí hýbat týž prvek. Oběh se uzavře po násobku osmi poloh.</p>
+<details><summary>Jak z toho vyjdou čtyři dvojice a přesná mez šesti prvků při šumu</summary>
+<p>Podél časového kruhu se počet značek nemění. Osm ostatních pohybů musí být úpravy. Všechny sousední řady proto existují a mají opačnou sudost počtu značek. Tímto argumentem projdeme celou sestavu. Ve čtverci dvou úprav se musejí protilehlé změny týkat téhož místa. Na každém z dalších čtyř kruhů se proto střídají právě dvě značky, každá po oběhu suděkrát.</p>
+<p>Pět prvků potřebuje nejméně čtyři čtyřpolohové kruhy a jeden osmipolohový. Při našem společném okně a η = 1 už nejhůře rozlišitelná sousední dvojice dává chybu aspoň 1,592 × 10⁻⁹. To platí i při znalosti samotné tepelné výchylky. Šest prvků stačí. V souboji se stejnou tuhostí vyzkoušej C4 s přesným natočením. Úplný důkaz obsahují PET.md a PRIMKY.md ve staženém balíčku.</p>
+</details>
+
+<div class="equation"><strong>28 + 16 + 2 = 46</strong> různých výsledků ve dvou krocích. Deset dvojstavových směrů nabízí jen <strong>45</strong> dvojic.</div>
+<p>Každou hranici na přímce můžeme pro důkaz označit podle toho, na které straně se bod nachází. U kruhu se sudým počtem poloh tak označíme dvojice protilehlých hranic. Každý krok změní jedinou značku. Odtud plyne nejméně 11 potřebných značek. Pro skutečnou výrobu tím nepředepisujeme jedenáct součástek.</p>
+<p>Pokud na přímkách potřebujeme aspoň dvě rozhraní za sebou, pak je nutné překročit aspoň <strong>dvanáct</strong> různých předělů. V prostoru devíti dvojic a jedné trojice chybí po posunu a úpravách dva volné směry tam, kde smí chybět nejvýš jeden. Celý důkaz je v souboru REZY.md.</p>
+<details><summary>Proč čtyři polohy mohou remizovat, osm už platí víc</summary>
+<p>Má-li být odstup od každé hranice aspoň jedna jednotka, čtyři rovnoměrné polohy na kruhu potřebují poloměr √2. Cena ve druhé mocnině je 2, stejně jako dva nezávislé směry. Osm poloh potřebuje poloměr 1/sin(π/8). Cena je 6,83 za čtyři rozlišovací přímky. Na přímce se třemi polohami je to 4 za dvě značky.</p>
+<p>U konečných přímek je potřeba nejméně devět os. Uspořádání se dvěma šestnáctipolohovými přímkami a sedmi krátkými přímkami dokazuje, že devět stačí. Při omezení na tři, čtyři nebo osm poloh na osu mám konstrukci s deseti osami. U tří poloh je deset nutných i tehdy, když čas sdílí libovolný počet pevných značek a umožníme jim všechna společná nastavení fáze. Otázku devíti os s úplně volnou vnitřní geometrií při těchto nižších stropech tento důkaz neřeší.</p>
+</details>
+</section>
+<section>
+<div class="caps">07 / Dva skutečné čipy Ember</div>
+<h2>Co opravdu ukázala hmota</h2>
+<p>Rozhodovací prahy jsem určil podle prvního čipu a na druhém je ponechal beze změny. Cíle jsou rozmístěné rovnoměrně na přímce. Sloupec vpravo počítá skupiny, ve kterých selhal alespoň jeden ze šestnácti odečtů.</p>
+<div class="card tab"><table><thead><tr><th>Polohy</th><th>Chyby</th><th>Nejhorší<br>poloha</th><th>Zasažené<br>skupiny</th></tr></thead><tbody id="ember"></tbody></table>
+<p class="note space">Původní měření provedli Anjiang Wei a kol. pro PBA, ICCAD 2023. Jde o kvantované odečty přibližně po sekundě. Data neříkají, kolik stál přesun, a nepopisují fázi. Nulový počet chyb v malém souboru nestačí k ověření spolehlivosti jedna ku miliardě.</p></div>
+</section>
+<section id="focus">
+<div class="caps">08 / Zpátky k jediné otázce</div>
+<h2>Co stačí, když chci jen dnešek?</h2>
+<p>Vracíme stejné meze materiálu jako v části 02. Zařízení nyní jednou zjistí natočení času a na dobu příkazu je zachytí. Před úpravou se podívá jen na potřebné místo. Po pohybu skutečně přečte dnešek. Všechny dočasné údaje pak uvolní. Čas postupuje i při úplně prázdném rozvrhu.</p>
+<div class="card panel">
+<div>
+<h3>Dva pohyby, osm různých poloh</h3>
+<p class="space">Nejúspornější oběh času v ukázkovém nastavení střídá pootočení kruhu a pohyb přímé dvojice. Kruh se nemusí vracet.</p>
+<div id="helixClock"></div>
+<div class="row"><button id="helixNext" class="primary">Další krok →</button><button id="helixReset">Na začátek</button></div>
+<p class="space note" id="helixText" aria-live="polite"></p>
+</div>
+<div>
+<h3>Porovnej šestnáct sestav</h3>
+<p class="space">První písmeno volí pohyb značek, druhé pohyb času. Podle zvolené fyziky měníme i ovládání. U každého zapojení jsme prošli všech dvanáct možných oběhů od stejného začátku.</p>
+<p><b>B</b> je přímá dvojice. <b>Q</b> je čtyřpolohový kruh pro každý pár značek. Pro čas znamená jeden takový kruh a jednu dvojici. <b>A</b> je otevřený oblouk mezi dvěma póly. <b>R</b> obíhá mezi dvěma póly stále jedním směrem.</p>
+<p class="note">U R není před změnou značky potřeba zjistit její polohu. Každý směr pohonu u všech sestav platíme včetně jeho zachycení. Další tři dočasně držené hodnoty určují čas. Trvalý zápis se vejde do jednoho sousedního pohybu.</p>
+</div>
+</div>
+<div class="card panel">
+<div>
+<h3>Zkus vyřadit nejlevnější řešení</h3>
+<div id="focusControls"></div>
+<div class="space"><label for="focusBar" class="label">Cena dalších bariér λ</label><select id="focusBar">
+<option value="0">0 · celý prvek</option><option value="1" selected>⅓ · stejné připnutí pro BB a QQ</option><option value="2">1 · samostatné průchody</option></select></div>
+<div class="presets"><button id="focusBase">Výchozí</button><button id="focusCheap">Levný směr</button><button id="focusCostly">Drahý směr</button><button id="focusLoss">Chyba zachycení</button></div>
+<p class="space note">Tady zpřísňujeme podmínku na 10⁻⁹ dohromady na příkaz. Sčítáme horní meze obou odečtů, držení, pohybu a případného selhání dočasného zachycení. Výrobní a jiné poruchy elektroniky nemáme změřené. Doba odečtu je pevná, úhlová reference přesná.</p>
+</div>
+<div>
+<div id="focusWinner" class="score" aria-live="polite"></div>
+<p class="space note">V řádcích jsou značky, ve sloupcích čas. Čísla udávají tisíce k<sub>B</sub>T na příkaz. Pomlčka značí překročení limitu. Dotykem políčka si prohlédneš podrobnosti.</p>
+<div id="phaseMap"></div>
+<div id="focusDetail" class="note space" aria-live="polite"></div>
+</div>
+</div>
+<div class="card panel" id="workload">
+<div>
+<h3>Kdy se vyplatí změnit tvar?</h3>
+<p class="space">Nech součástky stejné, změň jenom provoz. Někdy čas běží dlouho bez úprav. Jindy se lidé předhánějí, kdo dřív obsadí místo.</p>
+<div class="slider"><div class="label"><label for="demandTime">Podíl časových kroků</label><output id="demandTimeOut" for="demandTime"></output></div><input id="demandTime" type="range" min="0" max="1" step="any"></div>
+<div class="label"><label for="demandPattern">Sled příkazů</label>
+<select id="demandPattern"><option value="iid">Nezávislé</option><option value="alternating">Co nejvíc střídání</option><option value="bursts">Dlouhé souvislé úseky</option></select></div>
+<div class="space label"><label for="demandLam">Cena dalších bariér λ</label>
+<select id="demandLam"><option value="0">0 · celý prvek</option><option value="1" selected>⅓ · společná zkouška</option><option value="2">1 · samostatné průchody</option></select></div>
+<div class="presets"><button id="demandBase">Všech devět stejně</button><button id="demandSwap">38 % času</button><button id="demandOften">90 % času</button></div>
+<p class="note space">Samostatné porovnání s pevnými cenami. Šum η = 1, směr i reference po 1 000 k<sub>B</sub>T, bez chyby zachycení. Výše nastavené hodnoty sem nepřenášíme. Každý návrh musí pořád umět i nejméně častý příkaz.</p>
+</div>
+<div>
+<h3>Nejnižší cena při daném provozu</h3>
+<div id="demandPlot"></div>
+<div id="demandResult" class="score" aria-live="polite"></div>
+<p class="note space" id="demandRanges"></p>
+<p class="note space">Při úpravě vybíráme všechna místa stejně často. Výchozí polohy jsou rovnoměrné. Dlouhé úseky jsou limitou, kdy předělů mezi oběma druhy příkazů ubývá. U počátečního prázdného kalendáře bez úprav by pohyby uvnitř zapojení vypadaly jinak.</p>
+</div>
+</div>
+
+</section>
+
+<section id="particle">
+<div class="caps">09 / Větvení</div>
+<h2>Stačila by jediná částice?</h2>
+<p>Dovolme zrnku na rozcestí zvolit jednu z mnoha cest. Každý důlek teď znamená celý rozvrh. Jedna cesta vede do důlku s novým rozvrhem. Můžeme tím zrušit i samotný ukazatel času.</p>
+<div class="card panel">
+<div>
+<h3>Prozkoumej sousední jamky</h3>
+<p class="space note">Osm teček ukazuje obsazenost od dneška doprava. Vyber úpravu nebo časový krok. Přerušovaná cesta vede z minulosti a nelze ji zvolit.</p>
+<div id="starMap"></div>
+<div class="action" id="starEdit"></div>
+<div class="presets"><button id="starTick" class="primary">Posunout čas →</button><button id="starEmpty">Prázdný</button><button id="starPair">Dvě schůzky</button><button id="starAlt">Střídavý</button></div>
+<p class="note space" id="starResult" aria-live="polite"></p>
+</div>
+<div>
+<h3>Cena za 1 277 průchodů</h3>
+<p class="space">Osm úprav ze všech 256 jamek dá 1 024 společných cest. Čas přidá 253 dalších. V jediné rovině by se musely mimo jamky křížit alespoň 713krát.</p>
+<div class="slider"><div class="label"><label for="starLambda">Cena další bariéry λ</label><output id="starDisplay" for="starLambda"></output></div><input id="starLambda" type="range" min="0" max="300" step="any" value="200"></div>
+<div class="label"><label for="starLength">Délka průchodu</label>
+<select id="starLength"><option value="0">a₀</option><option value="1">π/2 × a₀</option></select></div>
+<div class="presets"><button id="starZero">Společný zdroj</button><button id="starTight">0,95 %</button><button id="starFail">1 %</button><button id="starThird">Třetina</button></div>
+<div class="score space" id="starBill" aria-live="polite"></div>
+<p class="note space">Tady sledujeme jen první dosažení sedla během sekundy. Každá větev je stejně dlouhá se stejnou sinusovou bariérou. Rozpočet je 550 k<sub>B</sub>T a maximální výška 50 k<sub>B</sub>T. Drobná změna ceny průchodu rozhoduje o udržení polohy.</p>
+</div>
+</div>
+<details><summary>Kam se poděla složitost výpočtu?</summary>
+<p>Do tvaru krajiny a výběru cesty. I kdybychom v prostoru měřili tři souřadnice přesného středu jamky s gaussovským šumem η = 1, do našeho okna se s chybou nejvýše 10⁻⁹ vejde nanejvýš 110 rozlišitelných poloh. Potřebujeme 256.</p>
+<p>Proto jsme každému místu zkusili dát vlastní čidlo. Tato konkrétní možnost má 256 prahů a 2 302 směrových výstupů. Řízení po syntéze zabralo v součtu 2 964 LUT4 v sedmnácti samostatných blocích. Za měření, řízení a výběr utratí v našem ceníku přes 6,28 milionu k<sub>B</sub>T ještě před pohybem. Jiné fyzikální vazby mohou obsluhu zlevnit. Počet potřebných sousedství zůstává.</p>
+</details>
+</section>
+
+<footer class="foot"><span>Lokální laboratoř · 15. 12. 2026 · Bez připojení</span><a href="#pos">Zpět k pohybu ↑</a></footer>
+</main>
+<script>
+'use strict';
+const DB={"items":{"B11":{"axes":["P2","P2","P2","P2","P2","P2","P2","P2","P2","P2","P2"],"marks":8,"tour":[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,1,1],[1,1,1],[1,0,1],[0,0,1]],"loaded":32.8427373,"lc":49,"lut":47,"senses":11,"checks":18432,"W":11.0,"panel":[[1,1,1,1,1,1,1,1,1,1,1]],"drive":{"P2":800.0},"motion":[["P2",false,0.9991319444444442]]},"P3":{"axes":["P2","P2","P2","P2","P2","P2","P2","P2","P3","P3"],"marks":8,"tour":[[0,0],[1,0],[2,0],[2,1],[2,2],[1,2],[0,2],[0,1]],"loaded":25.9757065,"lc":47,"lut":45,"senses":12,"checks":18432,"W":16.0,"panel":[[1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,2,1],[1,1,1,1,1,1,1,1,1,2]],"drive":{"P2":550.0,"P3":550.0},"motion":[["P2",false,0.8888888888888888],["P3",true,0.055121527777777776],["P3",false,0.055121527777777776]]},"P4":{"axes":["P2","P2","P2","P2","P2","P2","P2","P2","P4","P2"],"marks":8,"tour":[[0,0],[1,0],[2,0],[3,0],[3,1],[2,1],[1,1],[0,1]],"loaded":26.0636936,"lc":51,"lut":49,"senses":12,"checks":18432,"W":18.0,"panel":[[1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,2,1]],"drive":{"P2":488.8888888888889,"P4":488.8888888888889},"motion":[["P2",false,0.9164496527777777],["P4",true,0.055121527777777776],["P4",false,0.027560763888888888]]},"P8":{"axes":["P2","P2","P2","P2","P2","P2","P2","P2","P8","P2"],"marks":8,"tour":[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[7,0],[7,1],[6,1],[5,1],[4,1],[3,1],[2,1],[1,1],[0,1]],"loaded":34.4682677,"lc":68,"lut":66,"senses":16,"checks":36864,"W":58.0,"panel":[[1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,2,1]],"drive":{"P2":151.72413793103448,"P8":151.72413793103448},"motion":[["P2",false,0.9026692708333333],["P8",true,0.08268229166666667],["P8",false,0.013780381944444444]]},"C4":{"axes":["C4","C4","C4","C4","C4","P2"],"marks":4,"tour":[[0,0],[1,0],[2,0],[3,0],[3,1],[2,1],[1,1],[0,1]],"loaded":24.7912929,"lc":39,"lut":37,"senses":11,"checks":18432,"W":11.0,"panel":[[2,2,2,2,2,1]],"drive":{"C4":986.9604401089358,"P2":800.0},"motion":[["C4",true,0.9715711805555554],["P2",false,0.027560763888888888]]},"C8":{"axes":["C8","C8","C8","C8","C8"],"marks":4,"tour":[[0],[1],[2],[3],[4],[5],[6],[7]],"loaded":28.8702378,"lc":56,"lut":54,"senses":20,"checks":294912,"W":34.14213562373095,"panel":[[2,2,2,2,2]],"drive":{"C8":271.4141210299574},"motion":[["C8",true,0.9991319444444442]]},"Mix":{"axes":["C4","C4","C4","C4","C8"],"marks":4,"tour":[[0],[1],[2],[3],[4],[5],[6],[7]],"loaded":25.4950931,"lc":36,"lut":34,"senses":12,"checks":18432,"W":14.82842712474619,"panel":[[2,2,2,2,2]],"drive":{"C4":732.1454089409445,"C8":624.9251962088423},"motion":[["C4",true,0.8888888888888888],["C8",true,0.11024305555555557]]},"Rotor":{"axes":["P2","P2","P2","P2","P2","P2","P2","P2","C8"],"marks":8,"tour":[[0],[1],[2],[3],[4],[5],[6],[7]],"loaded":24.8106795,"lc":43,"lut":41,"senses":12,"checks":18432,"W":14.82842712474619,"panel":[[1,1,1,1,1,1,1,1,2]],"drive":{"P2":593.4547154575995,"C8":624.9251962088423},"motion":[["P2",false,0.8888888888888888],["C8",true,0.11024305555555557]]},"Relief":{"axes":["P2","P2","P2","P2","P2","P2","P2","P16","P16"],"marks":7,"tour":[],"loaded":65.8478132,"lc":306,"lut":299,"senses":37,"checks":294912,"W":457.0,"panel":[[1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,2],[1,1,1,1,1,1,1,2,1],[1,1,1,1,1,1,1,2,2]],"drive":{"P2":19.25601750547046,"P16":19.25601750547046},"motion":[["P2",false,0.7777777777777778],["P16",false,0.02352977362204726],["P16",true,0.19782439304461913]]}},"wave":{"cert":8.7796741e-10,"quiet":3.7297422e-10,"fail":{"delay_04":1.187361e-09,"angle_5_at_07":1.99182608e-09,"eta_1":3.164321165e-08},"sine":1.4826983e-09,"budget":{"cases":[{"design":"B11","width_used":9.79,"eta":0.8,"pulse_ns":1.12,"beta":44.5,"pitch2":0.89,"read_upper":2.078881e-11,"hold_upper":2.0153631e-10,"move_upper":2.42644e-11,"union_upper":2.6737832e-10,"motion":5394.170634920635,"full_signal_cost":220895.53928492064,"actual_signal_cost":220838.33928492063},{"design":"C4","width_used":8.10406827533445,"eta":0.8,"pulse_ns":1.12,"beta":44.5,"pitch2":0.89,"read_upper":2.0666919e-10,"hold_upper":2.0153631e-10,"move_upper":2.42644e-11,"union_upper":6.3913908e-10,"motion":5740.0499751984125,"full_signal_cost":211815.6964251984,"actual_signal_cost":211678.79783457785}],"minimum_pitch_failure":1.63859657e-09,"minimum_height_failure":2.51319469e-09,"Mix_signal_floor":429.15968984216374,"Mix_motion_floor":5096.7650462962965,"Mix_cost_floor":212050.43309169402,"B11_cost_floor":217479.1985111111,"upper6_lower5_gap":234.73666649560292,"second_field":8736.961805555555,"Mix_core":203994.43406723798,"Mix_beats_compact6_below":7821.262357960424,"Mix_cannot_beat_compact6_above":8502.225139059952}},"demand":[{"candidates":[["BB",-1,181937.2400897581,-14320.511363636364,15500.0],["BB",0,180937.2400897581,-14320.511363636364,15500.0],["BB",1,177437.2400897581,-8195.511363636364,12500.0],["BB",2,180937.2400897581,-14320.511363636364,15500.0],["BB",3,180437.2400897581,-14195.511363636364,15500.0],["BB",4,180937.2400897581,-14320.511363636364,15500.0],["BB",5,177437.2400897581,-8195.511363636364,12500.0],["BB",6,180937.2400897581,-14320.511363636364,15500.0],["BB",7,180437.2400897581,-14195.511363636364,15500.0],["BB",8,181937.2400897581,-14320.511363636364,15500.0],["BB",9,180437.2400897581,-14195.511363636364,15500.0],["BB",10,181937.2400897581,-14320.511363636364,15500.0],["BB",11,180437.2400897581,-14195.511363636364,15500.0],["BQ",-1,179857.2400897581,-16088.443225164683,15500.0],["BQ",0,179857.2400897581,-16088.443225164683,15500.0],["BQ",1,179357.2400897581,-16088.443225164683,15500.0],["BQ",2,179857.2400897581,-16088.443225164683,15500.0],["BQ",3,175807.2400897581,-11332.465937988578,12500.0],["BQ",4,179857.2400897581,-16088.443225164683,15500.0],["BQ",5,179357.2400897581,-16088.443225164683,15500.0],["BQ",6,179857.2400897581,-16088.443225164683,15500.0],["BQ",7,175807.2400897581,-11332.465937988578,12500.0],["BQ",8,180307.2400897581,-17082.465937988578,15500.0],["BQ",9,179357.2400897581,-15838.443225164683,15500.0],["BQ",10,180307.2400897581,-17082.465937988578,15500.0],["BQ",11,179357.2400897581,-15838.443225164683,15500.0],["BR",-1,182317.2400897581,-14581.146389468955,15500.0],["BR",0,182317.2400897581,-14581.146389468955,15500.0],["BR",1,177817.2400897581,-8331.146389468955,12500.0],["BR",2,182317.2400897581,-14581.146389468955,15500.0],["BR",3,177817.2400897581,-8331.146389468955,12500.0],["BR",4,182317.2400897581,-14581.146389468955,15500.0],["BR",5,177817.2400897581,-8331.146389468955,12500.0],["BR",6,182317.2400897581,-14581.146389468955,15500.0],["BR",7,177817.2400897581,-8331.146389468955,12500.0],["BR",8,182317.2400897581,-14581.146389468955,15500.0],["BR",9,177817.2400897581,-8331.146389468955,12500.0],["BR",10,182317.2400897581,-14581.146389468955,15500.0],["BR",11,177817.2400897581,-8331.146389468955,12500.0],["BA",-1,184937.2400897581,-11331.146389468955,15500.0],["BA",0,183937.2400897581,-11331.146389468955,15500.0],["BA",1,180437.2400897581,-5206.146389468955,12500.0],["BA",2,183937.2400897581,-11331.146389468955,15500.0],["BA",3,183437.2400897581,-11206.146389468955,15500.0],["BA",4,183937.2400897581,-11331.146389468955,15500.0],["BA",5,180437.2400897581,-5206.146389468955,12500.0],["BA",6,183937.2400897581,-11331.146389468955,15500.0],["BA",7,183437.2400897581,-11206.146389468955,15500.0],["BA",8,184937.2400897581,-11331.146389468955,15500.0],["BA",9,183437.2400897581,-11206.146389468955,15500.0],["BA",10,184937.2400897581,-11331.146389468955,15500.0],["BA",11,183437.2400897581,-11206.146389468955,15500.0],["QB",-1,188043.72866832637,-32710.8635785683,14250.0],["QB",0,186993.72866832637,-33710.8635785683,14250.0],["QB",1,186493.72866832637,-33585.8635785683,14250.0],["QB",2,186993.72866832637,-33710.8635785683,14250.0],["QB",3,186493.72866832637,-33585.8635785683,14250.0],["QB",4,186993.72866832637,-33710.8635785683,14250.0],["QB",5,186493.72866832637,-33585.8635785683,14250.0],["QB",6,186993.72866832637,-33710.8635785683,14250.0],["QB",7,186493.72866832637,-33585.8635785683,14250.0],["QB",8,187993.72866832637,-33710.8635785683,14250.0],["QB",9,186493.72866832637,-33585.8635785683,14250.0],["QB",10,187993.72866832637,-33710.8635785683,14250.0],["QB",11,186493.72866832637,-33585.8635785683,14250.0],["QQ",-1,185913.72866832637,-35478.79544009662,14250.0],["QQ",0,187963.72866832637,-39478.79544009663,14250.0],["QQ",1,186463.72866832637,-39478.79544009663,14250.0],["QQ",2,185913.72866832637,-35478.79544009662,14250.0],["QQ",3,184863.72866832637,-36722.81815292052,14250.0],["QQ",4,185913.72866832637,-35478.79544009662,14250.0],["QQ",5,185963.72866832637,-35478.79544009662,14250.0],["QQ",6,185913.72866832637,-35478.79544009662,14250.0],["QQ",7,184863.72866832637,-36722.81815292052,14250.0],["QQ",8,186363.72866832637,-36472.81815292052,14250.0],["QQ",9,187463.72866832637,-39228.79544009663,14250.0],["QQ",10,186363.72866832637,-36472.81815292052,14250.0],["QQ",11,187463.72866832637,-39228.79544009663,14250.0],["QR",-1,188323.72866832637,-36971.49860440089,14250.0],["QR",0,188373.72866832637,-33971.49860440089,14250.0],["QR",1,186873.72866832637,-33721.49860440089,14250.0],["QR",2,188373.72866832637,-33971.49860440089,14250.0],["QR",3,186873.72866832637,-33721.49860440089,14250.0],["QR",4,188373.72866832637,-33971.49860440089,14250.0],["QR",5,186873.72866832637,-33721.49860440089,14250.0],["QR",6,188373.72866832637,-33971.49860440089,14250.0],["QR",7,186873.72866832637,-33721.49860440089,14250.0],["QR",8,188373.72866832637,-33971.49860440089,14250.0],["QR",9,186873.72866832637,-33721.49860440089,14250.0],["QR",10,188373.72866832637,-33971.49860440089,14250.0],["QR",11,186873.72866832637,-33721.49860440089,14250.0],["QA",-1,191043.72866832637,-29721.49860440089,14250.0],["QA",0,189993.72866832637,-30721.49860440089,14250.0],["QA",1,189493.72866832637,-30596.49860440089,14250.0],["QA",2,189993.72866832637,-30721.49860440089,14250.0],["QA",3,189493.72866832637,-30596.49860440089,14250.0],["QA",4,189993.72866832637,-30721.49860440089,14250.0],["QA",5,189493.72866832637,-30596.49860440089,14250.0],["QA",6,189993.72866832637,-30721.49860440089,14250.0],["QA",7,189493.72866832637,-30596.49860440089,14250.0],["QA",8,190993.72866832637,-30721.49860440089,14250.0],["QA",9,189493.72866832637,-30596.49860440089,14250.0],["QA",10,190993.72866832637,-30721.49860440089,14250.0],["QA",11,189493.72866832637,-30596.49860440089,14250.0],["RB",-1,182098.59370028914,-21864.36497416741,14750.0],["RB",0,181048.59370028914,-22864.36497416741,14750.0],["RB",1,180548.59370028914,-22739.36497416741,14750.0],["RB",2,181048.59370028914,-22864.36497416741,14750.0],["RB",3,180548.59370028914,-22739.36497416741,14750.0],["RB",4,181048.59370028914,-22864.36497416741,14750.0],["RB",5,180548.59370028914,-22739.36497416741,14750.0],["RB",6,181048.59370028914,-22864.36497416741,14750.0],["RB",7,180548.59370028914,-22739.36497416741,14750.0],["RB",8,182048.59370028914,-22864.36497416741,14750.0],["RB",9,180548.59370028914,-22739.36497416741,14750.0],["RB",10,182048.59370028914,-22864.36497416741,14750.0],["RB",11,180548.59370028914,-22739.36497416741,14750.0],["RQ",-1,179968.59370028914,-24632.296835695728,14750.0],["RQ",0,182018.59370028914,-28632.296835695728,14750.0],["RQ",1,180518.59370028914,-28632.296835695728,14750.0],["RQ",2,179968.59370028914,-24632.296835695728,14750.0],["RQ",3,178918.59370028914,-25876.319548519623,14750.0],["RQ",4,179968.59370028914,-24632.296835695728,14750.0],["RQ",5,180018.59370028914,-24632.296835695728,14750.0],["RQ",6,179968.59370028914,-24632.296835695728,14750.0],["RQ",7,178918.59370028914,-25876.319548519623,14750.0],["RQ",8,180418.59370028914,-25626.319548519623,14750.0],["RQ",9,181518.59370028914,-28382.296835695728,14750.0],["RQ",10,180418.59370028914,-25626.319548519623,14750.0],["RQ",11,181518.59370028914,-28382.296835695728,14750.0],["RR",-1,182378.59370028914,-26125.0,14750.0],["RR",0,182428.59370028914,-23125.0,14750.0],["RR",1,180928.59370028914,-22875.0,14750.0],["RR",2,182428.59370028914,-23125.0,14750.0],["RR",3,180928.59370028914,-22875.0,14750.0],["RR",4,182428.59370028914,-23125.0,14750.0],["RR",5,180928.59370028914,-22875.0,14750.0],["RR",6,182428.59370028914,-23125.0,14750.0],["RR",7,180928.59370028914,-22875.0,14750.0],["RR",8,182428.59370028914,-23125.0,14750.0],["RR",9,180928.59370028914,-22875.0,14750.0],["RR",10,182428.59370028914,-23125.0,14750.0],["RR",11,180928.59370028914,-22875.0,14750.0],["RA",-1,185098.59370028914,-18875.0,14750.0],["RA",0,184048.59370028914,-19875.0,14750.0],["RA",1,183548.59370028914,-19750.0,14750.0],["RA",2,184048.59370028914,-19875.0,14750.0],["RA",3,183548.59370028914,-19750.0,14750.0],["RA",4,184048.59370028914,-19875.0,14750.0],["RA",5,183548.59370028914,-19750.0,14750.0],["RA",6,184048.59370028914,-19875.0,14750.0],["RA",7,183548.59370028914,-19750.0,14750.0],["RA",8,185048.59370028914,-19875.0,14750.0],["RA",9,183548.59370028914,-19750.0,14750.0],["RA",10,185048.59370028914,-19875.0,14750.0],["RA",11,183548.59370028914,-19750.0,14750.0],["AB",-1,192926.6050639255,-17309.876337803773,15500.0],["AB",0,191926.6050639255,-17309.876337803773,15500.0],["AB",1,188426.6050639255,-11184.876337803773,12500.0],["AB",2,191926.6050639255,-17309.876337803773,15500.0],["AB",3,191426.6050639255,-17184.876337803773,15500.0],["AB",4,191926.6050639255,-17309.876337803773,15500.0],["AB",5,188426.6050639255,-11184.876337803773,12500.0],["AB",6,191926.6050639255,-17309.876337803773,15500.0],["AB",7,191426.6050639255,-17184.876337803773,15500.0],["AB",8,192926.6050639255,-17309.876337803773,15500.0],["AB",9,191426.6050639255,-17184.876337803773,15500.0],["AB",10,192926.6050639255,-17309.876337803773,15500.0],["AB",11,191426.6050639255,-17184.876337803773,15500.0],["AQ",-1,190846.6050639255,-19077.808199332092,15500.0],["AQ",0,190846.6050639255,-19077.808199332092,15500.0],["AQ",1,190346.6050639255,-19077.808199332092,15500.0],["AQ",2,190846.6050639255,-19077.808199332092,15500.0],["AQ",3,186796.6050639255,-14321.830912155987,12500.0],["AQ",4,190846.6050639255,-19077.808199332092,15500.0],["AQ",5,190346.6050639255,-19077.808199332092,15500.0],["AQ",6,190846.6050639255,-19077.808199332092,15500.0],["AQ",7,186796.6050639255,-14321.830912155987,12500.0],["AQ",8,191296.6050639255,-20071.830912155987,15500.0],["AQ",9,190346.6050639255,-18827.808199332092,15500.0],["AQ",10,191296.6050639255,-20071.830912155987,15500.0],["AQ",11,190346.6050639255,-18827.808199332092,15500.0],["AR",-1,193306.6050639255,-17570.511363636364,15500.0],["AR",0,193306.6050639255,-17570.511363636364,15500.0],["AR",1,188806.6050639255,-11320.511363636364,12500.0],["AR",2,193306.6050639255,-17570.511363636364,15500.0],["AR",3,188806.6050639255,-11320.511363636364,12500.0],["AR",4,193306.6050639255,-17570.511363636364,15500.0],["AR",5,188806.6050639255,-11320.511363636364,12500.0],["AR",6,193306.6050639255,-17570.511363636364,15500.0],["AR",7,188806.6050639255,-11320.511363636364,12500.0],["AR",8,193306.6050639255,-17570.511363636364,15500.0],["AR",9,188806.6050639255,-11320.511363636364,12500.0],["AR",10,193306.6050639255,-17570.511363636364,15500.0],["AR",11,188806.6050639255,-11320.511363636364,12500.0],["AA",-1,195926.6050639255,-14320.511363636364,15500.0],["AA",0,194926.6050639255,-14320.511363636364,15500.0],["AA",1,191426.6050639255,-8195.511363636364,12500.0],["AA",2,194926.6050639255,-14320.511363636364,15500.0],["AA",3,194426.6050639255,-14195.511363636364,15500.0],["AA",4,194926.6050639255,-14320.511363636364,15500.0],["AA",5,191426.6050639255,-8195.511363636364,12500.0],["AA",6,194926.6050639255,-14320.511363636364,15500.0],["AA",7,194426.6050639255,-14195.511363636364,15500.0],["AA",8,195926.6050639255,-14320.511363636364,15500.0],["AA",9,194426.6050639255,-14195.511363636364,15500.0],["AA",10,195926.6050639255,-14320.511363636364,15500.0],["AA",11,194426.6050639255,-14195.511363636364,15500.0]],"ranges":[["iid",0.0,0.22152067595172656,"BQ",3],["iid",0.22152067595172656,0.5349249406283034,"RQ",3],["iid",0.5349249406283034,0.5805563084445546,"QQ",3],["iid",0.5805563084445546,1.0,"QQ",1],["bursts",0.0,0.2530820448248896,"BQ",3],["bursts",0.2530820448248896,0.5239620763476162,"RQ",3],["bursts",0.5239620763476162,0.5805563084445546,"QQ",3],["bursts",0.5805563084445546,1.0,"QQ",1],["alternating",0.0,0.21392910667624923,"BQ",3],["alternating",0.21392910667624923,0.5440540013774955,"RQ",3],["alternating",0.5440540013774955,0.5805563084445546,"QQ",3],["alternating",0.5805563084445546,1.0,"QQ",1]]},{"candidates":[["BB",-1,181937.2400897581,-14320.511363636364,15500.0],["BB",0,180937.2400897581,-14320.511363636364,15500.0],["BB",1,177437.2400897581,-8195.511363636364,12500.0],["BB",2,180937.2400897581,-14320.511363636364,15500.0],["BB",3,180437.2400897581,-14195.511363636364,15500.0],["BB",4,180937.2400897581,-14320.511363636364,15500.0],["BB",5,177437.2400897581,-8195.511363636364,12500.0],["BB",6,180937.2400897581,-14320.511363636364,15500.0],["BB",7,180437.2400897581,-14195.511363636364,15500.0],["BB",8,181937.2400897581,-14320.511363636364,15500.0],["BB",9,180437.2400897581,-14195.511363636364,15500.0],["BB",10,181937.2400897581,-14320.511363636364,15500.0],["BB",11,180437.2400897581,-14195.511363636364,15500.0],["BQ",-1,179857.2400897581,-15788.443225164683,15500.0],["BQ",0,179857.2400897581,-15788.443225164683,15500.0],["BQ",1,179357.2400897581,-15788.443225164683,15500.0],["BQ",2,179857.2400897581,-15788.443225164683,15500.0],["BQ",3,175807.2400897581,-11132.465937988578,12500.0],["BQ",4,179857.2400897581,-15788.443225164683,15500.0],["BQ",5,179357.2400897581,-15788.443225164683,15500.0],["BQ",6,179857.2400897581,-15788.443225164683,15500.0],["BQ",7,175807.2400897581,-11132.465937988578,12500.0],["BQ",8,180307.2400897581,-16882.465937988578,15500.0],["BQ",9,179357.2400897581,-15538.443225164683,15500.0],["BQ",10,180307.2400897581,-16882.465937988578,15500.0],["BQ",11,179357.2400897581,-15538.443225164683,15500.0],["BR",-1,182283.90675642475,-14458.924167246734,15500.0],["BR",0,182283.90675642475,-14458.924167246734,15500.0],["BR",1,177783.90675642475,-8208.924167246732,12500.0],["BR",2,182283.90675642475,-14458.924167246734,15500.0],["BR",3,177783.90675642475,-8208.924167246732,12500.0],["BR",4,182283.90675642475,-14458.924167246734,15500.0],["BR",5,177783.90675642475,-8208.924167246732,12500.0],["BR",6,182283.90675642475,-14458.924167246734,15500.0],["BR",7,177783.90675642475,-8208.924167246732,12500.0],["BR",8,182283.90675642475,-14458.924167246734,15500.0],["BR",9,177783.90675642475,-8208.924167246732,12500.0],["BR",10,182283.90675642475,-14458.924167246734,15500.0],["BR",11,177783.90675642475,-8208.924167246732,12500.0],["BA",-1,184937.2400897581,-11331.146389468955,15500.0],["BA",0,183937.2400897581,-11331.146389468955,15500.0],["BA",1,180437.2400897581,-5206.146389468955,12500.0],["BA",2,183937.2400897581,-11331.146389468955,15500.0],["BA",3,183437.2400897581,-11206.146389468955,15500.0],["BA",4,183937.2400897581,-11331.146389468955,15500.0],["BA",5,180437.2400897581,-5206.146389468955,12500.0],["BA",6,183937.2400897581,-11331.146389468955,15500.0],["BA",7,183437.2400897581,-11206.146389468955,15500.0],["BA",8,184937.2400897581,-11331.146389468955,15500.0],["BA",9,183437.2400897581,-11206.146389468955,15500.0],["BA",10,184937.2400897581,-11331.146389468955,15500.0],["BA",11,183437.2400897581,-11206.146389468955,15500.0],["QB",-1,188443.72866832637,-33110.8635785683,14250.0],["QB",0,187393.72866832637,-34110.8635785683,14250.0],["QB",1,186893.72866832637,-33985.8635785683,14250.0],["QB",2,187393.72866832637,-34110.8635785683,14250.0],["QB",3,186893.72866832637,-33985.8635785683,14250.0],["QB",4,187393.72866832637,-34110.8635785683,14250.0],["QB",5,186893.72866832637,-33985.8635785683,14250.0],["QB",6,187393.72866832637,-34110.8635785683,14250.0],["QB",7,186893.72866832637,-33985.8635785683,14250.0],["QB",8,188393.72866832637,-34110.8635785683,14250.0],["QB",9,186893.72866832637,-33985.8635785683,14250.0],["QB",10,188393.72866832637,-34110.8635785683,14250.0],["QB",11,186893.72866832637,-33985.8635785683,14250.0],["QQ",-1,186313.72866832637,-35578.79544009662,14250.0],["QQ",0,188363.72866832637,-39578.79544009663,14250.0],["QQ",1,186863.72866832637,-39578.79544009663,14250.0],["QQ",2,186313.72866832637,-35578.79544009662,14250.0],["QQ",3,185263.72866832637,-36922.81815292052,14250.0],["QQ",4,186313.72866832637,-35578.79544009662,14250.0],["QQ",5,186363.72866832637,-35578.79544009662,14250.0],["QQ",6,186313.72866832637,-35578.79544009662,14250.0],["QQ",7,185263.72866832637,-36922.81815292052,14250.0],["QQ",8,186763.72866832637,-36672.81815292052,14250.0],["QQ",9,187863.72866832637,-39328.79544009663,14250.0],["QQ",10,186763.72866832637,-36672.81815292052,14250.0],["QQ",11,187863.72866832637,-39328.79544009663,14250.0],["QR",-1,188657.0620016597,-37215.943048845336,14250.0],["QR",0,188707.0620016597,-34215.943048845336,14250.0],["QR",1,187207.0620016597,-33965.943048845336,14250.0],["QR",2,188707.0620016597,-34215.943048845336,14250.0],["QR",3,187207.0620016597,-33965.943048845336,14250.0],["QR",4,188707.0620016597,-34215.943048845336,14250.0],["QR",5,187207.0620016597,-33965.943048845336,14250.0],["QR",6,188707.0620016597,-34215.943048845336,14250.0],["QR",7,187207.0620016597,-33965.943048845336,14250.0],["QR",8,188707.0620016597,-34215.943048845336,14250.0],["QR",9,187207.0620016597,-33965.943048845336,14250.0],["QR",10,188707.0620016597,-34215.943048845336,14250.0],["QR",11,187207.0620016597,-33965.943048845336,14250.0],["QA",-1,191443.72866832637,-30121.49860440089,14250.0],["QA",0,190393.72866832637,-31121.49860440089,14250.0],["QA",1,189893.72866832637,-30996.49860440089,14250.0],["QA",2,190393.72866832637,-31121.49860440089,14250.0],["QA",3,189893.72866832637,-30996.49860440089,14250.0],["QA",4,190393.72866832637,-31121.49860440089,14250.0],["QA",5,189893.72866832637,-30996.49860440089,14250.0],["QA",6,190393.72866832637,-31121.49860440089,14250.0],["QA",7,189893.72866832637,-30996.49860440089,14250.0],["QA",8,191393.72866832637,-31121.49860440089,14250.0],["QA",9,189893.72866832637,-30996.49860440089,14250.0],["QA",10,191393.72866832637,-31121.49860440089,14250.0],["QA",11,189893.72866832637,-30996.49860440089,14250.0],["AB",-1,192926.6050639255,-17309.876337803773,15500.0],["AB",0,191926.6050639255,-17309.876337803773,15500.0],["AB",1,188426.6050639255,-11184.876337803773,12500.0],["AB",2,191926.6050639255,-17309.876337803773,15500.0],["AB",3,191426.6050639255,-17184.876337803773,15500.0],["AB",4,191926.6050639255,-17309.876337803773,15500.0],["AB",5,188426.6050639255,-11184.876337803773,12500.0],["AB",6,191926.6050639255,-17309.876337803773,15500.0],["AB",7,191426.6050639255,-17184.876337803773,15500.0],["AB",8,192926.6050639255,-17309.876337803773,15500.0],["AB",9,191426.6050639255,-17184.876337803773,15500.0],["AB",10,192926.6050639255,-17309.876337803773,15500.0],["AB",11,191426.6050639255,-17184.876337803773,15500.0],["AQ",-1,190846.6050639255,-18777.808199332092,15500.0],["AQ",0,190846.6050639255,-18777.808199332092,15500.0],["AQ",1,190346.6050639255,-18777.808199332092,15500.0],["AQ",2,190846.6050639255,-18777.808199332092,15500.0],["AQ",3,186796.6050639255,-14121.830912155987,12500.0],["AQ",4,190846.6050639255,-18777.808199332092,15500.0],["AQ",5,190346.6050639255,-18777.808199332092,15500.0],["AQ",6,190846.6050639255,-18777.808199332092,15500.0],["AQ",7,186796.6050639255,-14121.830912155987,12500.0],["AQ",8,191296.6050639255,-19871.830912155987,15500.0],["AQ",9,190346.6050639255,-18527.808199332092,15500.0],["AQ",10,191296.6050639255,-19871.830912155987,15500.0],["AQ",11,190346.6050639255,-18527.808199332092,15500.0],["AR",-1,193273.27173059215,-17448.28914141414,15500.0],["AR",0,193273.27173059215,-17448.28914141414,15500.0],["AR",1,188773.27173059215,-11198.289141414141,12500.0],["AR",2,193273.27173059215,-17448.28914141414,15500.0],["AR",3,188773.27173059215,-11198.289141414141,12500.0],["AR",4,193273.27173059215,-17448.28914141414,15500.0],["AR",5,188773.27173059215,-11198.289141414141,12500.0],["AR",6,193273.27173059215,-17448.28914141414,15500.0],["AR",7,188773.27173059215,-11198.289141414141,12500.0],["AR",8,193273.27173059215,-17448.28914141414,15500.0],["AR",9,188773.27173059215,-11198.289141414141,12500.0],["AR",10,193273.27173059215,-17448.28914141414,15500.0],["AR",11,188773.27173059215,-11198.289141414141,12500.0],["AA",-1,195926.6050639255,-14320.511363636364,15500.0],["AA",0,194926.6050639255,-14320.511363636364,15500.0],["AA",1,191426.6050639255,-8195.511363636364,12500.0],["AA",2,194926.6050639255,-14320.511363636364,15500.0],["AA",3,194426.6050639255,-14195.511363636364,15500.0],["AA",4,194926.6050639255,-14320.511363636364,15500.0],["AA",5,191426.6050639255,-8195.511363636364,12500.0],["AA",6,194926.6050639255,-14320.511363636364,15500.0],["AA",7,194426.6050639255,-14195.511363636364,15500.0],["AA",8,195926.6050639255,-14320.511363636364,15500.0],["AA",9,194426.6050639255,-14195.511363636364,15500.0],["AA",10,195926.6050639255,-14320.511363636364,15500.0],["AA",11,194426.6050639255,-14195.511363636364,15500.0]],"ranges":[["iid",0.0,0.37627474794005017,"BQ",3],["iid",0.37627474794005017,0.6024147901133423,"QQ",3],["iid",0.6024147901133423,1.0,"QQ",1],["bursts",0.0,0.39335898634191635,"BQ",3],["bursts",0.39335898634191635,0.6024147901133423,"QQ",3],["bursts",0.6024147901133423,1.0,"QQ",1],["alternating",0.0,0.36666767866369854,"BQ",3],["alternating",0.36666767866369854,0.6024147901133423,"QQ",3],["alternating",0.6024147901133423,1.0,"QQ",1]]},{"candidates":[["BB",-1,181937.2400897581,-14320.511363636364,15500.0],["BB",0,180937.2400897581,-14320.511363636364,15500.0],["BB",1,177437.2400897581,-8195.511363636364,12500.0],["BB",2,180937.2400897581,-14320.511363636364,15500.0],["BB",3,180437.2400897581,-14195.511363636364,15500.0],["BB",4,180937.2400897581,-14320.511363636364,15500.0],["BB",5,177437.2400897581,-8195.511363636364,12500.0],["BB",6,180937.2400897581,-14320.511363636364,15500.0],["BB",7,180437.2400897581,-14195.511363636364,15500.0],["BB",8,181937.2400897581,-14320.511363636364,15500.0],["BB",9,180437.2400897581,-14195.511363636364,15500.0],["BB",10,181937.2400897581,-14320.511363636364,15500.0],["BB",11,180437.2400897581,-14195.511363636364,15500.0],["BA",-1,184937.2400897581,-11331.146389468955,15500.0],["BA",0,183937.2400897581,-11331.146389468955,15500.0],["BA",1,180437.2400897581,-5206.146389468955,12500.0],["BA",2,183937.2400897581,-11331.146389468955,15500.0],["BA",3,183437.2400897581,-11206.146389468955,15500.0],["BA",4,183937.2400897581,-11331.146389468955,15500.0],["BA",5,180437.2400897581,-5206.146389468955,12500.0],["BA",6,183937.2400897581,-11331.146389468955,15500.0],["BA",7,183437.2400897581,-11206.146389468955,15500.0],["BA",8,184937.2400897581,-11331.146389468955,15500.0],["BA",9,183437.2400897581,-11206.146389468955,15500.0],["BA",10,184937.2400897581,-11331.146389468955,15500.0],["BA",11,183437.2400897581,-11206.146389468955,15500.0],["AB",-1,192926.6050639255,-17309.876337803773,15500.0],["AB",0,191926.6050639255,-17309.876337803773,15500.0],["AB",1,188426.6050639255,-11184.876337803773,12500.0],["AB",2,191926.6050639255,-17309.876337803773,15500.0],["AB",3,191426.6050639255,-17184.876337803773,15500.0],["AB",4,191926.6050639255,-17309.876337803773,15500.0],["AB",5,188426.6050639255,-11184.876337803773,12500.0],["AB",6,191926.6050639255,-17309.876337803773,15500.0],["AB",7,191426.6050639255,-17184.876337803773,15500.0],["AB",8,192926.6050639255,-17309.876337803773,15500.0],["AB",9,191426.6050639255,-17184.876337803773,15500.0],["AB",10,192926.6050639255,-17309.876337803773,15500.0],["AB",11,191426.6050639255,-17184.876337803773,15500.0],["AA",-1,195926.6050639255,-14320.511363636364,15500.0],["AA",0,194926.6050639255,-14320.511363636364,15500.0],["AA",1,191426.6050639255,-8195.511363636364,12500.0],["AA",2,194926.6050639255,-14320.511363636364,15500.0],["AA",3,194426.6050639255,-14195.511363636364,15500.0],["AA",4,194926.6050639255,-14320.511363636364,15500.0],["AA",5,191426.6050639255,-8195.511363636364,12500.0],["AA",6,194926.6050639255,-14320.511363636364,15500.0],["AA",7,194426.6050639255,-14195.511363636364,15500.0],["AA",8,195926.6050639255,-14320.511363636364,15500.0],["AA",9,194426.6050639255,-14195.511363636364,15500.0],["AA",10,195926.6050639255,-14320.511363636364,15500.0],["AA",11,194426.6050639255,-14195.511363636364,15500.0]],"ranges":[["iid",0.0,1.0,"BB",1],["bursts",0.0,1.0,"BB",1],["alternating",0.0,1.0,"BB",1]]}],"star":{"adjacent_shift":56,"amplitude":22.80350850198276,"clock_passages":253,"degrees":{"8":2,"9":2,"10":252},"directed":2302,"edit_passages":1024,"eta":1.0,"excess":713,"genus":179,"limits":[{"beta_necessary":40.99385529113393,"beta_sufficient":40.99385570229251,"lam_necessary":0.009730912940151033,"lam_sufficient":0.009730912834691987,"length":1.0},{"beta_necessary":40.067536755165825,"beta_sufficient":40.067537768756125,"lam_necessary":0.009973999508046682,"lam_sufficient":0.009973999235908698,"length":1.5707963267948966}],"max_centers_3D":110,"minima":256,"minimum_dimension":4,"minimum_window_3D":514.7522855149795,"passages":1277,"required_half_distance":5.9978070150076865,"spot_read_upper":5.245153913401565e-28,"triangles":112},"focus":[{"BB":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":22,"rest":154680.94870435403,"ph":0,"p":6.685103627017611e-11,"lut":57,"steps":4.888888888888889,"units":11},"BQ":{"b":50.0,"t":3,"g":"0 1 5 7 3 2 6 4","a":19,"rest":154702.39819609266,"ph":1,"p":6.682263210084352e-11,"lut":54,"steps":4.888888888888889,"units":10},"BR":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":19,"rest":155045.87814315042,"ph":3,"p":6.680843006116072e-11,"lut":54,"steps":4.888888888888889,"units":11},"BA":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":22,"rest":155013.1003681504,"ph":3,"p":6.671727435998795e-11,"lut":57,"steps":4.888888888888889,"units":11},"QB":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":14,"rest":164937.891974041,"ph":4,"p":6.67374195928457e-11,"lut":52,"steps":5.777777777777778,"units":7},"QQ":{"b":50.0,"t":3,"g":"0 1 5 7 3 2 6 4","a":11,"rest":164959.34146577967,"ph":5,"p":6.67090154235131e-11,"lut":49,"steps":5.777777777777778,"units":6},"QR":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":11,"rest":165302.82141783737,"ph":7,"p":8.829834945850001e-12,"lut":49,"steps":5.777777777777778,"units":7},"QA":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":14,"rest":165270.0436378374,"ph":7,"p":8.738679244677218e-12,"lut":52,"steps":5.777777777777778,"units":7},"RB":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":14,"rest":156204.09635649275,"ph":8,"p":6.673741971280173e-11,"lut":43,"steps":4.0,"units":11},"RQ":{"b":50.0,"t":3,"g":"0 1 5 7 3 2 6 4","a":11,"rest":156225.54584823138,"ph":9,"p":6.670901554346913e-11,"lut":40,"steps":4.0,"units":10},"RR":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":11,"rest":156569.02580028912,"ph":11,"p":1.5785645944561854e-12,"lut":40,"steps":4.0,"units":11},"RA":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":14,"rest":156536.24802028912,"ph":11,"p":1.4874088932834019e-12,"lut":43,"steps":4.0,"units":11},"AB":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":22,"rest":157338.16201472507,"ph":8,"p":6.649433784300763e-11,"lut":57,"steps":4.888888888888889,"units":11},"AQ":{"b":50.0,"t":3,"g":"0 1 5 7 3 2 6 4","a":19,"rest":157359.6115064637,"ph":9,"p":6.646593367367502e-11,"lut":54,"steps":4.888888888888889,"units":10},"AR":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":19,"rest":157703.09145352145,"ph":11,"p":1.335482724662078e-12,"lut":54,"steps":4.888888888888889,"units":11},"AA":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":22,"rest":157670.31367852143,"ph":11,"p":1.2440296479246522e-12,"lut":57,"steps":4.888888888888889,"units":11}},{"BB":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":22,"rest":154680.94870435403,"ph":0,"p":6.685103627017611e-11,"lut":57,"steps":4.888888888888889,"units":11},"BQ":{"b":50.0,"t":3,"g":"0 1 5 7 3 2 6 4","a":19,"rest":154724.62041831488,"ph":1,"p":6.682263210084352e-11,"lut":54,"steps":4.888888888888889,"units":10},"BR":{"b":45.833333333333336,"t":1,"g":"0 1 3 7 5 4 6 2","a":19,"rest":155026.12505673067,"ph":3,"p":1.7721951258087317e-10,"lut":54,"steps":4.888888888888889,"units":11},"BA":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":22,"rest":155013.1003681504,"ph":3,"p":6.671727435998795e-11,"lut":57,"steps":4.888888888888889,"units":11},"QB":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":14,"rest":165293.44752959657,"ph":4,"p":6.67374195928457e-11,"lut":52,"steps":5.777777777777778,"units":7},"QQ":{"b":50.0,"t":3,"g":"0 1 5 7 3 2 6 4","a":11,"rest":165337.11924355745,"ph":5,"p":6.67090154235131e-11,"lut":49,"steps":5.777777777777778,"units":6},"QR":{"b":45.833333333333336,"t":1,"g":"0 1 3 7 5 4 6 2","a":11,"rest":165608.99425734355,"ph":7,"p":5.831075859384737e-11,"lut":49,"steps":5.777777777777778,"units":7},"QA":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":14,"rest":165625.59919339296,"ph":7,"p":8.738679244677218e-12,"lut":52,"steps":5.777777777777778,"units":7},"RB":{"b":40.24390243902439,"t":1,"g":"0 1 3 7 5 4 6 2","a":14,"rest":156221.44052993448,"ph":8,"p":1.0234880366745346e-08,"lut":43,"steps":4.0,"units":11},"RQ":{"b":40.24390243902439,"t":3,"g":"0 1 5 7 3 2 6 4","a":11,"rest":156260.77620053492,"ph":9,"p":9.841305119064862e-09,"lut":40,"steps":4.0,"units":10},"RR":{"b":37.5,"t":1,"g":"0 1 3 7 5 4 6 2","a":11,"rest":156569.02580028912,"ph":11,"p":1.3406347909508545e-07,"lut":40,"steps":4.0,"units":11},"RA":{"b":40.24390243902439,"t":1,"g":"0 1 3 7 5 4 6 2","a":14,"rest":156553.59219373087,"ph":11,"p":8.00044634553304e-09,"lut":43,"steps":4.0,"units":11},"AB":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":22,"rest":157338.16201472507,"ph":8,"p":6.649433784300763e-11,"lut":57,"steps":4.888888888888889,"units":11},"AQ":{"b":50.0,"t":3,"g":"0 1 5 7 3 2 6 4","a":19,"rest":157381.83372868592,"ph":9,"p":6.646593367367502e-11,"lut":54,"steps":4.888888888888889,"units":10},"AR":{"b":45.833333333333336,"t":1,"g":"0 1 3 7 5 4 6 2","a":19,"rest":157683.3383671017,"ph":11,"p":2.6040750746779615e-11,"lut":54,"steps":4.888888888888889,"units":11},"AA":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":22,"rest":157670.31367852143,"ph":11,"p":1.2440296479246522e-12,"lut":57,"steps":4.888888888888889,"units":11}},{"BB":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":22,"rest":154680.94870435403,"ph":0,"p":6.685103627017611e-11,"lut":57,"steps":4.888888888888889,"units":11},"BQ":{"b":42.30769230769231,"t":3,"g":"0 1 5 7 3 2 6 4","a":19,"rest":154697.26999096447,"ph":1,"p":1.7253907693432e-09,"lut":54,"steps":4.888888888888889,"units":10},"BR":{"b":39.285714285714285,"t":1,"g":"0 1 3 7 5 4 6 2","a":19,"rest":154995.08449235678,"ph":3,"p":2.8038032379525526e-08,"lut":54,"steps":4.888888888888889,"units":11},"BA":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":22,"rest":155013.1003681504,"ph":3,"p":6.671727435998795e-11,"lut":57,"steps":4.888888888888889,"units":11},"QB":{"b":28.94736842105263,"t":1,"g":"0 1 3 7 5 4 6 2","a":14,"rest":165387.01478105856,"ph":4,"p":0.0005677439995923029,"lut":52,"steps":5.777777777777778,"units":7},"QQ":{"b":26.19047619047619,"t":3,"g":"0 1 5 7 3 2 6 4","a":11,"rest":165362.51606895425,"ph":5,"p":0.007729212235184945,"lut":49,"steps":5.777777777777778,"units":6},"QR":{"b":25.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":11,"rest":165658.37697339294,"ph":7,"p":0.023573705451174907,"lut":49,"steps":5.777777777777778,"units":7},"QA":{"b":28.94736842105263,"t":1,"g":"0 1 3 7 5 4 6 2","a":14,"rest":165719.16644485493,"ph":7,"p":0.00046096715204755923,"lut":52,"steps":5.777777777777778,"units":7},"RB":{"b":28.94736842105263,"t":1,"g":"0 1 3 7 5 4 6 2","a":14,"rest":156241.52325707756,"ph":8,"p":0.000567734678478309,"lut":43,"steps":4.0,"units":11},"RQ":{"b":26.19047619047619,"t":3,"g":"0 1 5 7 3 2 6 4","a":11,"rest":156256.23367891923,"ph":9,"p":0.007727319909341046,"lut":40,"steps":4.0,"units":10},"RR":{"b":25.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":11,"rest":156569.02580028912,"ph":11,"p":0.023555315257359485,"lut":40,"steps":4.0,"units":11},"RA":{"b":28.94736842105263,"t":1,"g":"0 1 3 7 5 4 6 2","a":14,"rest":156573.67492087392,"ph":11,"p":0.0004609551609764931,"lut":43,"steps":4.0,"units":11},"AB":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":22,"rest":157338.16201472507,"ph":8,"p":6.649433784300763e-11,"lut":57,"steps":4.888888888888889,"units":11},"AQ":{"b":42.30769230769231,"t":3,"g":"0 1 5 7 3 2 6 4","a":19,"rest":157354.4833013355,"ph":9,"p":1.0652286049513621e-09,"lut":54,"steps":4.888888888888889,"units":10},"AR":{"b":39.285714285714285,"t":1,"g":"0 1 3 7 5 4 6 2","a":19,"rest":157652.2978027278,"ph":11,"p":1.4996738468221917e-08,"lut":54,"steps":4.888888888888889,"units":11},"AA":{"b":50.0,"t":1,"g":"0 1 3 7 5 4 6 2","a":22,"rest":157670.31367852143,"ph":11,"p":1.2440296479246522e-12,"lut":57,"steps":4.888888888888889,"units":11}}],"local":{"B11":{"lut":47,"installed":11,"cutoff":1.0108374314511244,"motion":5.1920548361879474e-17,"cost":190429.79796868688},"P3":{"lut":49,"installed":12,"cutoff":0.8460658414968163,"motion":1.7965246236919927e-13,"cost":184961.80556666665},"P4":{"lut":51,"installed":12,"cutoff":0.7976785251369346,"motion":2.066784884314181e-12,"cost":204884.50616728395},"P8":{"lut":77,"installed":16,"cutoff":0.44437555044562504,"motion":2.5847379924964666e-05,"cost":null},"C4":{"lut":40,"installed":11,"cutoff":1.0621547948994208,"motion":9.760945609748321e-20,"cost":192909.8461670903},"C8":{"lut":57,"installed":20,"cutoff":0.6065085726020989,"motion":1.6160764206394287e-08,"cost":null},"Mix":{"lut":42,"installed":12,"cutoff":0.92443283392144,"motion":1.5604992295840456e-16,"cost":181528.04415114122},"Rotor":{"lut":47,"installed":12,"cutoff":0.89780392695874,"motion":8.265184702874847e-15,"cost":180412.63543337316},"Sektor":{"lut":60,"installed":16,"cutoff":0.89780392695874,"motion":8.265184702874847e-15,"cost":162462.6354278176,"peer":"Rotor","extra_idle":92555.55555555556,"drag":277.74453164837905},"Sektor4":{"lut":49,"installed":16,"cutoff":0.92443283392144,"motion":1.5604992295840456e-16,"cost":152765.54414558568,"peer":"Mix","extra_idle":92555.55555555556,"drag":277.74453164834995}},"duel":{"cases":[{"B11":{"b":50.0,"saddle":8.246979083237066e-13,"move":6.60263383618524e-11,"logic":47,"fixed":109914.26617220856,"angles":0},"C4":{"b":50.0,"saddle":6.826770616607008e-13,"move":6.60263383618524e-11,"logic":37,"fixed":95951.1001226535,"angles":5},"Arc11":{"b":50.0,"saddle":3.342375709670145e-13,"move":9.097920769576377e-13,"logic":47,"fixed":112901.03621150256,"angles":11},"Ring11":{"b":50.0,"saddle":6.684751419339273e-13,"move":9.10089452522258e-13,"logic":31,"fixed":94134.32781150259,"angles":11}},{"B11":{"b":50.0,"saddle":8.246979083237066e-13,"move":6.60263383618524e-11,"logic":47,"fixed":109914.26617220856,"angles":0},"C4":{"b":50.0,"saddle":6.826770616607008e-13,"move":6.60263383618524e-11,"logic":37,"fixed":96067.68866432019,"angles":5},"Arc11":{"b":50.0,"saddle":3.342375709670145e-13,"move":9.097920769576377e-13,"logic":47,"fixed":112901.03621150256,"angles":11},"Ring11":{"b":45.45454545454545,"saddle":5.71879531978407e-11,"move":9.139211056056698e-13,"logic":31,"fixed":94134.32781150259,"angles":11}},{"B11":{"b":50.0,"saddle":8.246979083237066e-13,"move":6.60263383618524e-11,"logic":47,"fixed":109914.26617220856,"angles":0},"C4":{"b":50.0,"saddle":6.826770616607008e-13,"move":6.60263383618524e-11,"logic":37,"fixed":96149.30064348684,"angles":5},"Arc11":{"b":50.0,"saddle":3.342375709670145e-13,"move":9.097920769576377e-13,"logic":47,"fixed":112901.03621150256,"angles":11},"Ring11":{"b":42.73504273504273,"saddle":8.151874938357404e-10,"move":9.25454822700826e-13,"logic":31,"fixed":94134.32781150259,"angles":11}},{"B11":{"b":50.0,"saddle":8.246979083237066e-13,"move":6.60263383618524e-11,"logic":47,"fixed":109914.26617220856,"angles":0},"C4":{"b":50.0,"saddle":6.826770616607008e-13,"move":6.60263383618524e-11,"logic":37,"fixed":96160.9594976535,"angles":5},"Arc11":{"b":50.0,"saddle":3.342375709670145e-13,"move":9.097920769576377e-13,"logic":47,"fixed":112901.03621150256,"angles":11},"Ring11":{"b":42.3728813559322,"saddle":1.1609149766404876e-09,"move":9.285207087105208e-13,"logic":31,"fixed":94134.32781150259,"angles":11}},{"B11":{"b":50.0,"saddle":8.246979083237066e-13,"move":6.60263383618524e-11,"logic":47,"fixed":109914.26617220856,"angles":0},"C4":{"b":50.0,"saddle":6.826770616607008e-13,"move":6.60263383618524e-11,"logic":37,"fixed":96339.72859487575,"angles":5},"Arc11":{"b":50.0,"saddle":3.342375709670145e-13,"move":9.097920769576377e-13,"logic":47,"fixed":112901.03621150256,"angles":11},"Ring11":{"b":37.5,"saddle":1.340623412460778e-07,"move":1.1378490076304223e-12,"logic":31,"fixed":94134.32781150259,"angles":11}},{"B11":{"b":50.0,"saddle":8.246979083237066e-13,"move":6.60263383618524e-11,"logic":47,"fixed":109914.26617220856,"angles":0},"C4":{"b":45.833333333333336,"saddle":4.0325019139088654e-11,"move":1.3102217490223756e-10,"logic":37,"fixed":96345.28704394982,"angles":5},"Arc11":{"b":50.0,"saddle":3.342375709670145e-13,"move":9.097920769576377e-13,"logic":47,"fixed":112901.03621150256,"angles":11},"Ring11":{"b":35.714285714285715,"saddle":7.609153543647304e-07,"move":1.5124590833835354e-12,"logic":31,"fixed":94134.32781150259,"angles":11}},{"B11":{"b":50.0,"saddle":8.246979083237066e-13,"move":6.60263383618524e-11,"logic":47,"fixed":109914.26617220856,"angles":0},"C4":{"b":43.13725490196079,"saddle":5.621175661835038e-10,"move":2.1441083391272158e-10,"logic":37,"fixed":96348.88368746833,"angles":5},"Arc11":{"b":50.0,"saddle":3.342375709670145e-13,"move":9.097920769576377e-13,"logic":47,"fixed":112901.03621150256,"angles":11},"Ring11":{"b":34.48275862068966,"saddle":2.5160002181810574e-06,"move":2.1116881738888856e-12,"logic":31,"fixed":94134.32781150259,"angles":11}},{"B11":{"b":50.0,"saddle":8.246979083237066e-13,"move":6.60263383618524e-11,"logic":47,"fixed":109914.26617220856,"angles":0},"C4":{"b":42.63565891472868,"saddle":9.17330415846172e-10,"move":2.3608893674085446e-10,"logic":37,"fixed":96349.55283044852,"angles":5},"Arc11":{"b":50.0,"saddle":3.342375709670145e-13,"move":9.097920769576377e-13,"logic":47,"fixed":112901.03621150256,"angles":11},"Ring11":{"b":34.246575342465746,"saddle":3.1641172437109112e-06,"move":2.284504005063125e-12,"logic":31,"fixed":94134.32781150259,"angles":11}},{"B11":{"b":50.0,"saddle":8.246979083237066e-13,"move":6.60263383618524e-11,"logic":47,"fixed":109914.26617220856,"angles":0},"C4":{"b":42.1455938697318,"saddle":1.480046266312938e-09,"move":2.597712764145266e-10,"logic":37,"fixed":96350.20659083145,"angles":5},"Arc11":{"b":50.0,"saddle":3.342375709670145e-13,"move":9.097920769576377e-13,"logic":47,"fixed":112901.03621150256,"angles":11},"Ring11":{"b":34.01360544217687,"saddle":3.966607522662469e-06,"move":2.4802885919389385e-12,"logic":31,"fixed":94134.32781150259,"angles":11}},{"B11":{"b":50.0,"saddle":8.246979083237066e-13,"move":6.60263383618524e-11,"logic":47,"fixed":109914.26617220856,"angles":0},"C4":{"b":26.19047619047619,"saddle":0.007729195167111729,"move":1.7068073215738204e-08,"logic":37,"fixed":96371.49116101331,"angles":5},"Arc11":{"b":50.0,"saddle":3.342375709670145e-13,"move":9.097920769576377e-13,"logic":47,"fixed":112901.03621150256,"angles":11},"Ring11":{"b":25.0,"saddle":0.02355531478642482,"move":4.709346652710115e-10,"logic":31,"fixed":94134.32781150259,"angles":11}}],"lam":[0.0,0.1,0.17,0.18,0.3333333333333333,0.4,0.45,0.46,0.47,1.0],"floor":[2.5920739722813577e-13,2.7401359250030485e-13,2.896243323561595e-13,3.0608101542387513e-13,3.2342704633273467e-13,3.4170792661199283e-13,3.609713494071069e-13,3.8126729816011475e-13,4.02648149406046e-13,4.2516877984246303e-13,4.488866778346419e-13,4.73862059524447e-13,5.001579897166829e-13,5.278405077225804e-13,5.569787583461879e-13,5.876451282055968e-13,6.199153875874665e-13,6.538688380398524e-13,6.89588465915168e-13,7.271611020821387e-13,7.66677588032787e-13,8.082329486179136e-13,8.519265716521721e-13,8.978623946376473e-13,9.461490988629537e-13,9.969003111431097e-13,1.0502348134740129e-12,1.1062767608840521e-12,1.1651559077744288e-12,1.2270078430490073e-12,1.2919742343439437e-12,1.3602030816772571e-12,1.4318489808483265e-12,1.5070733969277883e-12,1.5860449481887378e-12,1.668939700841089e-12,1.7559414749419957e-12,1.8472421618668047e-12,1.9430420537365834e-12,2.0435501852104927e-12,2.148984688063465e-12,2.25957315898248e-12,2.375553041027594e-12,2.4971720192173576e-12,2.6246884307118373e-12,2.7583716900805578e-12,2.8985027301569672e-12,3.045374458995947e-12,3.1992922334657718e-12,3.3605743500216543e-12,3.5295525532236956e-12,3.706572562578466e-12,3.891994618299969e-12,4.086194046602987e-12,4.289561845159094e-12,4.502505289363736e-12,4.725448560080875e-12,4.958833393550787e-12,5.203119754165412e-12,5.458786530835822e-12,5.726332257695958e-12,6.006275859907953e-12,6.299157425355019e-12,6.605539003029618e-12,6.926005428946716e-12,7.261165180434576e-12,7.611651259678375e-12,7.97812210741579e-12,8.361262547707724e-12,8.761784764732215e-12,9.180429312574412e-12,9.617966159011653e-12,1.0075195764319028e-11,1.055295019614752e-11,1.105209428155443e-11,1.1573526797294202e-11,1.211818169950592e-11,1.2687029393963857e-11,1.3281078048086302e-11,1.3901374945930238e-11,1.45490078874285e-11,1.5225106633159927e-11,1.593084439597447e-11,1.6667439380828675e-11,1.7436156374221124e-11,1.8238308384651892e-11,1.9075258335565228e-11,1.994842081227117e-11,2.085926386437799e-11,2.1809310865305744e-11,2.2800142430487867e-11,2.3833398395909205e-11,2.4910779858665997e-11,2.6034051281275767e-11,2.7205042661505822e-11,2.8425651769530928e-11,2.96978464542739e-11,3.1023667020827293e-11,3.2405228680897294e-11,3.384472407825834e-11,3.5344425891252084e-11,3.6906689514411584e-11,3.8533955821339907e-11,4.022875401102179e-11,4.199370453979516e-11,4.383152214126182e-11,4.5745018936467654e-11,4.77371076367343e-11,4.98108048415798e-11,5.196923443421806e-11,5.4215631077183356e-11,5.655334381068353e-11,5.898583975634029e-11,6.151670792903544e-11,6.41496631596425e-11,6.688855013147822e-11,6.973734753337693e-11,7.270017233234751e-11,7.578128416883935e-11,7.898508987770655e-11,8.23161481380271e-11,8.577917425499693e-11,8.937904507719228e-11,9.312080405255547e-11,9.700966642653598e-11,1.0105102458588544e-10,1.0525045355167725e-10,1.0961371662520037e-10,1.1414677119044244e-10,1.188557746769614e-10,1.2374709068701685e-10,1.2882729529091136e-10,1.341031834945714e-10,1.395817758834799e-10,1.452703254471483e-10,1.5117632458840628e-10,1.573075123218649e-10,1.6367188166600166e-10,1.7027768723338593e-10,1.7713345302368397e-10,1.8424798042412226e-10,1.916303564222338e-10,1.9928996203575791e-10,2.0723648096468386e-10,2.154799084705079e-10,2.240305604878836e-10,2.3289908297392247e-10,2.4209646150051925e-10,2.516340310951658e-10,2.615234863358126e-10,2.7177689170545557e-10,2.8240669221221224e-10,2.9342572428076777e-10,3.0484722692116635e-10,3.166848531810482e-10,3.289526818875165e-10,3.416652296849565e-10,3.5483746337521236e-10,3.684848125666676e-10,3.826231826388685e-10,3.972689680294511e-10,4.124390658502593e-10,4.281508898396452e-10,4.4442238465807034e-10,4.6127204053425154e-10,4.787189082692076e-10,4.967826146056934e-10,5.15483377970639e-10,5.348420245983195e-10,5.548800050421398e-10,5.756194110830043e-10,5.97082993042435e-10,6.192941775086556e-10,6.422770854840741e-10,6.660565509626674e-10,6.906581399459425e-10,7.161081699062834e-10,7.424337297066168e-10,7.696626999854888e-10,7.978237740167813e-10,8.269464790534346e-10,8.570611981646937e-10,8.881991925765431e-10,9.203926245251415e-10,9.536745806332159e-10,9.880790958195358e-10,1.0236411777517077e-09,1.06039683185274e-09,1.098383086871931e-09,1.1376380210308094e-09,1.1782007887550278e-09,1.2201116480032395e-09,1.263411988204181e-09,1.3081443588133217e-09,1.354352498500609e-09,1.4020813649810189e-09,1.4513771654997665e-09,1.5022873879842057e-09,1.554860832874616e-09,1.609147645646267e-09,1.6651993500352588e-09,1.723068881980898e-09,1.782810624297489e-09,1.8444804420884905e-09,1.908135718916558e-09,1.97383539374247e-09,2.04163999864701e-09,2.1116116973490822e-09,2.18381432453453e-09,2.258313426009263e-09,2.3351762996915583e-09,2.414472037457494e-09,2.4962715678547628e-09,2.5806476996991675e-09,2.667675166569485e-09,2.757430672215287e-09,2.849992936893858e-09,2.9454427446511724e-09,3.0438629915633963e-09,3.1453387349543252e-09,3.2499572436056025e-09,3.357808048975474e-09,3.4689829974433806e-09,3.5835763035964657e-09,3.7016846045757694e-09,3.823407015498532e-09,3.948845185974788e-09,4.078103357735072e-09,4.211288423387867e-09,4.348509986323936e-09,4.489880421786639e-09,4.635514939125735e-09,4.78553164525427e-09,4.9400516093263165e-09,5.099198928655718e-09,5.263100795893949e-09,5.431887567487614e-09,5.605692833434221e-09,5.78465348835711e-09,5.968909803918532e-09,6.1586055025923285e-09,6.353887832815403e-09,6.5549076455401525e-09,6.761819472207162e-09,6.974781604160956e-09,7.1939561735284625e-09,7.419509235583461e-09,7.651610852616968e-09,7.89043517933735e-09,8.136160549820624e-09,8.388969566035001e-09,8.649049187960568e-09,8.9165908253287e-09,9.191790431002546e-09,9.474848596023422e-09,9.765970646344986e-09,1.0065366741280565e-08,1.037325197368573e-08,1.0689846471902034e-08,1.1015375503484466e-08,1.1350069580738854e-08,1.1694164568092242e-08,1.2047901791323018e-08,1.2411528148673963e-08,1.2785296223875735e-08,1.3169464401104153e-08,1.356429698189938e-08,1.3970064304070573e-08,1.4387042862614787e-08,1.4815515432674018e-08,1.5255771194559393e-08,1.570810586086708e-08,1.617282180571534e-08,1.6650228196127372e-08,1.7140641125590253e-08,1.764438374981466e-08,1.816178642472623e-08,1.8693186846713782e-08,1.9238930195165413e-08,1.979936927731807e-08,2.037486467545265e-08,2.0965784896459515e-08,2.1572506523807886e-08,2.2195414371943947e-08,2.283490164315148e-08,2.3491370086900353e-08,2.4165230161717167e-08,2.4856901199603486e-08,2.5566811573036816e-08,2.6295398864579416e-08,2.7043110039131186e-08,2.781040161885186e-08,2.859773986078881e-08,2.9405600937236464e-08,3.0234471118863934e-08,3.108484696063688e-08,3.1957235490571094e-08,3.2852154401343723e-08,3.3770132244800244e-08,3.471170862938332e-08,3.567743442052208e-08]},"relief":[[0,0,1,16],[0,1,0,17],[7,1,18,1],[6,1,19,2],[5,1,20,3],[4,1,21,4],[3,1,22,5],[2,1,23,6],[1,1,24,7],[0,1,25,8],[7,1,26,9],[6,1,27,10],[5,1,28,11],[4,1,29,12],[3,1,30,13],[2,1,31,14],[1,0,17,32],[1,1,16,33],[7,0,2,34],[6,0,3,18],[5,0,4,19],[4,0,5,20],[3,0,6,21],[2,0,7,39],[1,0,8,23],[0,0,9,24],[7,0,10,25],[6,0,11,26],[5,0,12,27],[4,0,13,28],[3,0,14,29],[2,0,15,30],[2,0,33,48],[2,1,32,49],[0,0,50,35],[1,0,51,36],[2,0,52,37],[3,0,53,21],[3,1,22,54],[3,0,38,55],[0,0,56,24],[7,0,57,25],[6,0,58,26],[5,0,59,27],[2,0,45,60],[2,1,44,61],[1,1,47,45],[1,0,46,31],[3,0,49,64],[3,1,48,65],[0,1,34,51],[1,1,35,52],[2,1,36,53],[3,1,37,54],[4,1,55,70],[4,0,54,71],[0,1,40,72],[7,1,41,56],[6,1,42,57],[5,1,43,58],[3,0,61,76],[3,1,60,77],[0,1,63,46],[0,0,62,47],[4,0,65,80],[4,1,64,81],[3,1,67,82],[3,0,66,83],[2,0,52,67],[2,1,68,53],[5,1,71,86],[5,0,70,87],[1,1,88,73],[2,1,89,74],[3,1,90,75],[4,1,91,59],[4,0,75,92],[4,1,76,93],[7,1,79,62],[7,0,78,63],[5,0,81,96],[5,1,80,97],[4,1,83,98],[4,0,82,99],[1,0,85,68],[1,1,84,69],[6,1,87,102],[6,0,86,103],[1,0,72,89],[2,0,73,90],[3,0,74,91],[4,0,75,92],[5,0,93,108],[5,1,109,94],[6,1,95,78],[6,0,94,79],[6,0,97,112],[6,1,96,113],[5,1,99,114],[5,0,98,115],[0,0,101,84],[0,1,100,85],[7,1,103,101],[7,0,102,104],[0,0,120,88],[1,0,121,89],[0,0,122,105],[7,0,123,106],[6,0,124,107],[5,0,93,108],[5,1,109,94],[5,0,110,95],[7,0,113,128],[7,1,112,129],[6,1,115,113],[6,0,114,116],[7,0,117,100],[7,1,116,101],[6,1,119,102],[6,0,118,103],[0,1,104,121],[1,1,105,137],[0,1,106,121],[7,1,107,122],[6,1,108,123],[5,1,109,124],[4,1,127,110],[4,0,126,111],[0,0,129,144],[0,1,128,145],[1,1,146,131],[2,1,147,132],[3,1,148,133],[4,1,149,134],[5,1,150,118],[4,1,151,134],[2,0,137,152],[2,1,136,153],[3,1,139,154],[3,0,138,155],[2,0,141,139],[2,1,140,142],[3,1,143,126],[3,0,142,127],[1,0,145,160],[1,1,144,161],[1,0,130,147],[2,0,131,148],[3,0,132,149],[4,0,133,150],[5,0,134,166],[4,0,135,167],[3,0,153,151],[3,1,152,154],[4,1,155,170],[4,0,154,171],[1,0,157,140],[1,1,156,141],[2,1,159,142],[2,0,158,143],[2,0,161,176],[2,1,160,177],[1,1,146,161],[1,0,162,147],[0,0,180,163],[7,0,181,164],[6,0,182,165],[5,0,183,166],[2,0,169,152],[2,1,168,153],[5,1,171,186],[5,0,170,187],[0,0,173,156],[0,1,172,157],[1,1,175,158],[1,0,174,159],[3,0,177,192],[3,1,176,193],[0,1,179,162],[0,0,178,163],[0,1,164,196],[7,1,165,180],[6,1,166,181],[5,1,167,182],[1,0,185,168],[1,1,184,169],[6,1,187,202],[6,0,203,188],[7,0,189,172],[7,1,188,173],[0,1,191,174],[0,0,190,175],[4,0,193,208],[4,1,192,209],[7,1,195,178],[7,0,194,179],[1,1,212,197],[2,1,213,198],[3,1,214,199],[4,1,215,183],[0,0,201,184],[0,1,200,185],[7,1,218,201],[6,1,187,202],[5,1,220,203],[4,1,221,204],[7,1,207,190],[7,0,206,191],[5,0,209,224],[5,1,208,210],[6,1,211,194],[6,0,210,195],[1,0,196,228],[2,0,197,229],[3,0,198,230],[4,0,199,231],[7,0,217,200],[7,1,233,201],[7,0,202,234],[6,0,203,218],[5,0,204,219],[4,0,205,220],[6,1,223,206],[6,0,222,207],[6,0,240,225],[7,0,241,226],[0,0,242,227],[1,0,243,228],[2,0,244,229],[3,0,245,230],[4,0,246,231],[5,0,247,232],[6,0,248,216],[7,0,217,234],[0,0,250,235],[1,0,251,236],[2,0,252,237],[3,0,253,221],[5,1,239,222],[5,0,238,223],[6,1,224,241],[7,1,225,242],[0,1,226,243],[1,1,227,244],[2,1,228,245],[3,1,229,246],[4,1,230,247],[5,1,231,248],[6,1,232,249],[7,1,233,250],[0,1,234,251],[1,1,235,252],[2,1,236,253],[3,1,237,254],[4,1,255,238],[4,0,254,239]],"nodes":[0.00017373956605698515,0.000914970807011195,0.002246657130813956,0.004165936528843506,0.006668293052522256,0.009747800086986558,0.013397156285399309,0.017607706967015108,0.022369465730374294,0.027671138501221493,0.03350015046147681,0.03984267593685492,0.046683671219300615,0.054006910264164654,0.061795023184867015,0.07002953745709728,0.07869092173644171,0.08775863218633567,0.09721116120690168,0.10702608844934153,0.11718013399502636,0.12764921357323675,0.13840849568663396,0.1494324605090021,0.16069496041558295,0.17216928200244727,0.18382820944780814,0.19564408906499825,0.20758889489400179,0.21963429517596986,0.23175171955305024,0.2439124268341439,0.2560875731658561,0.26824828044694976,0.2803657048240301,0.2924111051059982,0.30435591093500175,0.31617179055219186,0.3278307179975527,0.33930503958441705,0.3505675394909979,0.36159150431336606,0.3723507864267632,0.38281986600497364,0.3929739115506585,0.40278883879309835,0.41224136781366433,0.4213090782635583,0.4299704625429027,0.438204976815133,0.44599308973583535,0.4533163287806994,0.4601573240631451,0.4664998495385232,0.4723288614987785,0.4776305342696257,0.4823922930329849,0.4866028437146007,0.49025219991301344,0.49333170694747774,0.4958340634711565,0.49775334286918604,0.4990850291929888,0.499826260433943],"weights":[0.00044582018042457793,0.0010367583151405426,0.001626114492244986,0.002211689956590875,0.0027920348650326584,0.003365761974179738,0.00393150761900613,0.004487928943924199,0.0050337057883827144,0.005567543452095816,0.006088175642177744,0.006594367428763549,0.007084918153564872,0.007558664268100505,0.008014482088712844,0.008451290459285362,0.008868053314220668,0.009263782135060005,0.009637538294653834,0.009988435283180103,0.010315640810655849,0.01061837878091332,0.010895931132330828,0.011147639540939093,0.011372906981854482,0.011571199145328616,0.011742045704052463,0.011885041428707579,0.011999847149114562,0.012086190558700726,0.012143866860375847,0.012172739252284907,0.012172739252284907,0.012143866860375847,0.012086190558700726,0.011999847149114562,0.011885041428707579,0.011742045704052463,0.011571199145328616,0.011372906981854482,0.011147639540939093,0.010895931132330828,0.01061837878091332,0.010315640810655849,0.009988435283180103,0.009637538294653834,0.009263782135060005,0.008868053314220668,0.008451290459285362,0.008014482088712844,0.007558664268100505,0.007084918153564872,0.006594367428763549,0.006088175642177744,0.005567543452095816,0.0050337057883827144,0.004487928943924199,0.00393150761900613,0.003365761974179738,0.0027920348650326584,0.002211689956590875,0.001626114492244986,0.0010367583151405426,0.00044582018042457793],"price":{"sample":5000.0,"threshold":2000.0,"direction":700.0,"fabric":50.0,"net":500.0,"latch":300.0,"drive":2500.0,"common":20000.0,"phase":1000.0,"efficiency":0.25,"edge_reserve":10.0,"standby":0.0},"ember":[{"chip":"2","q":"2","errors":"0","n":"544","macro":"0.0","worst":"0.0","hit_groups":"0","groups":"34","iid_group_95_upper_if_zero":"0.08433964335062538"},{"chip":"2","q":"3","errors":"0","n":"816","macro":"0.0","worst":"0.0","hit_groups":"0","groups":"51","iid_group_95_upper_if_zero":"0.0570479523604428"},{"chip":"2","q":"4","errors":"2","n":"1088","macro":"0.001838235294117647","worst":"0.003676470588235294","hit_groups":"2","groups":"68","iid_group_95_upper_if_zero":""},{"chip":"2","q":"8","errors":"75","n":"2176","macro":"0.034466911764705885","worst":"0.09558823529411764","hit_groups":"46","groups":"136","iid_group_95_upper_if_zero":""}]};
+const $=s=>document.getElementById(s),pi=Math.PI, D=DB.items, keys=Object.keys(D),limit=1e-9;
+const f=(v,k=2)=>Number(v).toLocaleString('cs-CZ',{minimumFractionDigits:k,maximumFractionDigits:k});
+const sci=x=>x==null||!Number.isFinite(x)?'–':x===0?'0':x>0.01?f(x,3):x.toExponential(2).replace('.',',').replace('e-','e−');
+const q=a=>+a.slice(1),circle=a=>a[0]=='C';
+const labels={Relief:'Reliéf · dvě přímky se společnou rolí',B11:'B11 · 11 dvojic poloh',P3:'P3 · čtverec 3 × 3',P4:'P4 · obdélník 4 × 2',P8:'P8 · obdélník 8 × 2',C4:'C4 · pět kruhů a dvě polohy',C8:'C8 · pět kruhů po osmi',Mix:'Mix · čtyři kruhy po 4 a jeden po 8',Rotor:'Rotor · osm dvojic a jeden kruh'};
+const notes={Relief:'Prvních sedm poloh nese sedm značek. Dvě poslední souřadnice společně rozhodují o čase i osmé značce.',B11:'Každý bod má jen dvě krajní polohy. Tři poslední určují okamžik v cyklu.',P3:'Poslední dvojice poloh obchází obvod čtverce. Střed se nepoužívá. Přeskočit z jednoho konce přímky na druhý nejde.',P4:'Čas obchází obdélník o stranách čtyři a dvě polohy.',P8:'Čas obchází šestnáct poloh. Stejná odpověď se vrátí už po osmi krocích.',C4:'Každý z prvních čtyř kruhů ovládá dvě místa. Začátek čtení určuje poslední kruh společně s jednou přímkou.',C8:'V každém kruhu je osm poloh. První čtyři kruhy opakují tentýž význam po půlotáčce.',Mix:'První čtyři kruhy mají po čtyřech polohách. Každý spravuje dvě místa. Poslední kruh má osm poloh a otáčí se s časem.',Rotor:'Osm dvojic poloh drží rozvrh. Kruh určuje, kde je právě teď.'};
+for (const k of keys) $('design').add(new Option(labels[k],k));
+$('design').value='Mix';
+let gcell=0,pos=0,coords=[],chosen='Mix',recent=-1;
+function seq(p){return [0,1,3,2][p%4]}
+function readAgenda(){
+ let d=D[chosen],w=0;
+ for(let j=0;j<d.marks;j++) w|=d.marks!==4?coords[j]<<j:seq(coords[j])<<(2*j);
+ if(chosen==="Relief")w|=DB.relief[gcell][1]<<7;
+ return ((w>>(pos%8))|(w<<(8-pos%8)))&255;
+}
+function setup(w){
+ pos=0;recent=-1;chosen=$('design').value;const d=D[chosen];
+ if(chosen==='Relief'){
+   gcell=DB.relief.findIndex(([p,b])=>p===0 && b===(w>>7));
+   coords=Array.from({length:7},(_,i)=>(w>>i)&1).concat([gcell>>4,gcell%16]);return;
+ }
+ coords=Array.from({length:d.marks},(_,i)=>d.marks===8?(w>>i)&1:[0,1,3,2].indexOf((w>>(2*i))&3)).concat(d.tour[0]);
+}
+function step(i){
+ let d=D[chosen],w=readAgenda();recent=-1;
+ if(chosen==='Relief'){
+   if(i===8&&(w===0||w===255)) return;
+   if(i<8&&(pos+i)%8!==7){recent=(pos+i)%8;coords[recent]^=1;return}
+   let next=DB.relief[gcell][i===8?3:2];recent=next%16===gcell%16?7:8;
+   gcell=next;pos=DB.relief[next][0];coords[7]=next>>4;coords[8]=next%16;return;
+ }
+ if(i===8){
+  if(w!==0&&w!==255){
+   pos=(pos+1)%d.tour.length;
+   d.tour[pos].forEach((value,k)=>{let j=k+d.marks;if(value!==coords[j])recent=j;coords[j]=value});
+  }
+ }else{
+  let j=(i+pos)%8;
+  if(d.marks===8){recent=j;coords[j]^=1}
+  else {let h=j>>1,n=q(d.axes[h]);recent=h;coords[h]=(coords[h]+n+((coords[h]&1)===(j&1)?1:-1))%n}
+ }
+}
+function drawAtom(a,j){
+ const n=q(a),k=coords[j],phase=j>=D[chosen].marks;
+ const C=circle(a),color=recent===j?'#ffbf6f':'#a0e9ce',g='#638890';
+ let svg=C?'<circle cx="50" cy="50" r="36" fill="none" stroke="'+g+'" stroke-width="2.5"/>':'<path d="M50 14 V86" stroke="'+g+'" stroke-width="2.5"/>';
+ let points=Array.from({length:n},(_,i)=>[C?50+36*Math.sin(2*pi*i/n):50,C?50-36*Math.cos(2*pi*i/n):86-72*i/(n-1)]);
+ if(C)svg+='<path d="M50 50 L'+points[k].join(' ')+'" stroke="'+color+'" stroke-width="3"/>';
+ for(let z=0;z<n;z++){
+  let [x,y]=points[z],r=z===k?(n===16?4.8:n>=8&&!C?6.6:9.5):(n===16?1.8:n>=8&&!C?2.8:4.7);
+  svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(z===k?color:g)+'"/>';
+ }
+ return '<div class="atom'+(phase?' phase':'')+(recent===j?' active':'')+'"><small>'+(phase?(chosen==='Relief'?'plocha':'čas'):D[chosen].marks!==4?'#'+j:(2*j)+' / '+(2*j+1))+'</small><svg aria-hidden="true" viewBox="0 0 100 100">'+svg+'</svg><div class="mono">'+a+' · '+k+'</div></div>';
+}
+function show(msg){
+ let x=readAgenda(),d=D[chosen];
+ [...$('agenda').children].forEach((el,j)=>{
+   const b=(x>>j)&1;
+   el.innerHTML=(j?'+'+j:'Teď')+'<b>'+(b?'●':'○')+'</b>';
+   el.setAttribute('aria-pressed',String(!!b));
+   el.setAttribute('aria-label',(j?'Za '+j+' kroků':'Teď')+(b?', obsazeno':', volno'));
+ });
+ $('atoms').innerHTML=d.axes.map(drawAtom).join('');
+ $('lamp').textContent=x&1?'Obsazeno':'Volno';$('lamp').className='led'+(x&1?' on':'');
+ $('desc').textContent=notes[chosen];
+ $('gridBtn').hidden=chosen==='Relief';$('reliefPanel').hidden=chosen!=='Relief';
+ if(chosen==='Relief'){
+  const [p,mark,e,t]=DB.relief[gcell];
+  $('mesh').innerHTML=DB.relief.map(([h,b],i)=>'<div class="'+(b?'filled ':'')+(i===gcell?'pin':i===e?'eighth':i===t?'tomorrow':'')+'">'+h+'</div>').join('');
+  $('meshText').textContent='Poloha ['+(gcell>>4)+', '+gcell%16+']. Čteme od '+p+'. Osmá značka je '+(mark?'obsazená.':'volná.');
+ }
+ $('caption').textContent=msg|| (recent===-1?'Prázdný i zcela plný rozvrh smí zůstat stát.':'Jeden krok. Pohnul se prvek číslo '+(recent+1)+'.');
+}
+for(let j=0;j<8;j++){let el=document.createElement('button');el.onclick=()=>{step(j);show()};$('agenda').append(el)}
+$('tick').onclick=()=>{step(8);show()};
+$('empty').onclick=()=>{setup(0);show('Všechna místa jsou volná.')};
+$('pattern').onclick=()=>{setup(85);show('Teď zkus posunout čas.')};
+$('gridBtn').onclick=()=>{$('design').value='Relief';$('design').onchange()};
+$('moveMark').onclick=()=>{step((7-pos)%8);show()};
+$('moveTime').onclick=()=>{step(8);show()};
+$('design').onchange=()=>{setup(readAgenda());show('Stejný rozvrh v novém uspořádání.');render()};
+function slider(id,label,lo,hi,st,value,unit='',box='sliders'){
+ let el=document.createElement('div');el.className='slider';
+ el.innerHTML='<div class="label"><label for="'+id+'">'+label+'</label><output id="'+id+'out" for="'+id+'"></output></div><input id="'+id+'" min="'+lo+'" max="'+hi+'" step="'+st+'" value="'+value+'" type="range"/>';
+ $(box).append(el);
+ $(id).oninput=render;$(id).format=()=>{ $(id+'out').value=f(+$(id).value,st<1?2:0)+unit };
+}
+slider('eta','Šum detektoru η',.3,1.4,.01,.8);
+slider('angle','Odchylka směru',0,12,.1,0,'°');
+slider('lam','Cena dalších bariér λ',0,1,.01,0);
+slider('drift','Odchylka délky impulzu ±',0,25,1,0,' %');
+slider('rotor','Reference na jeden kruh',0,10000,100,1000,'','prices');
+slider('saving','Sleva z celého účtu B11',0,40,1,0,' %','prices');
+slider('sampling','Měření jedné osy',0,15000,100,5000,'','prices');
+slider('comp','Jedno prahové rozhodnutí',0,8000,100,2000,'','prices');
+slider('fan','Změna na zatíženém výstupu',0,2000,50,500,'','prices');
+$('mode').onchange=render;
+// Gaussian survivor via the convergent erf series near 0 and the continued
+// fraction for the Mills ratio in the tails. All terms in the series are positive.
+function Q(x){
+ if(x<0)return 1-Q(-x);
+ if(x>38)return 0;
+ let g=Math.exp(-.5*x*x)*.3989422804014327;
+ if(x<2.5){let term=x,v=term;for(let j=3;j<=61;j+=2){term*=x*x/j;v+=term}return .5-g*v}
+ let r=0;for(let j=50;j>=1;j--)r=j/(x+r);return g/(x+r)
+}
+function equilibrium(b){
+ let nodes=[],W=0;
+ DB.nodes.forEach((v,i)=>{let a=DB.weights[i]*Math.exp(-b*Math.sin(pi*v)**2);for(let u of [-v,v]){nodes.push([u,a]);W+=a}});
+ return nodes.map(([u,a])=>[u,a/W])
+}
+function prob(list){return -Math.expm1(list.reduce((s,p)=>s+Math.log1p(-Math.max(0,Math.min(p,1))),0))}
+function estimate(k,options){
+ const {eta,angle,lam,drift,mode,rotor,saving,sampling,comp,fan}=options;
+ const d=D[k],ax=d.axes,m=ax.length,rings=ax.filter(circle).length,eq=[...new Set(ax)];
+ const edges=a=>circle(a)?q(a):q(a)-1;
+ let bonds=ax.reduce((s,a)=>s+edges(a),0),b=550/(m+lam*(bonds-m)),spots=equilibrium(b);
+ let escape=Math.max(...d.panel.map(line=>-Math.expm1(-line.reduce((u,n,i)=>u+n*pi*b*1e9/d.drive[ax[i]]*Math.exp(-b),0))));
+ function err(noise){
+  const t=Math.sqrt(520/d.W)/noise;
+  let p={};
+  for(let a of eq){
+   let end=0,mid=0;
+   if(circle(a)){
+    const th=pi/q(a),med=t/Math.sin(th);
+    for(let [u,w] of spots){
+     const z=2*th*u+pi*angle/180;
+     let r=Q(med*Math.sin(th+z)),v=Q(med*Math.sin(th-z));
+     end+=w*(a==='C4'?r+v-r*v:Math.min(1,r+v))
+    }
+    mid=end
+   }else{
+    for(let [u,w] of spots){end+=w*Q(t*(1-2*Math.max(u,0)));mid+=2*w*Q(t*(1-2*u))}
+   }
+   p[a]=[end,mid];
+  }
+  return Math.max(...d.panel.map(line=>prob(line.map((n,j)=>p[ax[j]][n-1]))))
+ }
+ function pulse(mult){
+  let worst=0;
+  for(let [a,two] of d.motion){
+   for(let delta of (drift===0?[0]:[-drift,drift])){
+    let s=Math.sqrt(d.drive[a]*mult/(2*(1+delta))),loss=0;
+    for(let [u,w] of spots)loss+=w*(Q((.5+u+delta)*s)+(two?Q((.5-u-delta)*s):0));
+    worst=Math.max(worst,loss)
+   }
+  }
+  return worst;
+ }
+ function solve(fun,min){
+  if(fun(min)<=limit)return min;
+  let l=min,h=1;
+  while(fun(h)>limit&&h<128)h*=2;
+  if(fun(h)>limit)return Infinity;
+  for(let j=0;j<27;j++){let c=(l+h)*.5;if(fun(c)<=limit)h=c;else l=c}
+  return h
+ }
+ let r=1,w=1;
+ if(mode!=='fixed'&&escape<=limit){
+   r=solve(v=>err(eta/Math.sqrt(v)),1e-4);
+   if(mode==='integer')r=Math.ceil(r);
+   w=solve(pulse,1)
+ }
+ let finite=isFinite(r)&&isFinite(w);
+ let obs=finite?err(eta/Math.sqrt(r)):err(eta),act=finite?pulse(w):pulse(1);
+ const good=finite&&Math.max(obs,act,escape)<=limit*1.0000001;
+ const P=DB.price;
+ let a=0;
+ for(let [t,inner,y] of d.motion)a+=y*(P.drive+(d.drive[t]*w+2*b*(1+lam*(edges(t)-1)))/P.efficiency);
+ let columns=[520*r,2*r*(m+rings)*sampling,2*d.senses*comp,2*m*(P.direction+P.latch),P.fabric*d.lc+fan*d.loaded,a,rotor*rings,bonds*P.edge_reserve,P.common];
+ let total=columns.reduce((v,p)=>v+p,0);
+ const credit=k==='B11'?total*saving/100:0;
+ columns.push(-credit);total-=credit;
+ return {k,escape,obs,act,good,r,w,total,columns,b}
+}
+function options(){let out={mode:$('mode').value};for(let el of document.querySelectorAll('#noise input[type=range]')){out[el.id]=+el.value;el.format()}out.drift/=100;return out}
+function render(){
+ let opt=options(),arr=keys.map(k=>estimate(k,opt)),ref=arr[0],me=arr.find(x=>x.k===chosen);
+ let sorted=arr.filter(x=>x.good).sort((a,b)=>a.total-b.total);
+ let best=sorted[0],mx=Math.max(...sorted.map(x=>x.total),1);
+ let msg='Změň šum nebo způsob měření.';
+ if(best&&ref.good)msg=best.k==='B11'?'Reference má nejnižší modelovou cenu.':'O '+f(100*(1-best.total/ref.total),1)+' % levnější než B11 v tomto scénáři.';
+ if(best&&!ref.good)msg='B11 nesplňuje požadovanou spolehlivost.';
+ $('score').className=best?'score':'score bad';
+ $('score').innerHTML='<div class="small">Výsledek modelu</div><h3>'+(best?labels[best.k]:'Nikdo nesplnil podmínky')+'</h3>'+(best?'<div class="num">'+f(best.total/1000,1)+' tis. k<sub>B</sub>T</div>':'')+'<p>'+msg+'</p>';
+ $('bars').innerHTML=arr.map(x=>'<div class="bar '+(x.k===chosen?'sel':x.k==='B11'?'base':'')+'"><b>'+x.k+'</b><div class="track"><div class="fill" style="width:'+(x.good?100*x.total/mx:0)+'%"></div></div><strong>'+(x.good?f(x.total/1000,1):'–')+'</strong></div>').join('');
+ $('budget').innerHTML='<b>'+chosen+'</b> má '+D[chosen].axes.length+' pohyblivých prvků. O poloze rozhoduje '+D[chosen].senses+' prahů. Na jednu bariéru připadá '+f(me.b,1)+' k<sub>B</sub>T.';
+ const risk=v=>'<td class="'+(v>limit?'fail':'pass')+'">'+sci(v)+'</td>';
+ $('risk').innerHTML=arr.map(x=>'<tr class="'+(x.k===chosen?'sel':'')+'"><td>'+x.k+'</td>'+risk(x.escape)+risk(x.obs)+risk(x.act)+'<td>'+(isFinite(x.r)?f(x.r,2):'>128')+'</td><td class="hide">'+(isFinite(x.w)?f(x.w,2):'>128')+'</td></tr>').join('');
+ $('breakTitle').textContent='Rozpad ceny pro '+chosen+' a B11';
+ const cols=['Signál','Měření os','Porovnání','Volba směru a zachycení','Rozhodovací logika','Buzení a obnova bariér','Úhlové reference','Rezerva na bariéry','Společné řízení','Sleva B11'];
+ $('breakdown').innerHTML='<table><thead><tr><th>Položka v kBT</th><th>'+chosen+'</th><th>B11</th></tr></thead><tbody>'+cols.map((c,i)=>'<tr><td>'+c+'</td><td>'+f(me.columns[i],0)+'</td><td>'+f(ref.columns[i],0)+'</td></tr>').join('')+'</tbody></table><p class="note space">Při nesplnění podmínek jde pouze o rozklad neúspěšného pokusu. Při ztrátě polohy v klidu nemá smysl prodlužovat čtení. Laboratoř hledá prodloužení nejvýše 128×. Zaokrouhlení může změnit poslední číslici.</p><p class="note">V modelu platíme dvakrát za čtení, za 700 + 300 kBT na řízený směr, 50 za osazený logický prvek, 2 500 za spuštění pohybu, 10 za průchod mezi sousedy a 20 000 za společnou režii. Účinnost pohonu je 25 %. Vnější provozní příkon v klidu je v ukázce nulový pro všechny. Trvalá spotřeba, chlazení nebo kalibrace skutečné desky mohou pořadí změnit.</p>';
+}
+function preset(v){
+ let a={eta:.8,lam:0,angle:0,drift:0,rotor:1000,saving:0,sampling:5000,comp:2000,fan:500,mode:'fixed',...v};
+ for(const [k,val] of Object.entries(a))$(k).value=val;
+ render()
+}
+$('base').onclick=()=>preset({});$('offset').onclick=()=>preset({angle:4});
+$('saddle').onclick=()=>preset({lam:1});$('flex').onclick=()=>preset({mode:'continuous',eta:1});
+$('ember').innerHTML=DB.ember.map(r=>'<tr><td>'+r.q+'</td><td>'+r.errors+' / '+r.n+'</td><td>'+f(100*r.worst,2)+' %</td><td>'+r.hit_groups+' / '+r.groups+'</td></tr>').join('');
+setup(3);show('Dvě sousední schůzky. Zkus posunout čas.');render();
+const fieldInputs={};
+function fieldSlider(box,id,title,lo,hi,step,value,precision,unit,update){
+ slider(id,title,lo,hi,step,value,unit,box);
+ $(id).format=()=>{$(id+'out').value=f(+$(id).value,precision)+unit};
+ $(id).oninput=update;
+ fieldInputs[id]=box;
+}
+fieldSlider('waveControls','fieldH','Velikost příměsi',0,135,1,100,0,' %',drawField);
+fieldSlider('waveControls','fieldE','Šum detektoru η',.6,1.05,.001,.8,3,'',drawField);
+fieldSlider('waveControls','fieldA','Pootočení snímače',0,6,.05,0,2,'°',drawField);
+fieldSlider('waveControls','fieldT','Změna doby pohonu',-6,6,.1,0,1,' %',drawField);
+fieldSlider('wavePriceBox','fieldFee','Příplatek za druhý zdroj',0,21000,1,8737,0,' kBT',drawFee);
+fieldSlider('materialSlider','fieldK','Dovolený sklon i křivost κ',.89,1.34,.00001,1,5,' ×',drawMaterial);
+const fieldX=.8481691282;
+function fieldCalc(percent,eta,angle,delay){
+ const x=fieldX,h=44/119*percent/100,a=Math.min(44+h,50*x+9*h,50*Math.sqrt(x)-3*h);
+ const t=delay/100,mu=1+t,W=800*x/1.12,sd=Math.sqrt(2*mu/W);
+ const offset=pi*angle/180,scale=Math.sqrt(520*x/11)/eta;
+ let nodes=[],z=0;
+ DB.nodes.forEach((v,i)=>{
+  let w=DB.weights[i]*Math.exp(-a*Math.sin(pi*v)**2+h*Math.sin(3*pi*v)**2);
+  nodes.push([-v,w],[v,w]);z+=2*w;
+ });
+ const hold=5*(1+800e-9*x/4)/(800e-9*x*(z*z*Math.exp(a-h)/4-.125));
+ // Stable evaluation of exp(2cd/s^2)Q((c+d)/s) via the Mills ratio.
+ function hit(c,d){
+  const u=(c-d)/sd,v=(c+d)/sd;
+  if(v<2.5)return Q(u)+Math.exp(2*c*d/(sd*sd))*Q(v);
+  let r=0;for(let j=50;j>=1;j--)r=j/(v+r);
+  return Q(u)+Math.exp(-u*u/2)*.3989422804014327/(v+r);
+ }
+ let read=0,extra=0,cap=0;
+ for(const [u,w] of nodes){
+  for(const n of [4,8]){
+   let theta=pi/n,v=2*theta*u+offset,r=scale/theta;
+   read+=w*(n===4?4:1)*(Q(r*Math.sin(theta-v))+Q(r*Math.sin(theta+v)));
+  }
+  extra+=w*(Q((u+mu-.5)/sd)+hit(1.5-u,mu)+hit(.5+u,-mu));
+  for (const [v,b] of nodes){
+   let q=.5-u-v;
+   cap+=w*b*(Q((q-t)/sd)+Q((q+t)/sd));
+  }
+ }
+ read/=z;
+ let pulse=cap/(z*z)+extra/z+2**-40;
+ return {a,h,beta:a-h,hold,read,pulse,event:2*read+hold+pulse,
+         slope:(a+3*h)/(50*Math.sqrt(x)),curvature:(a-9*h)/(50*x)};
+}
+function fieldPath(a,h){
+ return Array.from({length:121},(_,i)=>{
+  let v=pi*i/120;
+  let y=165-134*(a*Math.sin(v)-3*h*Math.sin(3*v))/(50*Math.sqrt(fieldX));
+  return (i===0?'M':'L')+(22+336*i/120).toFixed(2)+','+y.toFixed(2)
+ }).join(' ');
+}
+function drawField(){
+ for(let id in fieldInputs)if(fieldInputs[id]==='waveControls')$(id).format();
+ const params=['fieldH','fieldE','fieldA','fieldT'].map(id=>+$(id).value);
+ const [p,e,b,t]=params,x=fieldCalc(...params),ok=x.event<=limit;
+ const cert=DB.wave.cert,raw=DB.wave.fail;
+ let clue='',bad=false;
+ if(p===100 && t===0 && b===0 && e<=.8){
+  let high=e<=.7?DB.wave.quiet:cert;
+  clue='Pro tuto oblast je ověřena horní mez '+sci(high)+' na celý příkaz. Číslo nahoře ukazuje jemnější numerický odhad.'
+ }else if(p===0){bad=true;clue='Pro samotné držení na této rozteči vychází dolní mez '+sci(DB.wave.sine)+'. Změna snímače sama nepomůže.'}
+ else if(p===100&&t===4){bad=true;clue='Při zpoždění o 4 % vychází dolní mez chybného zachycení '+sci(raw.delay_04)+'.'}
+ else if(p===100&&b===5&&e===.7){bad=true;clue='Stačí jediná strana osmičetného kruhu. Dolní mez chyby je '+sci(raw.angle_5_at_07)+'.'}
+ else if(p===100&&e===1&&b===0){bad=true;clue='Jediná strana jednoho čtyřpolohového kruhu má chybu alespoň '+sci(raw.eta_1)+'.'}
+ else clue='Toto nastavení počítá prohlížeč numericky. Ověřené krajní body vyzkoušíš tlačítky nahoře.';
+ $('waveResult').className='score'+(ok?'':' bad');
+ $('waveResult').innerHTML='<div class="small">Pět kruhů · celý příkaz</div><h3>'+(bad?'Prokázané překročení':ok?'Součet se vejde pod mez':'Součet přesahuje mez')+'</h3><div class="num">'+sci(x.event)+'</div><p class="note">Cíl je nejvýš 1 × 10⁻⁹. Číslo je součet odhadů rizik.</p>';
+ $('waveRisks').innerHTML=[['Dva odečty',2*x.read],['Sekunda v klidu',x.hold],['Přesun a návrat',x.pulse]].map(([name,y])=>'<div class="riskRow"><span>'+name+'</span><b class="mono">'+sci(y)+'</b><div class="track"><div class="fill" style="width:'+Math.min(100,(y/limit)*100)+'%;background:'+(y>limit?'#b34025':'#248174')+'"></div></div></div>').join('');
+ $('waveEvidence').innerText=clue;
+ $('wellGraph').innerHTML='<svg viewBox="0 0 380 205" role="img" aria-label="Velikost síly od dna k sedlu. Přerušovaná křivka je samotný sinus."><g fill="#e1f4ef" font-size="13"><text x="21" y="19">Mez síly</text><text x="358" y="19" text-anchor="end">'+f(100*x.slope,2)+' %</text><text x="22" y="188">Dno</text><text x="358" text-anchor="end" y="188">Sedlo</text></g><path stroke="#fdd296" stroke-dasharray="4 4" d="M22,31 H358"/><path stroke="#56747a" d="M22,165 H358"/><path fill="none" stroke="#90eed1" stroke-width="4" d="'+fieldPath(x.a,x.h)+'"/><path fill="none" stroke="#ffd293" stroke-width="2" stroke-dasharray="5 5" d="'+fieldPath(50*fieldX,0)+'"/></svg>';
+ $('wellCaption').innerHTML='<p>Přerušovaně je čistý sinus. Plocha pod křivkou určuje výšku bariéry.</p><div class="row"><b>'+f(x.beta,3)+' kBT</b><span>Tuhost '+f(x.curvature*100,2)+' %</span></div>';
+}
+function setField(p,e,b,t){['fieldH','fieldE','fieldA','fieldT'].forEach((id,i)=>{$(id).value=[p,e,b,t][i]});drawField()}
+$('wSine').onclick=()=>setField(0,.8,0,0);
+$('wBase').onclick=()=>setField(100,.8,0,0);
+$('wLate').onclick=()=>setField(100,.7,0,4);
+$('wTilt').onclick=()=>setField(100,.7,5,0);
+$('wLoud').onclick=()=>setField(100,1,0,0);
+function drawFee(){
+ $('fieldFee').format();
+ let fee=+$('fieldFee').value,c=DB.wave.budget;
+ let rows=[['Šest prvků',c.cases[1].full_signal_cost],['Pět kruhů',c.Mix_core+fee],['B11',c.cases[0].full_signal_cost]];
+ rows.sort((a,b)=>a[1]-b[1]);
+ $('wBill').innerHTML='<div class="small">Nejnižší ze tří účtů</div><h3>'+rows[0][0]+'</h3><p>O '+f(rows[1][1]-rows[0][1],1)+' kBT pod druhým návrhem.</p>';
+ $('wPrices').innerHTML=rows.map(([name,y])=>'<div class="row"><b>'+name+'</b><span class="mono">'+f(y,1)+' kBT</span></div>').join('');
+ $('wFloor').innerText=fee<c.Mix_beats_compact6_below?'Pětice zde poráží zkrácenou šestici. Všechny položky za vytvoření příměsi musí vejít do příplatku.':fee>c.Mix_cannot_beat_compact6_above?'Ani jiné rozteče všech pěti kruhů při stejném řízení už cenu nesníží pod šestici.':'Dnešní pětice prohrává. Výhodnější rozteče zatím nemáme vyloučené.';
+}
+for(let [id,v] of [['wCheap',6000],['wShared',8737],['wSplit',18737]])$(id).onclick=()=>{$('fieldFee').value=v;drawFee()};
+function materialMin(k){
+ const a=Math.round(100000*k);
+ return [a<125109?'11':a<=133488?'10':'9–10',a<100413?'6':'5',
+         a<106830?'11':a<=111605?'10':'9–10',a<89764?'6':'5'];
+}
+function drawMaterial(){
+ $('fieldK').format();
+ const [a,b,c,d]=materialMin(+$('fieldK').value);
+ $('mGrid').innerHTML='<table><thead><tr><th>Tvar jamky</th><th>Pouze přímky</th><th>I kruhy</th></tr></thead><tbody><tr><td>Sinus</td><td>'+a+'</td><td>'+b+'</td></tr><tr class="sel"><td>Volný tvar</td><td>'+c+'</td><td>'+d+'</td></tr></tbody></table>';
+}
+for(let [id,v] of [['kWeak',.89],['kOriginal',1],['kFive',1.00413],['kTen',1.06830],['kStrong',1.25109]])$(id).onclick=()=>{$('fieldK').value=v;drawMaterial()};
+drawField();drawFee();drawMaterial();
+
+const raceData=DB.duel, racers=Object.keys(raceData.cases[0]);
+const raceColors=['#24599b','#00695b','#b04b13','#824c8c'];
+const raceInputs={};
+function raceField(id,title,lower,upper,step,base,digits,unit=''){
+ const e=document.createElement('div');e.className='slider';
+ e.innerHTML='<div class="label"><label for="'+id+'">'+title+'</label><output id="'+id+'out" for="'+id+'"></output></div><input id="'+id+'" min="'+lower+'" max="'+upper+'" step="'+step+'" value="'+base+'" type="range"/>';
+ $('raceControl').append(e);raceInputs[id]=[digits,unit];$(id).oninput=raceRender
+}
+raceField('raceEta','Šum detektoru η',.8,1.1,.001,1,3);
+raceField('raceAngle','Chyba natočení',0,18,.1,0,1,'°');
+raceField('raceCost','Cena úhlové reference',0,4000,50,1000,0,' kBT');
+raceData.lam.forEach((v,i)=>$('raceLam').add(new Option(i===4?'⅓ · stejné připnutí pro C4 a B11':f(v,2),i)));
+$('raceLam').value='4';
+function raceReadout(d,b,angle){
+ const eq=equilibrium(b),offset=pi*angle/180;
+ const points=eq.map(([u,w])=>{
+  let z=pi*u/2+offset;
+  return [1-2*Math.max(u,0),Math.cos(pi*u+offset),Math.cos(z)-Math.sin(z),Math.cos(z)+Math.sin(z),w]
+ });
+ return eta=>{
+  let x=Math.sqrt(520/11)/eta,a=0,c=0;
+  for(let [lin,arc,p,m,w] of points){
+    if(d==='C4'){
+     let l=Q(x*p),r=Q(x*m);
+     c+=w*(l+r-l*r);
+     a+=w*Q(x*lin);
+    }else a+=w*Q(x*(d==='B11'?lin:arc))
+  }
+  return d==='C4'?-Math.expm1(Math.log1p(-a)+5*Math.log1p(-c)):-Math.expm1(11*Math.log1p(-a));
+ }
+}
+function raceResult(i,eta,angle,ref,tune){
+ return racers.map((key,j)=>{
+   const p=raceData.cases[i][key],readout=raceReadout(key,p.b,angle);
+   let exposure=1;
+   if(tune&&p.saddle<=limit&&readout(.01)<limit){
+     let a=.01,b=2;for(let t=0;t<42;t++){let mid=(a+b)/2;if(readout(mid)<=limit)a=mid;else b=mid}
+     exposure=(eta/a)**2;
+   }
+   const read=readout(eta/Math.sqrt(exposure)),ok=Math.max(p.move,p.saddle,read)<=limit*1.000001;
+   return {key,j,p,read,exposure,ok,readout,total:p.fixed+ref*p.angles+110520*exposure};
+ })
+}
+function plotRace(arr,eta){
+ const x=s=>48+340*(s-.8)/.3,y=p=>18+160*(1-(Math.log10(Math.max(p,1e-18))+18)/14);
+ let svg='<svg role="img" aria-label="Riziko odečtu v závislosti na šumu, svislá osa logaritmická" viewBox="0 0 405 250"><defs><clipPath id="scope"><rect x="48" y="18" width="340" height="160"/></clipPath></defs><rect x="'+x(.995)+'" y="18" width="'+(x(1.007)-x(.995))+'" height="160" fill="#d7f0dc"/>';
+ for(let v of [-4,-6,-9,-12,-15,-18]){
+   const yy=y(10**v);
+   svg+='<text x="41" y="'+(yy+4)+'" text-anchor="end" fill="#48606a" font-size="12">1e'+v+'</text><path d="M48 '+yy+'h340" stroke="'+(v===-9?'#a02f1d':'#d6dedb')+'" '+(v===-9?'stroke-dasharray="5 3"':'')+'/>';
+ }
+ for(let s of [.8,.85,.9,.95,1,1.05,1.1])svg+='<text x="'+x(s)+'" y="198" fill="#48606a" font-size="12" text-anchor="middle">'+f(s,2)+'</text>';
+ svg+='<path d="M'+x(eta)+' 18v160" stroke="#1b3741"/><g clip-path="url(#scope)">';
+ for(let d of arr){
+   const path=Array.from({length:61},(_,i)=>{let t=.8+i/200;return (i?'L':'M')+x(t)+' '+y(d.readout(t))}).join(' ');
+   svg+='<path fill="none" stroke="'+raceColors[d.j]+'" d="'+path+'" stroke-width="2.7" '+(d.j===3?'stroke-dasharray="4 5"':'')+'/><circle cx="'+x(eta)+'" cy="'+y(d.readout(eta))+'" r="3.5" fill="'+raceColors[d.j]+'"/>';
+ }
+ svg+='</g>';
+ arr.forEach((d,i)=>svg+='<g transform="translate('+(25+i*95)+',226)"><path d="M0 0h19" stroke="'+raceColors[i]+'" stroke-width="3" '+(i===3?'stroke-dasharray="4 3"':'')+'/><text x="23" y="4" font-size="12" fill="'+raceColors[i]+'">'+d.key+'</text></g>');
+ $('racePlot').innerHTML=svg+'</svg>';
+}
+function raceRender(){
+ for(let [k,[dec,unit]] of Object.entries(raceInputs))$(k+'out').value=f(+$(k).value,dec)+unit;
+ const eta=+$('raceEta').value,angle=+$('raceAngle').value,tune=$('raceTuned').checked;
+ const data=raceResult(+$('raceLam').value,eta,angle,+$('raceCost').value,tune);
+ const ranked=data.filter(d=>d.ok).sort((a,b)=>a.total-b.total),winner=ranked[0];
+ $('raceScore').className=winner?'score':'score bad';
+ let explanation=ranked.length>1?'O '+f(100*(1-winner.total/ranked[1].total),2)+' % méně než '+ranked[1].key+'.':winner?'Jako jediný splnil všechny tři limity.':'Zkus snížit šum nebo prodloužit měření.';
+ if(tune&&winner)explanation+=' Doba odečtu je '+f(winner.exposure,3)+'× základní doba.';
+ $('raceScore').innerHTML='<div class="small">Nejnižší cena ze čtyř</div><h3>'+(winner?winner.key:'Nikdo neprošel')+'</h3><p>'+explanation+'</p>';
+ function cell(x){return '<td class="'+(x>limit*1.000001?'fail':'pass')+'">'+sci(x)+'</td>'}
+ $('raceRows').innerHTML=data.map(d=>'<tr class="'+(d===winner?'sel':'')+'"><td>'+d.key+'</td><td>'+d.p.logic+'</td>'+cell(d.p.saddle)+cell(d.read)+cell(d.p.move)+'<td>'+(d.ok?f(d.total/1000,1):'–')+'</td></tr>').join('');
+ const floor=raceData.floor[Math.round(eta*1000)-800];
+ $('raceFloor').textContent='Při η = '+f(eta,3)+' je dolní mez chyby jednoho pevného odečtu B11 přibližně '+sci(floor)+'. Platí i po úpravě tvaru symetrických důlků a přerozdělení amplitud na přímkách s lineárním odečtem a omezenou tuhostí. Pro měření průmětu na oblouku se důkaz nepoužije.';
+ const valid=eta>=.995&&eta<=1.007&&angle===0&&data[1].p.b===50&&!tune;
+ $('raceCert').textContent=(valid?'Teď jsi uvnitř prokázaného pásma. ':'Prokázané pásmo platí pro pevný odečet, přesné natočení a výšku 50 kBT. ')+
+ 'Od η = 0,995 do 1,007 stačí C4 právě šest prvků. Pět je vyloučeno. Stejné přesnosti nedosáhne žádný počet samostatných přímek s pravidelnými roztečemi, stejnými symetrickými jamkami na dané ose a přímým odečtem při této tuhosti. Posuzujeme celý rozvrh.';
+ plotRace(data,eta);
+}
+function racePreset(angle,tune,i,eta=1){
+ $('raceEta').value=eta;$('raceAngle').value=angle;$('raceCost').value=1000;$('raceLam').value=i;$('raceTuned').checked=tune;raceRender()
+}
+$('raceQuiet').onclick=()=>racePreset(0,false,4,.8);
+$('raceBase').onclick=()=>racePreset(0,false,4);$('raceBad').onclick=()=>racePreset(1.1,false,4);
+$('raceShort').onclick=()=>racePreset(0,true,0);
+$('raceLam').onchange=raceRender;$('raceTuned').onchange=raceRender;raceRender();
+
+const localKeys=Object.keys(DB.local);
+let wheel=0,paint=5;
+const localSliders={};
+function field(id,label,min,max,step,value,unit='',box='localControl'){
+ const el=document.createElement('div');el.className='slider';
+ el.innerHTML='<div class="label"><label for="'+id+'">'+label+'</label><output id="'+id+'out" for="'+id+'"></output></div><input id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'" type="range"/>';
+ $(box).append(el);
+ localSliders[id]=[unit,step<1?(step<.1?2:1):0];
+ $(id).oninput=localRender
+}
+field('offsetDial','Za kolik kroků',0,7,1,3,'','dialInput');
+field('idle','Vedlejší přijímač vůči aktivnímu',0,100,1,100,' %');
+field('noiseLocal','Šum detektoru η',.5,1.1,.01,.8);
+field('trans','Prostupnost rozvaděče',60,100,1,100,' %');
+field('gap','Neaktivní okraj výseče po každé straně',0,6,.1,0,'°');
+field('drag','Tření rozvaděče vůči ukazateli',1,5,.1,1,'×');
+function drawDial(){
+ const j=+$('offsetDial').value, k=(j+wheel)%8;
+ const xy=(x,r)=>[160+r*Math.sin(2*pi*x/8),160-r*Math.cos(2*pi*x/8)];
+ const path=(x,r)=>xy(x,r).join(' ');
+ let g='<circle cx="160" cy="160" r="132" stroke="#719697" fill="none" stroke-width="1"/>';
+ for(let a=0;a<8;a++){
+  let [x,y]=xy(a,112),[fx,fy]=xy(a,88);
+  let fill=k===a?'#ffcd85':a===wheel?'#99e3d2':'#30515a',txt=a===k||a===wheel?'#102e36':'#eafff8';
+  g+='<path d="M'+path(a-.48,136)+' A136 136 0 0 1 '+path(a+.48,136)+' L'+path(a+.48,76)+' A76 76 0 0 0 '+path(a-.48,76)+'Z" fill="'+fill+'"/>';
+  g+='<text x="'+x+'" y="'+(y+6)+'" fill="'+txt+'" font-size="18" font-weight="700" text-anchor="middle">'+a+'</text>';
+  g+='<circle cx="'+fx+'" cy="'+fy+'" r="4" fill="'+((paint&(1<<a))?txt:'none')+'" stroke="'+txt+'" stroke-width="1.5"/>';
+ }
+ g+='<path d="M160 160 L'+path(wheel,72)+'" stroke="#99e3d2" stroke-width="9" stroke-linecap="round"/>';
+ g+='<path d="M160 160 L'+path(k,74)+'" stroke="#ffcd85" stroke-width="4" stroke-linecap="round"/>';
+ g+='<circle cx="160" cy="160" r="26" fill="#102e36" stroke="#ffcd85" stroke-width="2"/><text x="160" y="167" fill="#ffcd85" font-size="19" text-anchor="middle">+'+j+'</text>';
+ $('dial').innerHTML='<svg viewBox="0 0 320 320">'+g+'</svg>';
+ $('direction').textContent='Přítomnost '+wheel+'  /  vstup +'+j+'  /  výseč '+k;
+ $('spot').textContent='Teď '+((paint>>wheel)&1?'obsazeno':'volno')+'. Ve vybrané výseči '+((paint>>k)&1?'obsazeno.':'volno.');
+}
+function contact(k,opts){
+ const {noise,idle,trans,gap,drag}=opts,v=DB.local[k];
+ if(!v.peer)return {key:k,ok:v.cost!==null&&noise<=v.cutoff,total:v.cost};
+ const d=D[v.peer],x=Math.sqrt(520/d.W)/noise,b=550/d.axes.length;
+ let mark=0,sector=0,th=pi/8,margin=th-pi*gap/180,r=x*Math.sqrt(trans/100)/Math.sin(th);
+ for(let [u,w] of equilibrium(b)){
+  let z=2*th*u;
+  sector+=w*Math.min(1,Q(r*Math.sin(margin-z))+Q(r*Math.sin(margin+z)));
+  if(k==='Sektor')mark+=w*Q(x*(1-2*Math.max(u,0)));
+  else {
+   const a=Q(x*(Math.cos(2*z)-Math.sin(2*z))),c=Q(x*(Math.cos(2*z)+Math.sin(2*z)));
+   mark+=w*(a+c-a*c);
+  }
+ }
+ const obs=prob([sector,mark]);
+ const total=v.cost+v.extra_idle*idle/100+v.drag*(drag-1);
+ return {key:k,ok:obs<=limit,total,obs};
+}
+function localRender(){
+ for(let [id,[unit,dec]] of Object.entries(localSliders))$(id+'out').value=f(+$(id).value,dec)+unit;
+ drawDial();
+ let opt={noise:+$('noiseLocal').value};
+ for(let k of ['idle','trans','gap','drag'])opt[k]=+$(k).value;
+ let list=localKeys.map(k=>contact(k,opt));
+ let ranked=list.filter(x=>x.ok).sort((a,b)=>a.total-b.total);
+ let best=ranked[0],std=ranked.find(x=>!DB.local[x.key].peer),mx=Math.max(...ranked.map(x=>x.total),1);
+ let ref=list[0],info='B11 nesplňuje limit.';
+ if(best&&ref.ok)info=best.key==='B11'?'B11 má nejnižší účet.':'O '+f(100*(1-best.total/ref.total),2)+' % méně než B11 při stejném způsobu čtení.';
+ $('localScore').className=best?'score':'score bad';
+ $('localScore').innerHTML='<div class="small">Výběrové čtení</div><h3>'+(best?best.key:'Žádný návrh neprošel')+'</h3>'+(best?'<p>'+info+'</p>':'');
+ const hit=list.find(x=>x.key==='Sektor4'),v=DB.local.Sektor4;
+ const cut=std?100*(std.total-(v.cost+v.drag*(opt.drag-1)))/v.extra_idle:0;
+ $('contactMessage').innerHTML='Riziko zásahu a odečtu u Sektoru4 je <b class="'+(hit.ok?'pass':'fail')+'">'+sci(hit.obs)+'</b>. '+(!hit.ok?'Zlevnění přijímačů samo nestačí.':!std?'Elektronický výběr neprošel.':cut<=0?'Ani nulový odběr nečinných přijímačů na vítězství nestačí.':cut>100?'Vůči elektronickému výběru vede i při plné ceně všech přijímačů.':'Proti nejlepšímu elektronickému výběru ('+std.key+') má výhodu pod <b>'+f(cut,2)+' %</b> na vedlejší přijímač.');
+ $('localBars').innerHTML=list.map(x=>'<div class="bar '+(x===best?'sel':x===ref?'base':'')+'"><b>'+x.key+'</b><div class="track"><div class="fill" style="width:'+(x.ok?100*x.total/mx:0)+'%"></div></div><strong>'+(x.ok?f(x.total/1000,1):'–')+'</strong></div>').join('');
+ $('localTable').innerHTML='<table><thead><tr><th>Tvar</th><th>Prahy</th><th>LUT4</th><th>Riziko odečtu<br>nebo mez η</th></tr></thead><tbody>'+list.map(z=>{
+    const v=DB.local[z.key];
+    return '<tr><td>'+z.key+'</td><td>'+v.installed+'</td><td>'+v.lut+'</td><td>'+(v.peer?'p ≤ '+sci(z.obs):'η ≤ '+f(v.cutoff,4))+'</td></tr>'
+ }).join('')+'</tbody></table><p class="note">Mez η platí jen pro odečet. Nezaručuje úspěšný pohyb ani uchování stavu.</p>';
+}
+$('dialTick').onclick=()=>{wheel=(wheel+1)%8;drawDial()};
+$('dialFlip').onclick=()=>{paint^=1<<((wheel+(+$('offsetDial').value))%8);drawDial()};
+function contactPreset(idle,trans,gap,drag){
+ for(let [k,v] of Object.entries({noiseLocal:.8,idle,trans,gap,drag}))$(k).value=v;
+ localRender()
+}
+$('allPads').onclick=()=>contactPreset(100,100,0,1);
+$('onePad').onclick=()=>contactPreset(0,100,0,1);
+$('brokenPad').onclick=()=>contactPreset(0,80,2,4);
+localRender();
+
+let testAgenda=3;
+function cornerWitness(x){
+ const shift=(t)=>((x>>t)|(x<<(8-t)))&255;
+ const side=(t,u)=>Array.from({length:8},(_,k)=>shift(t)^(1<<k)).concat(shift(u));
+ const a=side(7,6),b=side(1,2),common=new Set(a.filter(y=>b.includes(y)));
+ const live=shift(2)!==x;
+ return {a,b,common,live,forced:live&&!common.size}
+}
+function drawCorners(){
+ const {a,b,common,live,forced}=cornerWitness(testAgenda);
+ [...$('cornerSlots').children].forEach((el,k)=>{
+   const busy=!!(testAgenda&(1<<k));
+   el.setAttribute('aria-pressed',String(busy));
+   el.setAttribute('aria-label',(k?'Místo +'+k:'Přítomnost')+(busy?', obsazeno':', volno'));
+   el.textContent=busy?'●':'○'
+ });
+ const item=x=>'<div class="tinySlots'+(common.has(x)?' match':'')+'" aria-label="Rozvrh '+Array.from({length:8},(_,i)=>(x>>i)&1).join('')+'">'+Array.from({length:8},(_,i)=>'<i'+((x>>i)&1?' class="mark"':'')+'></i>').join('')+'</div>';
+ $('cornerOptions').innerHTML=[a,b].map((arr,j)=>'<div><b>'+(j?'Z pozdějšího':'Z dřívějšího')+'</b>'+arr.map(item).join('')+'</div>').join('');
+ $('cornerResult').className='score space'+(forced?'':' bad');
+ $('cornerResult').innerHTML='<b>'+(forced?'Žádný společný rozvrh':live?'Počet společných možností je '+common.size:'Krátká perioda')+'</b><p>'+(forced?'Zatáčka je vyloučena. Čas musí v tomto místě pokračovat po téže ose.':live?'Tento rozvrh sám zatáčku nevyloučí. Zkus dvě sousední schůzky.':'U tohoto rozvrhu nemusí čas využít oba směry. Zkus dvě sousední schůzky.')+'</p>';
+}
+for(let j=0;j<8;j++){
+ const b=document.createElement('button');b.onclick=()=>{testAgenda^=1<<j;drawCorners()};
+ $('cornerSlots').append(b)
+}
+$('cornerPair').onclick=()=>{testAgenda=3;drawCorners()};
+$('cornerOne').onclick=()=>{testAgenda=1;drawCorners()};
+$('cornerNow').onclick=()=>{testAgenda=readAgenda();drawCorners()};
+drawCorners();
+
+let helixIndex=0, focusPick='';
+const helixPath=DB.focus[1].BQ.g.split(' ').map(Number);
+function helixDraw(){
+ const pos=helixPath[helixIndex],rot=[0,1,3,2].indexOf(pos&3),up=pos>=4;
+ const nxt=helixPath[(helixIndex+1)%8];
+ const advance=(pos^nxt)!==4;
+ let svg='<svg role="img" aria-label="Čtyři polohy kruhu a dvě na přímce. Čas '+helixIndex+' z osmi." viewBox="0 0 360 218"><rect width="360" height="218" rx="11" fill="#102e36"/>';
+ svg+='<circle cx="103" cy="85" r="52" fill="none" stroke="#698c8c" stroke-width="2"/><path d="M253 33V137" stroke="#698c8c" stroke-width="2"/>';
+ for(let k=0;k<4;k++){
+   let x=103+52*Math.sin(k*pi/2),y=85-52*Math.cos(k*pi/2);
+   if(k===rot)svg+='<path d="M103 85L'+x+' '+y+'" stroke="#aee7bd" stroke-width="3"/>';
+   svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(k===rot?10:5)+'" fill="'+(k===rot?'#aee7bd':'#6d9094')+'"/>';
+ }
+ for(let k=0;k<2;k++)svg+='<circle cx="253" cy="'+(137-k*104)+'" r="'+(k==up?10:5)+'" fill="'+(k==up?'#ffc577':'#6d9094')+'"/>';
+ for(let i=0;i<8;i++){
+   let x=16+i*41.4;
+   svg+='<rect x="'+x+'" y="173" width="36" height="30" rx="5" fill="'+(i===helixIndex?'#fff':'#254a51')+'"/><text x="'+(x+18)+'" y="193" text-anchor="middle" fill="'+(i===helixIndex?'#163942':'#f3ffff')+'" font-size="14">'+i+'</text>';
+ }
+ $('helixClock').innerHTML=svg+'</svg>';
+ $('helixText').textContent='Čas '+helixIndex+'. Následuje '+(advance?'pootočení kruhu o čtvrt otáčky.':'přesun na druhý konec přímky.')+' Během celého oběhu máme čtyři pohyby každého prvku.';
+}
+$('helixNext').onclick=()=>{helixIndex=(helixIndex+1)%8;helixDraw()};
+$('helixReset').onclick=()=>{helixIndex=0;helixDraw()};
+helixDraw();
+const focusFields={};
+function focusedInput(id,title,lower,upper,step,base,digits,unit=''){
+ const e=document.createElement('div');e.className='slider';
+ e.innerHTML='<div class="label"><label for="'+id+'">'+title+'</label><output id="'+id+'out" for="'+id+'"></output></div><input id="'+id+'" min="'+lower+'" max="'+upper+'" step="'+step+'" value="'+base+'" type="range"/>';
+ $('focusControls').append(e);focusFields[id]=[digits,unit];$(id).oninput=focusRender;
+}
+focusedInput('focusEta','Šum detektoru η',.8,1.1,.001,1,3);
+focusedInput('focusDir','Cena jednoho směru',0,3200,10,1000,0,' kBT');
+focusedInput('focusRef','Cena úhlové reference',0,5000,10,1000,0,' kBT');
+focusedInput('focusHold','Chyba dočasného zachycení',0,60,1,0,0,' × 10⁻¹²');
+function focusData(idx,eta,dir,price,hold){
+ const cache={},result={},sn=Math.sqrt(520/11)/eta;
+ for(let [key,v] of Object.entries(DB.focus[idx])){
+   if(!cache[v.b]){
+     const e={B:0,Q:0,R:0,single:0};
+     for(let [u,w] of equilibrium(v.b)){
+       const z=pi*u/2;
+       const a=Q(sn*(Math.cos(z)-Math.sin(z))),b=Q(sn*(Math.cos(z)+Math.sin(z)));
+       e.B+=w*Q(sn*(1-2*Math.max(u,0)));e.Q+=w*(a+b-a*b);
+       e.R+=w*Q(sn*Math.cos(2*z));e.single+=w*a;
+     }
+     e.A=e.R;cache[v.b]=e;
+   }
+   const e=cache[v.b],a=key[0],t=key[1];
+   const phases=t==='Q'?[e.Q,e.B]:[e[t],e[t],e[t]];
+   if(a!=='R')phases.push(e[a]);
+   const pre=-Math.expm1(phases.reduce((v,p)=>v+Math.log1p(-p),0));
+   const last=a==='Q'?e.single:e[a];
+   const risk=pre+last+v.p+hold*1e-12*(3+v.a);
+   result[key]={v,key,price:v.rest+dir*v.a+price*v.ph,risk,ok:risk<=1e-9,pre,last};
+ }
+ return result;
+}
+function focusRender(){
+ for(let [k,[dec,unit]] of Object.entries(focusFields))$(k+'out').value=f(+$(k).value,dec)+unit;
+ const rows=focusData(+$('focusBar').value,+$('focusEta').value,+$('focusDir').value,+$('focusRef').value,+$('focusHold').value);
+ const rank=Object.values(rows).filter(x=>x.ok).sort((a,b)=>a.price-b.price);
+ const w=rank[0],d=rows[focusPick]||w||rows.BQ;
+ $('focusWinner').className=w?'score':'score bad';
+ $('focusWinner').innerHTML=w?'<div class="small">Nejnižší cena na příkaz</div><h3>'+w.key+' · '+f(w.price/1000,2)+' tis. k<sub>B</sub>T</h3><p>'+(rank.length>1?'O '+f(100*(1-w.price/rank[1].price),2)+' % méně než '+rank[1].key+'.':'Jediná sestava pod mezí.')+'</p>':'<b>Žádná sestava nesplnila přísnější společný limit.</b>';
+ const labels=['B','Q','A','R'];
+ let content='<div>↓ / →</div>'+labels.map(x=>'<div>'+x+'</div>').join('');
+ for(let i of labels){
+   content+='<div>'+i+'</div>';
+   for(let j of labels){
+    const t=rows[i+j];
+    content+='<button data-combo="'+t.key+'" class="'+(t===w?'primary':t.ok?'':'nope')+'" aria-label="'+t.key+' '+(t.ok?f(t.price/1000,2):'nesplní')+'" aria-pressed="'+(t===d)+'">'+(t.ok?f(t.price/1000,1):'–')+'</button>';
+   }
+ }
+ $('phaseMap').innerHTML=content;
+ $('focusDetail').innerHTML='<b>'+d.key+' · '+d.v.units+' prvků · '+d.v.lut+' LUT4 · '+d.v.a+' směrů</b><p>Horní mez chyby je '+sci(d.risk)+'. Před pohybem přispívá '+sci(d.pre)+', při konečném odečtu '+sci(d.last)+'. Zbytek připadá na držení, pohyb a dočasné zachycení. Z jedenácti instalovaných prahů prověříme v průměru '+f(d.v.steps,2)+' na příkaz.</p>';
+}
+$('phaseMap').onclick=e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ focusPick=b.dataset.combo;focusRender();
+ $('phaseMap').querySelector('[data-combo="'+focusPick+'"]').focus({preventScroll:true});
+};
+function focusPreset(dir,hold){
+ $('focusEta').value=1;$('focusDir').value=dir;$('focusRef').value=1000;
+ $('focusBar').value=1;$('focusHold').value=hold;focusPick='';focusRender()
+}
+$('focusBase').onclick=()=>focusPreset(1000,0);
+$('focusCheap').onclick=()=>focusPreset(300,0);
+$('focusCostly').onclick=()=>focusPreset(2000,0);
+$('focusLoss').onclick=()=>focusPreset(1000,30);
+$('focusBar').onchange=focusRender;focusRender();
+
+const demandPalette={BB:'#244773',BQ:'#006c61',QQ:'#8f4113',RQ:'#784581'};
+function demandRank(idx,mode,p){
+ const u=mode==='iid'?p*p:mode==='bursts'?p:Math.max(0,2*p-1);
+ let w=null,b=Infinity;
+ for(let [key,t,c,g,h] of DB.demand[idx].candidates){
+   const fee=c+g*p+h*u;
+   if(key==='BB')b=Math.min(b,fee);
+   if(!w||fee<w.fee)w={key,t,fee};
+ }
+ return {...w,b,gain:1-w.fee/b};
+}
+function demandRender(){
+ const idx=+$('demandLam').value,mode=$('demandPattern').value,p=+$('demandTime').value;
+ const v=demandRank(idx,mode,p),s=DB.demand[idx].ranges.filter(x=>x[0]===mode);
+ $('demandTimeOut').value=f(100*p,2)+' %';
+ const x=i=>23+354*i;
+ let svg='<svg role="img" aria-label="Nejlevnější konstrukce od samých úprav po samé kroky času" viewBox="0 0 400 126">';
+ for(let [_,a,b,key,t] of s){
+   svg+='<rect x="'+x(a)+'" y="37" width="'+(x(b)-x(a)+.2)+'" height="45" fill="'+demandPalette[key]+'"/>';
+   if(b-a>.1)svg+='<text x="'+x((a+b)/2)+'" y="66" text-anchor="middle" fill="#fff" font-weight="650" font-size="17">'+key+' · '+t+'</text>';
+ }
+ for(let z=0;z<=1;z+=.25)svg+='<text x="'+x(z)+'" y="105" text-anchor="middle" font-size="14" fill="#334955">'+(100*z)+'%</text>';
+ svg+='<path d="M'+(x(p)-7)+' 21 h14 l-7 11 z" fill="#102e36"/><line x1="'+x(p)+'" y1="34" x2="'+x(p)+'" y2="84" stroke="#fff" stroke-dasharray="3,3" opacity=".8"/>';
+ $('demandPlot').innerHTML=svg+'</svg>';
+ $('demandResult').innerHTML='<div class="small">'+v.key+' · oběh '+v.t+'</div><h3>'+f(v.fee/1000,2)+' tis. k<sub>B</sub>T</h3><p>'+(v.key==='BB'?'Přímá binární sestava má nejnižší cenu.':'O '+f(v.gain*100,2)+' % levnější než BB se stejnou zátěží.')+'</p>';
+ const statements=s.slice(1).map(([_,lo,hi,key,t],j)=>'Při '+f(100*lo,2)+' % '+(key===s[j][3]?'se změní jen oběh na číslo '+t:'přejde prvenství na '+key)+'.');
+ $('demandRanges').textContent=(statements.join(' ')||'BB zůstává nejlevnější pro všechny podíly času.')+' Číslo za písmeny určuje pořadí osmi poloh času. Pro každý režim vybíráme ze všech dvanácti oběhů a původního zapojení.';
+}
+function demandSet(p){
+ $('demandTime').value=p;$('demandLam').value='1';$('demandPattern').value='iid';demandRender()
+}
+$('demandTime').oninput=demandRender;$('demandLam').onchange=demandRender;
+$('demandPattern').onchange=demandRender;
+$('demandBase').onclick=()=>demandSet(1/9);$('demandSwap').onclick=()=>demandSet(.38);
+$('demandOften').onclick=()=>demandSet(.90);demandSet(1/9);
+
+let starSite=3;
+function nextJunction(x,j){
+ return j===9?((x*2)&255)+(x>>7):j===8?(x>>1)+128*(x&1):x^(1<<j);
+}
+function starNeighbors(x){
+ const pairs=new Map();
+ for(let j=0;j<10;j++){
+   let z=nextJunction(x,j);
+   if(x===z) continue;
+   if(pairs.has(z))pairs.get(z).push(j);
+   else pairs.set(z,[j]);
+ }
+ return [...pairs];
+}
+function starDraw(){
+ const list=starNeighbors(starSite);
+ const slots=(x,y,n,pitch,lit,tone)=>{
+   let s='';
+   for(let j=0;j<8;j++)s+='<circle cx="'+(x+(j-3.5)*pitch)+'" cy="'+y+'" r="'+(.34*pitch)+'" fill="'+((n>>j)&1?lit:tone)+'"/>';
+   return s;
+ };
+ let svg='<svg role="img" aria-label="Jamka a jejích '+list.length+' sousedů" viewBox="0 0 390 343"><rect width="390" height="343" fill="#102e36" rx="12"/>';
+ const nx=195,ny=171;
+ for(let [i,[z,choices]] of list.entries()){
+   const j=choices[0],theta=(i+1)*2*pi/list.length;
+   let x=nx+153*Math.sin(theta),y=ny-136*Math.cos(theta);
+   const color=j<8?'#aee7bd':j===8?'#ffc577':'#b9d6d5';
+   const label=j<8?(j===0?'Teď':'+'+j):j===8?(choices.length===1?'Čas':'Čas ↔'):'Dříve';
+   svg+='<line x1="'+nx+'" y1="'+ny+'" x2="'+x+'" y2="'+y+'" stroke="'+color+'" stroke-width="1.5" '+(j===9?'stroke-dasharray="4,4"':'')+'/>';
+   svg+='<rect x="'+(x-33)+'" y="'+(y-22)+'" width="66" height="44" rx="8" fill="#20434a" stroke="'+color+'"/>';
+   svg+='<text x="'+x+'" y="'+(y-2)+'" font-size="15" font-weight="650" fill="'+color+'" text-anchor="middle">'+label+'</text>';
+   svg+=slots(x,y+10,z,7,color,'#517077');
+ }
+ svg+='<rect x="139" y="139" width="112" height="64" rx="10" fill="#f3fbf9"/><text x="195" y="165" font-size="16" text-anchor="middle" fill="#143f49" font-weight="650">'+(starSite&1?'Obsazeno':'Volno')+'</text>';
+ $('starMap').innerHTML=svg+slots(195,184,starSite,11,'#006c61','#c5d7d4')+'</svg>';
+ $('starResult').textContent=list.length+' sousedů. '+(list.length===8?'Časový krok zůstane ve stejné jamce.':list.length===9?'Předchozí a následující rozvrh jsou shodné. Pro čas stačí jediná cesta.':'Čas potřebuje dvě oddělené cesty. Osm dalších slouží úpravám.');
+}
+for(let j=0;j<8;j++){
+ let b=document.createElement('button');b.textContent=j?'+'+j:'Teď';
+ b.setAttribute('aria-label','Změnit místo '+j);b.onclick=()=>{starSite=nextJunction(starSite,j);starDraw()};
+ $('starEdit').append(b);
+}
+$('starTick').onclick=()=>{starSite=nextJunction(starSite,8);starDraw()};
+for(const [id,x] of [['starEmpty',0],['starPair',3],['starAlt',85]]){
+ $(id).onclick=()=>{starSite=x;starDraw()};
+}
+function starCalc(a,lambda){
+ const beta=Math.min(50,550/(1+1276*lambda)),t=a*a*8e-7;
+ let I=1,u=1;
+ for(let j=1;j<=75;j++){u*=(beta/(4*j))**2;I+=u}
+ const mean=t*I*I/4;
+ const lo=Math.max(0,1-mean,(1-t/4)/(mean+1));
+ const hi=Math.min(1,(1+t/4)/(mean-t/8));
+ return {beta,lo,hi};
+}
+function starReport(){
+ const t=+$('starLambda').value,idx=+$('starLength').value;
+ const lambda=t<=100?t/10000:t<=200?.01+(t-100)*.0009:.1+(t-200)*.009;
+ $('starDisplay').value=f(100*lambda,4)+' %';
+ const {beta,lo,hi}=starCalc(idx?pi/2:1,lambda),ok=hi<=limit;
+ const msg=ok?'Držení vyhoví':lo>limit?'Držení selže':'Meze nestačí k rozhodnutí';
+ function risk(z){return z>.01?f(100*z,6)+' %':sci(z)}
+ $('starBill').className=ok?'score space':'score bad space';
+ $('starBill').innerHTML='<div class="small">Výška bariéry '+f(beta,3)+' k<sub>B</sub>T</div><h3>'+msg+'</h3><p>Riziko dosažení sedla je '+(ok?'nejvýše '+risk(hi):'nejméně '+risk(lo))+'. Pro limit 10⁻⁹ vychází mezní cena dalšího průchodu přibližně '+f(100*DB.star.limits[idx].lam_sufficient,5)+' % ceny prvního.</p>';
+}
+for(const [id,t] of [['starZero',0],['starTight',95],['starFail',100],['starThird',200+(1/3-.1)/.009]]){
+ $(id).onclick=()=>{$('starLambda').value=t;starReport()};
+}
+$('starLambda').oninput=starReport;$('starLength').onchange=starReport;
+starDraw();$('starThird').click();
+
+</script></body></html>

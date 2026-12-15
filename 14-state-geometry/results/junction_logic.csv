@@ -1,0 +1,5 @@
+design,copies,lut4,carry,raw_patterns,dag_nodes,actuators,async_ns_19,async_ns_41,async_ns_73,packed,pins
+TubeFirst,1,183,0,2097152,,143,8.837,9.633,10.476,185,168
+TubeMiddle,14,183,0,2097152,,144,9.255,10.389,8.9,185,168
+TubeLast,1,183,0,2097152,,143,10.082,9.007,9.964,185,168
+TubeGrant,1,36,0,281474976710656,2139,0,9.735,11.606,11.419,38,51

@@ -1,0 +1,2 @@
+design,lut4,carry,raw_patterns,checks_valid,sensors,actuators,avg_comb,avg_loaded,tick_comb,tick_loaded,async_ns_19,async_ns_41,async_ns_73,packed
+Ring11,31,2,32768,32768,11,11,5.7601876,18.6893205,8.5673828,25.1865234,9.353,8.404,8.665,33

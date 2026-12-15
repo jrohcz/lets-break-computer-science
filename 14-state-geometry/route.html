@@ -1,0 +1,32 @@
+<section id="routing">
+<div class="caps">05 / Jde to i bez zjištění polohy?</div>
+<h2>Ať samotný úhel nasměruje dotaz</h2>
+<p>Proč číst osm míst, když potřebujeme jediné? Zkus vyslat signál vstupem označeným „za tři kroky“. Natočená soustava jej přivede k jednomu z osmi pevných přijímačů. Řízení vůbec nemusí dostat číslo natočení. Za tuto službu platíme pohybem, osmi přijímači a nepřesností zásahu.</p>
+<div class="panel card">
+<div>
+<div id="dialBox">
+<div id="dial" aria-hidden="true"></div>
+<p class="tag" id="direction"></p>
+<p id="spot" aria-live="polite"></p>
+</div>
+<div id="dialInput"></div>
+<div class="action space"><button id="dialTick" class="primary">Čas +1</button><button id="dialFlip">Přepnout vybrané místo</button></div>
+<p class="note space">Pevná čísla označují přijímače. Tečka znamená obsazené místo. Tyrkysová ukazuje „teď“, oranžová míří na zvolené místo. Zkus změnit čas bez přepisování schůzek.</p>
+</div>
+<div>
+<h3>Kolik berou nečinné přijímače?</h3>
+<p class="note space">Samostatné srovnání s pevným odečtem, λ = 0 a výchozími cenami. Každý soupeř smí číst jen potřebná místa. Čas postupuje i při úplně volném nebo plném rozvrhu.</p>
+<div id="localControl"></div>
+<div class="presets"><button id="allPads">Všechny aktivní</button><button id="onePad">Jen zasažený</button><button id="brokenPad">Zhoršit přenos</button></div>
+</div>
+</div>
+<div class="panel card">
+<div><div class="score" id="localScore" aria-live="polite"></div><p class="space" id="contactMessage"></p><p class="note space">Energie je v tisících k<sub>B</sub>T na příkaz. Červená hodnota označuje překročené riziko. Pomlčka vyřazený návrh. Vystředění a bezchybná elektronika jsou předpoklady.</p></div>
+<div><div id="localBars"></div><p class="note">Sektor má osm samostatných značek. Sektor4 je sdružuje po dvojicích na čtyřech kruzích. Oba mají jeden osmiúhlový rozvaděč. Rotor a Mix používají stejnou geometrii s elektronickým výběrem.</p></div>
+</div>
+<details class="card"><summary>Proč může fyzický výběr prohrát</summary>
+<p>V klidu může mít každý přijímač vlastní odběr. Při dotazu účtujeme jeden aktivní přijímač a sedm vedlejších podle posuvníku. Když všechny stojí stejně, zaplatíme osm měření a osm rozhodnutí. Úhlová ztráta na obou stranách výseče zmenší citlivou plochu. Prostupnost snižuje sílu signálu a větší tření zvyšuje práci pohonu.</p>
+<p>Údaj o riziku zahrnuje výběr i rozpoznání jedné značky. Při úpravě čteme cíl před pohybem a přítomnost po něm. U kruhového časového kroku stačí přímý dopředný impulz a následné čtení. Doba dvou navazujících měření ani cena zakázkové výroby rozvaděče nejsou změřené. Všechny výsledky jsou podmíněné.</p>
+<div id="localTable" class="space"></div>
+</details>
+</section>

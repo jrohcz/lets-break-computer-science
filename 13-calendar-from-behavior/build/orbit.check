@@ -1,0 +1,1 @@
+{"design": "orbit", "cells": {"SB_DFFE": 7, "SB_LUT4": 1943, "SB_DFF": 1}, "bits": 8, "checked": 4096, "tick_Q": 0.9921875, "tick_logic": 429.0078125, "edit_Q": 4.01171875, "edit_logic": 693.53515625, "inputs_logic": 42.72569444444444, "uniform_total": 710.5451388888889}

@@ -1,0 +1,39 @@
+<section id="field">
+<div class="caps">02 / Tvar pole</div>
+<h2>Kolik změní příměs o velikosti 1/120?</h2>
+<p>Na pěti kruzích má každá jamka stejnou rozteč. Při výstupu ze dna musí částice překonat sílu pole. Čistý sinus narazí na mez tuhosti dřív, než využije všechnu dostupnou sílu. Zkus změnit tvar téže jamky.</p>
+<div class="presets"><button id="wSine">Čistý sinus</button><button class="primary" id="wBase">Přidat 1/120</button><button id="wLate">O 4 % delší pulz</button><button id="wTilt">Pootočit o 5°</button><button id="wLoud">Přidat šum</button></div>
+<div class="card panel">
+<div>
+<div id="waveControls"></div>
+<div id="wellDisplay"><div id="wellGraph"></div><div id="wellCaption"></div></div>
+<p class="note space">Příměs má třetinovou prostorovou periodu. Při 100 % má amplitudu 1/120 základní složky. Výšku omezujeme na 44 k<sub>B</sub>T a automaticky hlídáme sílu i tuhost. Snímač se pootočí jako celek, vzájemná fáze obou polí je pevná.</p>
+</div>
+<div>
+<div class="score" id="waveResult" aria-live="polite"></div>
+<div id="waveRisks"></div>
+<div class="note" id="waveEvidence"></div>
+<details><summary>Co přesně počítá graf</summary>
+<p class="note">Čtyři čtyřpolohové a jeden osmipolohový kruh, stejná rozteč 0,921 referenční vzdálenosti. Připnutí platí za absolutní velikosti obou složek. Sčítáme dvě čtení celé polohy, první dotyk sedla za sekundu a pohyb včetně návratu do jamky. Odchylka trvání je vůči 1,12 ns při stálé síle. Okno na návrat ke dnu je zvlášť. Orientační výpočet používá numerickou integraci, takže se může lišit od kontrolovaných jednostranných mezí.</p>
+<p class="note">Sčítání může některé chyby započíst víckrát. Překročení horního součtu samo nedokazuje selhání. Fyzikální model předpokládá ustálení, přesně vedenou dráhu a správné elektronické povely. Platnost pro skutečný čip zatím ověřená není.</p>
+</details>
+</div>
+</div>
+<div class="card panel">
+<div><h3>Kolik smí stát druhý zdroj?</h3>
+<p class="note space">Samostatné porovnání při šumu 0,8, příměsi 1/120, bez pootočení a zpoždění. Šestici a přímé referenci jsme zkrátili krok. Všem účtujeme stejné okno 260 za každý odečet.</p>
+<div id="wavePriceBox"></div>
+<div class="presets"><button id="wCheap">Levný zdroj</button><button id="wShared">Společný povel</button><button id="wSplit">Vlastní povely</button></div>
+</div>
+<div><div id="wBill" class="score" aria-live="polite"></div><div id="wPrices"></div>
+<p class="note" id="wFloor"></p></div>
+</div>
+<div class="card">
+<h3>Kdy se změní nejmenší počet prvků?</h3>
+<p class="note space">Společný násobek κ omezuje sklon i křivost potenciálu. Na jedničce má materiál meze původní přímé dvojice. Zde držíme šum 0,70 a samostatný cíl 10⁻⁹ pro každý mechanismus. Délka pohonu může být kratší než 1,12 ns při stejné maximální síle.</p>
+<div id="materialSlider"></div>
+<div class="presets"><button id="kWeak">Slabší pole</button><button id="kOriginal">Původní meze</button><button id="kFive">+ 0,413 %</button><button id="kTen">+ 6,83 %</button><button id="kStrong">+ 25,109 %</button></div>
+<div id="mGrid" class="space" aria-live="polite"></div>
+<p class="note space">U volného tvaru smí mít každá dráha jiný souměrný profil. Jeden řádek čteš vždy samostatně. Rozpětí označuje otevřenou otázku pod uvedenými mezemi. Přesná čísla v tomto panelu vycházejí z dolních mezí a přímo ověřených příkladů.</p>
+</div>
+</section>

@@ -1,0 +1,29 @@
+<section id="particle">
+<div class="caps">09 / Větvení</div>
+<h2>Stačila by jediná částice?</h2>
+<p>Dovolme zrnku na rozcestí zvolit jednu z mnoha cest. Každý důlek teď znamená celý rozvrh. Jedna cesta vede do důlku s novým rozvrhem. Můžeme tím zrušit i samotný ukazatel času.</p>
+<div class="card panel">
+<div>
+<h3>Prozkoumej sousední jamky</h3>
+<p class="space note">Osm teček ukazuje obsazenost od dneška doprava. Vyber úpravu nebo časový krok. Přerušovaná cesta vede z minulosti a nelze ji zvolit.</p>
+<div id="starMap"></div>
+<div class="action" id="starEdit"></div>
+<div class="presets"><button id="starTick" class="primary">Posunout čas →</button><button id="starEmpty">Prázdný</button><button id="starPair">Dvě schůzky</button><button id="starAlt">Střídavý</button></div>
+<p class="note space" id="starResult" aria-live="polite"></p>
+</div>
+<div>
+<h3>Cena za 1 277 průchodů</h3>
+<p class="space">Osm úprav ze všech 256 jamek dá 1 024 společných cest. Čas přidá 253 dalších. V jediné rovině by se musely mimo jamky křížit alespoň 713krát.</p>
+<div class="slider"><div class="label"><label for="starLambda">Cena další bariéry λ</label><output id="starDisplay" for="starLambda"></output></div><input id="starLambda" type="range" min="0" max="300" step="any" value="200"></div>
+<div class="label"><label for="starLength">Délka průchodu</label>
+<select id="starLength"><option value="0">a₀</option><option value="1">π/2 × a₀</option></select></div>
+<div class="presets"><button id="starZero">Společný zdroj</button><button id="starTight">0,95 %</button><button id="starFail">1 %</button><button id="starThird">Třetina</button></div>
+<div class="score space" id="starBill" aria-live="polite"></div>
+<p class="note space">Tady sledujeme jen první dosažení sedla během sekundy. Každá větev je stejně dlouhá se stejnou sinusovou bariérou. Rozpočet je 550 k<sub>B</sub>T a maximální výška 50 k<sub>B</sub>T. Drobná změna ceny průchodu rozhoduje o udržení polohy.</p>
+</div>
+</div>
+<details><summary>Kam se poděla složitost výpočtu?</summary>
+<p>Do tvaru krajiny a výběru cesty. I kdybychom v prostoru měřili tři souřadnice přesného středu jamky s gaussovským šumem η = 1, do našeho okna se s chybou nejvýše 10⁻⁹ vejde nanejvýš 110 rozlišitelných poloh. Potřebujeme 256.</p>
+<p>Proto jsme každému místu zkusili dát vlastní čidlo. Tato konkrétní možnost má 256 prahů a 2 302 směrových výstupů. Řízení po syntéze zabralo v součtu 2 964 LUT4 v sedmnácti samostatných blocích. Za měření, řízení a výběr utratí v našem ceníku přes 6,28 milionu k<sub>B</sub>T ještě před pohybem. Jiné fyzikální vazby mohou obsluhu zlevnit. Počet potřebných sousedství zůstává.</p>
+</details>
+</section>

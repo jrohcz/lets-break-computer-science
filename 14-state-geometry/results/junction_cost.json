@@ -1,0 +1,21 @@
+{
+  "lut4": 2964,
+  "packed": 2998,
+  "actuators": 2302,
+  "sense": 256,
+  "tiles": 17,
+  "legal_cases": 4096,
+  "guard_inputs": 256,
+  "raw_per_tile": 2097152,
+  "hub_patterns": 281474976710656,
+  "loaded": 428.3177083333337,
+  "avg_comb": 40.402199074074076,
+  "charges_before_motion": {
+    "sensors": 3584520.0,
+    "outputs": 2302000.0,
+    "support": 32770.0,
+    "logic": 364058.85416666686
+  },
+  "subtotal_kBT": 6283348.854166667,
+  "subtotal_J": 2.6025297936469063e-14
+}

@@ -1,0 +1,39 @@
+{
+  "adjacent_shift": 56,
+  "amplitude": 22.80350850198276,
+  "clock_passages": 253,
+  "degrees": {
+    "8": 2,
+    "9": 2,
+    "10": 252
+  },
+  "directed": 2302,
+  "edit_passages": 1024,
+  "eta": 1.0,
+  "excess": 713,
+  "genus": 179,
+  "limits": [
+    {
+      "beta_necessary": 40.99385529113393,
+      "beta_sufficient": 40.99385570229251,
+      "lam_necessary": 0.009730912940151033,
+      "lam_sufficient": 0.009730912834691987,
+      "length": 1.0
+    },
+    {
+      "beta_necessary": 40.067536755165825,
+      "beta_sufficient": 40.067537768756125,
+      "lam_necessary": 0.009973999508046682,
+      "lam_sufficient": 0.009973999235908698,
+      "length": 1.5707963267948966
+    }
+  ],
+  "max_centers_3D": 110,
+  "minima": 256,
+  "minimum_dimension": 4,
+  "minimum_window_3D": 514.7522855149795,
+  "passages": 1277,
+  "required_half_distance": 5.9978070150076865,
+  "spot_read_upper": 5.245153913401565e-28,
+  "triangles": 112
+}

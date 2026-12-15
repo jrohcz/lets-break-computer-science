@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kolik bitů stojí čas? · Laboratoř 13</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#142f32;font-family:system-ui,sans-serif;line-height:1.55}
+main,header>div{max-width:980px;margin:auto;padding:0 24px}header{background:#102e32;color:#fff;padding:22px 0 34px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #446064;padding-bottom:16px;gap:14px}
+.tag,small,.count,.bit,.caps,td:not(:first-child),.led{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.tag,.caps{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-weight:bold}
+.tag{color:#91ead3}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,5.3vw,3.8rem);letter-spacing:-.05em;line-height:1.13;margin:28px 0 14px}h2{font-size:clamp(1.48rem,3vw,2.1rem);letter-spacing:-.04em;line-height:1.22;margin:6px 0 12px}
+h3{font-size:1.08rem}p{max-width:76ch}header p{color:#daeeea;font-size:1.1rem}
+section{margin:34px 0}.caps{color:#176059}.box{background:#fff;border:1px solid #d5dcd7;padding:22px;border-radius:16px;margin:17px 0}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+button,select{cursor:pointer;color:inherit;background:#f6f7f4;padding:10px 15px;border:1px solid #bdcbc6;border-radius:8px;font:inherit;font-weight:600}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b63a00;outline-offset:3px}button:hover{border-color:#0a665a}
+.primary{color:white;background:#09695e;border-color:#09695e}.led{border-radius:8px;background:#d9f4e9;color:#10584a;font-size:.88rem;padding:6px 10px}.led.busy{background:#ffe5cb;color:#883200}
+#slots{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:18px 0}#slots button{padding:10px 0;display:grid;gap:5px;font-size:.83rem}#slots b{font-size:1.6rem;line-height:1.1}
+#slots button[aria-pressed=true]{background:#163d42;color:white}#slots button:first-child{box-shadow:0 0 0 2px #0f9f88}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.note,small,footer{font-size:.9rem;color:#486563}small{font-size:.79rem}
+.row{display:grid;grid-template-columns:195px 1fr 54px;gap:13px;border-top:1px solid #dfe5e1;padding:13px 0;align-items:center}
+.row strong{display:block}.bit{display:grid;place-items:center;flex:1;max-width:36px;border-radius:5px;background:#eff2ed;aspect-ratio:1/1.12;font-size:1rem}
+.bit.one{background:#c9e8e1}.bit.changed{background:#ffbc74;color:#412507;font-weight:800;border-bottom:3px solid #be5007}
+.bits{display:flex;gap:4px}.bits .phase{margin-right:9px}.count{text-align:right;font-size:1.1rem}
+.banner{background:#e2eee8;color:#184943;padding:12px 15px;border-radius:8px;margin:6px 0 12px}
+details{margin:8px 0 16px}summary{cursor:pointer;font-weight:600;color:#116156}
+.proof{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:center}
+#dots{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+#dots span{border-radius:5px;background:#147867;aspect-ratio:1;display:grid;place-items:center;color:#fff;font:600 .76rem ui-monospace,monospace}
+#dots .b{background:#355f91}#dots .c{background:#814a91}#dots .excess{background:#ffbc74;color:#412507;border:2px dashed #aa4f02}
+.key{display:grid;gap:9px;margin:12px 0}.key b{display:inline-block;width:38px;text-align:center;border-radius:5px;color:white;background:#147867;margin-right:6px}.key div:nth-child(2) b{background:#355f91}.key div:nth-child(3) b{background:#814a91}
+select{max-width:100%;font-size:.9rem;margin:10px 0}#example{font-family:monospace;font-size:1rem}
+table{width:100%;border-collapse:collapse;font-size:.93rem;text-align:right}th{font-size:.84rem;vertical-align:bottom;color:#486563}
+td,th{padding:10px 7px;border-bottom:1px solid #dfe5e1}td:first-child,th:first-child{text-align:left}tbody tr:last-child{background:#dff3ea}
+footer{padding:22px 0 48px;border-top:1px solid #ccd7d3} .space{margin-top:14px}
+@media(max-width:670px){main,header>div{padding:0 14px}.top .tag{font-size:.68rem}.box{padding:14px}.row{grid-template-columns:1fr 40px;gap:6px}.row strong{display:inline}.row small{margin-left:7px}.bits{grid-row:2;grid-column:1/3}.count{grid-column:2;grid-row:1}.bit{max-width:32px}.proof{grid-template-columns:1fr}.actions button{font-size:.85rem;padding:10px}#slots{gap:4px}#slots button{font-size:.72rem}td,th{padding:8px 3px;font-size:.75rem}td:first-child{max-width:85px}.tab{padding:8px}#dots{max-width:360px}.led{font-size:.75rem}}
+</style></head>
+<body><header><div>
+<div class="top"><span class="tag">Let’s break computer science</span><span class="tag">Pokus 13 / 2026</span></div>
+<h1>Kolik bitů stojí čas?</h1>
+<p>Osm políček kalendáře se vejde do osmi bitů. Když se při každém kroku smí změnit nejvýš jediný bit, potřebuješ jich přesně jedenáct.</p>
+</div></header>
+<main>
+<section>
+<div class="caps">01 / Zkus to</div><h2>Jeden kalendář, šest různých obvodů</h2>
+<p>Kliknutím na políčko změníš jeho obsazenost. Čas posuneš o jeden krok. Po osmém políčku se kalendář opakuje. Zařízení samo hlásí jen to, jestli je právě teď obsazeno. Celý rozvrh vidíš pro kontrolu.</p>
+<div class="box">
+<div class="flex"><h3>Rozvrh od této chvíle</h3><span id="led" aria-live="polite" class="led"></span></div>
+<div id="slots"></div>
+<div class="actions"><button id="tick" class="primary">Posunout čas →</button><button id="stripe">Na střídačku</button><button id="empty">Vyprázdnit</button></div>
+<div id="message" aria-live="polite" class="banner"></div>
+<div id="rows"></div>
+<details id="more"><summary>Ukázat další tři obvody</summary><div id="extra"></div></details>
+<p class="note">Oranžová a podtržení označují změněné bity v posledním kroku. Číslo vpravo udává jejich počet. U jedenáctibitových návrhů jsou vlevo oddělené tři bity ukazatele. Volby „Na střídačku“ a „Vyprázdnit“ nastaví nový začátek.</p>
+</div>
+<p>Zkus <b>Na střídačku</b> a potom <b>Posunout čas</b>. První obvod musí změnit všech osm bitů. Druhý a třetí mění jen jeden. Potom zkus pár úprav. Rozdíl mezi druhým a třetím návrhem se ukáže právě tam.</p>
+</section>
+<section>
+<div class="caps">02 / Důkaz</div><h2>Proč nestačí deset?</h2>
+<p>Začni se dvěma sousedními schůzkami právě teď a za jeden krok. K tomuto okamžiku jsme došli dvěma posuny času. Známe tedy i dvě skutečné předchozí podoby stroje. Nepotřebujeme tlačítko pro cestu zpět.</p>
+<div class="box proof">
+<div><h3>46 různých rozvrhů ve vzdálenosti dvou změn</h3>
+<div class="key">
+<div><b>28</b> Dvě různá políčka změníme teď.</div>
+<div><b>16</b> Jedno změníme o krok dřív nebo později.</div>
+<div><b>2</b> Použijeme rozvrh o dva kroky dřív nebo později.</div>
+</div>
+<p class="note">Všechny možnosti se liší od výchozího rozvrhu i od sebe. Každou dvojici rozliší nejvýš osm po sobě jdoucích pozorování.</p>
+</div>
+<div><div id="dots" aria-hidden="true"></div>
+<p class="space"><b>10 × 9 ÷ 2 = 45 dvojic bitů.</b> Na jednu možnost už nezbývá místo.</p>
+</div>
+</div>
+<details><summary>Prohlédnout všech 46 možností</summary>
+<label for="witness">Vyber možnost z důkazu</label><br><select id="witness"></select>
+<p id="example"></p>
+</details>
+<p>Každý krok na těchto cestách mění viditelný rozvrh, takže musí změnit právě jeden bit. Pokud by oba kroky změnily stejný bit, skončili bychom ve výchozím stavu. Zbývají jen dvojice různých bitů. Tím vyloučíme každý desetibitový návrh, i kdyby si stejný rozvrh dokázal zapamatovat mnoha způsoby.</p>
+<p class="space">Jedenáct stačí. Osm bitů drží rozvrh na místě. Tři bity ukazují, kde je právě teď. Postupně nabývají hodnot <b>000 → 001 → 011 → 010 → 110 → 111 → 101 → 100 → 000</b>. Vždy se liší v jediné číslici. Když je celý rozvrh stejný, ukazatel může stát.</p>
+</section>
+<section><div class="caps">03 / Účet za obvody</div><h2>Jeden překlopený bit může dát práci stovkám dalších prvků</h2>
+<p>První dva číselné sloupce uvádějí průměry změn paměťových bitů přes všechny rozvrhy. Poslední sloupec počítá změny na výstupech paměti i logiky při posunu času se stálým vstupem.</p>
+<div class="box tab"><table><thead><tr><th>Obvod</th><th>Posun</th><th>Úprava</th><th>Tabulky<br>LUT4</th><th>Celkem<br>při posunu</th></tr></thead><tbody id="results"></tbody></table></div>
+<p>U kódování podle cyklů dostal každý rozvrh značku. Značky sousedů v čase se liší nejvýš v jednom bitu. Určit správnou značku po libovolné úpravě je ale složité. Hledání zlepšilo úpravy, obvod zůstal velký.</p>
+<p class="note space">Jde o simulaci ustálených hodnot po syntéze pro iCE40 HX8K. Výsledky nezahrnují krátké zákmity, vedení, hodinovou síť ani různé kapacity. Počet změn neudává spotřebu v joulech. V důkazu počítáme jen vnitřní binární paměť v okamžicích mezi příkazy.</p></section>
+<footer>Samostatná česká laboratoř · 15. prosince 2026 · Funguje bez internetu. <span id="status"></span></footer>
+</main>
+<script>
+'use strict';
+const data={"orbit":[0,230,231,68,227,22,70,133,226,97,23,141,71,49,132,60,224,8,101,80,19,158,140,197,67,209,53,251,134,116,62,30,225,99,10,211,100,77,81,204,18,79,159,122,142,36,196,237,66,86,213,7,52,91,250,181,135,203,118,167,63,243,31,108,229,21,98,50,11,157,210,113,102,72,76,33,85,94,206,246,16,152,75,93,155,2,120,46,143,125,38,148,198,43,236,222,64,138,87,252,212,126,5,165,54,35,90,144,248,151,180,168,131,195,202,179,119,40,163,14,59,239,242,172,27,219,110,185,228,69,20,129,96,137,48,61,9,82,156,193,208,255,117,28,103,215,73,205,78,123,37,233,84,6,95,177,207,166,247,109,17,51,153,112,74,32,92,244,154,89,3,44,121,149,47,220,139,253,124,161,39,146,150,170,199,183,42,12,238,173,223,184,65,128,136,57,83,192,254,29,214,201,127,232,4,176,164,105,55,114,34,245,88,45,145,221,249,160,147,171,182,13,169,186,130,56,194,25,200,234,178,104,115,241,41,217,162,175,15,187,58,24,235,106,240,216,174,191,26,107,218,190,111,188,189,1],"tuned":[0,132,128,160,129,97,161,33,131,196,99,228,163,123,35,115,130,4,192,64,98,106,224,56,162,142,122,94,34,42,114,18,134,198,6,140,193,233,65,201,102,238,110,174,225,249,57,241,166,70,138,10,126,222,90,26,38,206,46,78,118,214,22,86,135,100,199,120,7,105,141,41,195,236,235,252,67,219,203,211,103,108,239,216,111,3,175,48,227,172,251,188,59,51,243,179,167,230,71,92,139,169,11,73,127,254,223,190,91,185,27,153,39,62,207,28,47,54,79,12,119,246,215,158,23,182,87,150,133,164,96,32,197,229,121,113,5,68,107,60,143,95,43,19,194,136,232,200,234,170,248,240,66,8,218,30,202,74,210,82,101,124,104,40,237,253,217,209,109,220,2,52,173,189,49,177,226,88,168,72,250,186,184,152,58,24,50,14,242,154,178,146,165,36,231,112,69,61,93,17,137,204,171,244,9,31,75,83,125,44,255,208,221,53,191,176,89,76,187,156,25,15,155,147,37,116,63,16,205,245,29,81,45,212,55,180,77,157,13,145,117,20,247,80,213,181,159,144,21,84,183,148,85,149,151,1],"certificate":{"center":3,"from_reset":["edit 2","edit 3","tick","tick"],"shell":[[[0,0,1],0],[[0,0,2],6],[[0,0,3],10],[[0,0,4],18],[[0,0,5],34],[[0,0,6],66],[[0,0,7],130],[[0,1,2],5],[[0,1,3],9],[[0,1,4],17],[[0,1,5],33],[[0,1,6],65],[[0,1,7],129],[[0,2,3],15],[[0,2,4],23],[[0,2,5],39],[[0,2,6],71],[[0,2,7],135],[[0,3,4],27],[[0,3,5],43],[[0,3,6],75],[[0,3,7],139],[[0,4,5],51],[[0,4,6],83],[[0,4,7],147],[[0,5,6],99],[[0,5,7],163],[[0,6,7],195],[[-1,0],7],[[-1,1],4],[[-1,2],2],[[-1,3],14],[[-1,4],22],[[-1,5],38],[[-1,6],70],[[-1,7],134],[[1,0],128],[[1,1],131],[[1,2],133],[[1,3],137],[[1,4],145],[[1,5],161],[[1,6],193],[[1,7],1],[[-2],12],[[2],192]],"centers":192,"phase_histogram":{"8":12,"10":360,"12":1428,"14":2064,"16":900,"18":264,"20":12},"optimal_phases":12,"phase":[0,1,3,2,6,7,5,4],"reachable":2048,"transitions":{"1":18416,"0":16}},"runs":[{"design":"shift","bits":"8","checked":"4096","tick_Q":"4.0","tick_logic":"4.0","edit_Q":"1.0","edit_logic":"1.0","inputs_logic":"3.9012345679012346","uniform_total":"6.567901234567901","lut4":"16","carry":"0","MHz_19":"626.57","MHz_41":"626.57","MHz_73":"626.57","LC":"18"},{"design":"binary","bits":"11","checked":"32768","tick_Q":"1.75","tick_logic":"8.625","edit_Q":"1.0","edit_logic":"1.5625","inputs_logic":"3.9753086419753085","uniform_total":"7.405864197530864","lut4":"21","carry":"3","MHz_19":"335.35","MHz_41":"335.35","MHz_73":"335.35","LC":"25"},{"design":"gray","bits":"11","checked":"32768","tick_Q":"1.0","tick_logic":"8.9375","edit_Q":"1.0","edit_logic":"1.75","inputs_logic":"3.9753086419753085","uniform_total":"7.523919753086419","lut4":"25","carry":"3","MHz_19":"242.13","MHz_41":"242.13","MHz_73":"242.13","LC":"29"},{"design":"orbit","bits":"8","checked":"4096","tick_Q":"0.9921875","tick_logic":"429.0078125","edit_Q":"4.01171875","edit_logic":"693.53515625","inputs_logic":"42.72569444444444","uniform_total":"710.5451388888889","lut4":"1943","carry":"0","MHz_19":"79.05","MHz_41":"78.14","MHz_73":"78.35","LC":"1945"},{"design":"tuned","bits":"8","checked":"4096","tick_Q":"0.9921875","tick_logic":"377.7578125","edit_Q":"2.6171875","edit_logic":"472.9130859375","inputs_logic":"43.65432098765432","uniform_total":"508.43123070987656","lut4":"1813","carry":"0","MHz_19":"84.08","MHz_41":"82.05","MHz_73":"83.15","LC":"1815"},{"design":"gated","bits":"11","checked":"32768","tick_Q":"0.9921875","tick_logic":"8.94140625","edit_Q":"1.0","edit_logic":"1.9453125","inputs_logic":"3.9737654320987654","uniform_total":"7.6955536265432105","lut4":"31","carry":"3","MHz_19":"201.86","MHz_41":"208.99","MHz_73":"226.55","LC":"35"}]};
+const $=id=>document.getElementById(id);
+const names={shift:'Posuv',binary:'Binární ukazatel',gray:'Grayův ukazatel',orbit:'Cykly',tuned:'Cykly po hledání',gated:'Ukazatel s pauzou'};
+const order=['shift','tuned','gated','binary','gray','orbit'];
+const phases=data.certificate.phase;
+const word=(n,k=8)=>n.toString(2).padStart(k,'0');
+const forward=x=>(x>>1)|((x&1)<<7);
+const dist=(a,b)=>word(a^b).split('1').length-1;
+const show=x=>word(x).split('').reverse().join(' ');
+const pause=x=>x===0||x===255;
+let x,p,g,last;
+const bitmap=(x,i)=>((x<<i)|(x>>(8-i)))&255;
+function current(){return {shift:x,orbit:data.orbit[x],tuned:data.tuned[x],binary:p*256+bitmap(x,p),gray:phases[p]*256+bitmap(x,p),gated:phases[g]*256+bitmap(x,g)}}
+for(let i=0;i<8;i++){
+ const btn=document.createElement('button');btn.onclick=()=>step(i);$('slots').append(btn);
+}
+function draw(message){
+ const state=current();
+ [...$('slots').children].forEach((el,i)=>{
+ const b=(x>>i)&1;el.innerHTML=(i?'+'+i:'Teď')+'<b>'+b+'</b>';el.setAttribute('aria-pressed',!!b);el.setAttribute('aria-label',(i?'Za '+i+' kroků':'Teď')+(b?', obsazeno':', volno'));
+ });
+ $('led').className='led'+(x&1?' busy':'');$('led').textContent=x&1?'● Obsazeno':'○ Volno';
+ $('message').textContent=message;
+ function row(key){
+ const width=['shift','orbit','tuned'].includes(key)?8:11;
+ const val=state[key],prior=last?last[key]:val;
+ const cells=word(val,width).split('').map((b,i)=>'<span class="bit'+(b==='1'?' one':'')+((((val^prior)>>(width-i-1))&1)?' changed':'')+(width===11&&i===2?' phase':'')+'">'+b+'</span>').join('');
+ return '<div class="row" id="r'+key+'"><div><strong>'+names[key]+'</strong><small>'+width+' bitů</small></div><div class="bits">'+cells+'</div><b class="count">'+(last?dist(prior,val):'–')+'</b></div>';
+ }
+ $('rows').innerHTML=order.slice(0,3).map(row).join('');
+ $('extra').innerHTML=order.slice(3).map(row).join('');
+}
+function reset(v){x=v;p=g=0;last=null;draw('Výchozí rozvrh. Jednička znamená obsazeno.')}
+function step(i){
+ last=current();
+ if(i===8){p=(p+1)%8;if(!pause(x))g=(g+1)%8;x=forward(x)}
+ else x^=1<<i;
+ draw(i===8?'Čas se posunul o krok. '+(pause(x)?'Rozvrh se nezměnil.':'Původní druhé políčko je teď první.'):'Změna políčka '+(i?'+'+i:'„Teď“')+'. Čas zůstal stát.');
+}
+$('tick').onclick=()=>step(8);$('stripe').onclick=()=>reset(85);$('empty').onclick=()=>reset(0);reset(3);
+$('more').ontoggle=()=>{$('more').querySelector('summary').textContent=$('more').open?'Skrýt další tři obvody':'Ukázat další tři obvody'};
+for(const [i,[path,z]] of data.certificate.shell.entries()){
+ let dot=document.createElement('span');dot.className=i===45?'excess':i>=44?'c':i>=28?'b':'a';dot.textContent=i+1;$('dots').append(dot);
+ const [d,...ed]=path;
+ const when=['Dva kroky před','Krok před','Teď','Krok po','Dva kroky po'][d+2];
+ $('witness').add(new Option((i+1)+'. '+when+(ed.length?' · změna '+ed.map(j=>'+'+j).join(' a '):''),z));
+}
+$('witness').onchange=()=>{$('example').textContent='Výchozí  '+show(3)+'  →  '+show(+$('witness').value)};$('witness').onchange();
+const fmt=x=>Number(x).toFixed(3).replace('.',',');
+$('results').innerHTML=data.runs.map(r=>'<tr><td>'+names[r.design]+'</td><td>'+fmt(r.tick_Q)+'</td><td>'+fmt(r.edit_Q)+'</td><td>'+r.lut4+'</td><td>'+fmt(+r.tick_Q + +r.tick_logic)+'</td></tr>').join('');
+const distinct=new Set(data.certificate.shell.map(a=>a[1]));
+if(distinct.size!==46||distinct.has(3))throw Error('Chyba důkazu');
+$('status').textContent='Ověřeno 46 různých rozvrhů.';
+</script></body></html>

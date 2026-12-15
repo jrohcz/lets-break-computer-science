@@ -1,0 +1,37 @@
+<section id="focus">
+<div class="caps">08 / Zpátky k jediné otázce</div>
+<h2>Co stačí, když chci jen dnešek?</h2>
+<p>Vracíme stejné meze materiálu jako v části 02. Zařízení nyní jednou zjistí natočení času a na dobu příkazu je zachytí. Před úpravou se podívá jen na potřebné místo. Po pohybu skutečně přečte dnešek. Všechny dočasné údaje pak uvolní. Čas postupuje i při úplně prázdném rozvrhu.</p>
+<div class="card panel">
+<div>
+<h3>Dva pohyby, osm různých poloh</h3>
+<p class="space">Nejúspornější oběh času v ukázkovém nastavení střídá pootočení kruhu a pohyb přímé dvojice. Kruh se nemusí vracet.</p>
+<div id="helixClock"></div>
+<div class="row"><button id="helixNext" class="primary">Další krok →</button><button id="helixReset">Na začátek</button></div>
+<p class="space note" id="helixText" aria-live="polite"></p>
+</div>
+<div>
+<h3>Porovnej šestnáct sestav</h3>
+<p class="space">První písmeno volí pohyb značek, druhé pohyb času. Podle zvolené fyziky měníme i ovládání. U každého zapojení jsme prošli všech dvanáct možných oběhů od stejného začátku.</p>
+<p><b>B</b> je přímá dvojice. <b>Q</b> je čtyřpolohový kruh pro každý pár značek. Pro čas znamená jeden takový kruh a jednu dvojici. <b>A</b> je otevřený oblouk mezi dvěma póly. <b>R</b> obíhá mezi dvěma póly stále jedním směrem.</p>
+<p class="note">U R není před změnou značky potřeba zjistit její polohu. Každý směr pohonu u všech sestav platíme včetně jeho zachycení. Další tři dočasně držené hodnoty určují čas. Trvalý zápis se vejde do jednoho sousedního pohybu.</p>
+</div>
+</div>
+<div class="card panel">
+<div>
+<h3>Zkus vyřadit nejlevnější řešení</h3>
+<div id="focusControls"></div>
+<div class="space"><label for="focusBar" class="label">Cena dalších bariér λ</label><select id="focusBar">
+<option value="0">0 · celý prvek</option><option value="1" selected>⅓ · stejné připnutí pro BB a QQ</option><option value="2">1 · samostatné průchody</option></select></div>
+<div class="presets"><button id="focusBase">Výchozí</button><button id="focusCheap">Levný směr</button><button id="focusCostly">Drahý směr</button><button id="focusLoss">Chyba zachycení</button></div>
+<p class="space note">Tady zpřísňujeme podmínku na 10⁻⁹ dohromady na příkaz. Sčítáme horní meze obou odečtů, držení, pohybu a případného selhání dočasného zachycení. Výrobní a jiné poruchy elektroniky nemáme změřené. Doba odečtu je pevná, úhlová reference přesná.</p>
+</div>
+<div>
+<div id="focusWinner" class="score" aria-live="polite"></div>
+<p class="space note">V řádcích jsou značky, ve sloupcích čas. Čísla udávají tisíce k<sub>B</sub>T na příkaz. Pomlčka značí překročení limitu. Dotykem políčka si prohlédneš podrobnosti.</p>
+<div id="phaseMap"></div>
+<div id="focusDetail" class="note space" aria-live="polite"></div>
+</div>
+</div>
+@@DEMAND@@
+</section>

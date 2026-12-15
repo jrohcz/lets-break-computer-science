@@ -1,0 +1,52 @@
+{
+  "special": {
+    "0": 2,
+    "85": 1,
+    "170": 1,
+    "255": 2
+  },
+  "green_drops": [
+    "255/2048",
+    "247/14336",
+    "73/14336",
+    "163/71680",
+    "93/71680",
+    "37/43008",
+    "9/14336",
+    "1/2048"
+  ],
+  "charge_min": "771/1024",
+  "charge_max": "1277/1024",
+  "charged_rows": 256,
+  "degree_lower": "1277/128",
+  "line_exclusions": [
+    {
+      "eta": 0.995,
+      "excluded_error": 1e-09,
+      "cut": 5.99,
+      "squared_pitch_floor": 0.8968476373318716,
+      "weight_13_spent": 11.659019285314331,
+      "weighted_pitch_ceiling": 1.0105818007122356,
+      "normal_argument_ceiling": 6.359,
+      "conditional_lower": 1.0116882911580356e-09,
+      "status": "excluded"
+    },
+    {
+      "eta": 1.0,
+      "excluded_error": 1.2e-09,
+      "cut": 5.966,
+      "squared_pitch_floor": 0.8971857739733012,
+      "weight_13_spent": 11.663415061652916,
+      "weighted_pitch_ceiling": 1.01054711324158,
+      "normal_argument_ceiling": 6.332,
+      "conditional_lower": 1.2056246010754577e-09,
+      "status": "excluded"
+    }
+  ],
+  "min_weight": {
+    "9": 15,
+    "10": 13,
+    "11": 11
+  },
+  "energy_min_9_static": 269.80266741956564
+}

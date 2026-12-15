@@ -1,0 +1,30 @@
+<section id="duel">
+<div class="caps">03 / Stejné meze materiálu</div>
+<h2>Co když se i dvě polohy smějí otáčet?</h2>
+<p>Na přímce se malé zachvění promítne přímo do odečtu. V pólu kruhu míří pohyb napříč měřeným směrem, takže zpočátku změní odečet jen málo. Obě dráhy mohou mít přesně dvě stabilní polohy.</p>
+<div class="card panel">
+<div>
+<h3>Tři způsoby, jak ztratit přesnost</h3>
+<div id="raceControl"></div>
+<div class="space"><label for="raceLam" class="label">Cena dalších bariér λ</label><select id="raceLam"></select></div>
+<div class="space"><label class="note"><input id="raceTuned" type="checkbox"> Platit podle potřebné doby měření</label></div>
+<div class="presets"><button id="raceBase">Stejné limity</button><button id="raceQuiet">Šum 0,8</button><button id="raceBad">Chyba 1,1°</button><button id="raceShort">Kratší čtení</button></div>
+</div>
+<div>
+<div id="raceScore" class="score" aria-live="polite"></div>
+<div id="racePlot"></div>
+<p class="note">Svislá čára je tvůj šum. Zelený pruh označuje prokázané pásmo při přesném natočení a výšce 50 k<sub>B</sub>T. Křivky ukazují chybu při jediném odečtu před případnou úpravou doby čtení. Pod přerušovanou čarou odečet vyhoví. Arc11 a Ring11 se při stejně vysoké bariéře překrývají.</p>
+</div>
+</div>
+<div class="card tab">
+<div class="row"><h3>Stejný úkol, jiné dráhy</h3><span class="note">Limit 10⁻⁹ pro každé riziko</span></div>
+<table class="priceTable space"><thead><tr><th>Tvar</th><th>LUT4</th><th>Sedlo<br>za 1 s</th><th>Odečet</th><th>Krok</th><th>Tis.<br>k<sub>B</sub>T</th></tr></thead><tbody id="raceRows"></tbody></table>
+<p class="note space" id="raceCert"></p>
+<p class="note space" id="raceFloor"></p>
+<details><summary>Co je uvnitř čtyř návrhů</summary>
+<p><b>B11</b> má jedenáct dvoupolohových přímek z předchozího pokusu. <b>C4</b> má pět čtyřpolohových kruhů a jednu dvojici na přímce. <b>Arc11</b> má jedenáct otevřených oblouků se dvěma protilehlými polohami. Každý vyžaduje volbu směru. <b>Ring11</b> dovolí mezi nimi pohyb po obou půlkružnicích. Stačí budit stále stejným směrem, zaplatí se však dvě sedla.</p>
+<p>Všechny mají jedenáct měřených složek a jedenáct prahů. Maximální rozpočet na připnutí je 550 k<sub>B</sub>T. Výšku jedné bariéry omezujeme na 50 k<sub>B</sub>T, tuhost i sklon na hodnoty B11. Platíme pohyb po oblouku. Všem dáváme stejný pulz 1,571 ns, aby ani dlouhé oblouky nepotřebovaly vyšší sílu než původní přímky. Zahrnujeme tepelné zachycení i rezervu na pozdní příchod. Čas pulzu nepředstavuje dobu celé operace.</p>
+<p>Při λ = ⅓ mají C4 i B11 stejný účet za připnutí. Pevný odečet chtějí obě sestavy za stejných podmínek. Při měnitelné době platíme navíc nebo šetříme podle potřebné délky měření. Ceny jsou odhady. Následující širší pokus má původní, volnější meze a vlastní ovládání.</p>
+</details>
+</div>
+</section>

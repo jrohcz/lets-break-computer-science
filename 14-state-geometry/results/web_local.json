@@ -1,0 +1,570 @@
+[
+  {
+    "opt": {
+      "noise": 0.8,
+      "idle": 100,
+      "trans": 100,
+      "gap": 0,
+      "drag": 1
+    },
+    "target": [
+      {
+        "key": "B11",
+        "ok": true,
+        "total": 190429.79796868688,
+        "obs": null
+      },
+      {
+        "key": "P3",
+        "ok": true,
+        "total": 184961.80556666665,
+        "obs": null
+      },
+      {
+        "key": "P4",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "P8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "C4",
+        "ok": true,
+        "total": 192909.8461670903,
+        "obs": null
+      },
+      {
+        "key": "C8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "Mix",
+        "ok": true,
+        "total": 181528.04415114122,
+        "obs": null
+      },
+      {
+        "key": "Rotor",
+        "ok": true,
+        "total": 180412.63543337316,
+        "obs": null
+      },
+      {
+        "key": "Sektor",
+        "ok": true,
+        "total": 255018.19098337315,
+        "obs": 1.4043088642064821e-11
+      },
+      {
+        "key": "Sektor4",
+        "ok": true,
+        "total": 245321.09970114124,
+        "obs": 2.2576967333605896e-12
+      }
+    ]
+  },
+  {
+    "opt": {
+      "noise": 0.8,
+      "idle": 0,
+      "trans": 100,
+      "gap": 0,
+      "drag": 1
+    },
+    "target": [
+      {
+        "key": "B11",
+        "ok": true,
+        "total": 190429.79796868688,
+        "obs": null
+      },
+      {
+        "key": "P3",
+        "ok": true,
+        "total": 184961.80556666665,
+        "obs": null
+      },
+      {
+        "key": "P4",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "P8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "C4",
+        "ok": true,
+        "total": 192909.8461670903,
+        "obs": null
+      },
+      {
+        "key": "C8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "Mix",
+        "ok": true,
+        "total": 181528.04415114122,
+        "obs": null
+      },
+      {
+        "key": "Rotor",
+        "ok": true,
+        "total": 180412.63543337316,
+        "obs": null
+      },
+      {
+        "key": "Sektor",
+        "ok": true,
+        "total": 162462.6354278176,
+        "obs": 1.4043088642064821e-11
+      },
+      {
+        "key": "Sektor4",
+        "ok": true,
+        "total": 152765.54414558568,
+        "obs": 2.2576967333605896e-12
+      }
+    ]
+  },
+  {
+    "opt": {
+      "noise": 0.8,
+      "idle": 30,
+      "trans": 90,
+      "gap": 1,
+      "drag": 2
+    },
+    "target": [
+      {
+        "key": "B11",
+        "ok": true,
+        "total": 190429.79796868688,
+        "obs": null
+      },
+      {
+        "key": "P3",
+        "ok": true,
+        "total": 184961.80556666665,
+        "obs": null
+      },
+      {
+        "key": "P4",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "P8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "C4",
+        "ok": true,
+        "total": 192909.8461670903,
+        "obs": null
+      },
+      {
+        "key": "C8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "Mix",
+        "ok": true,
+        "total": 181528.04415114122,
+        "obs": null
+      },
+      {
+        "key": "Rotor",
+        "ok": true,
+        "total": 180412.63543337316,
+        "obs": null
+      },
+      {
+        "key": "Sektor",
+        "ok": true,
+        "total": 190507.04662613262,
+        "obs": 4.1274797051086483e-10
+      },
+      {
+        "key": "Sektor4",
+        "ok": true,
+        "total": 180809.9553439007,
+        "obs": 1.0838970047420373e-10
+      }
+    ]
+  },
+  {
+    "opt": {
+      "noise": 0.8,
+      "idle": 25,
+      "trans": 80,
+      "gap": 2,
+      "drag": 4
+    },
+    "target": [
+      {
+        "key": "B11",
+        "ok": true,
+        "total": 190429.79796868688,
+        "obs": null
+      },
+      {
+        "key": "P3",
+        "ok": true,
+        "total": 184961.80556666665,
+        "obs": null
+      },
+      {
+        "key": "P4",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "P8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "C4",
+        "ok": true,
+        "total": 192909.8461670903,
+        "obs": null
+      },
+      {
+        "key": "C8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "Mix",
+        "ok": true,
+        "total": 181528.04415114122,
+        "obs": null
+      },
+      {
+        "key": "Rotor",
+        "ok": true,
+        "total": 180412.63543337316,
+        "obs": null
+      },
+      {
+        "key": "Sektor",
+        "ok": false,
+        "total": "",
+        "obs": 1.4065793207147013e-08
+      },
+      {
+        "key": "Sektor4",
+        "ok": false,
+        "total": "",
+        "obs": 5.2371445217516875e-09
+      }
+    ]
+  },
+  {
+    "opt": {
+      "noise": 0.9,
+      "idle": 15,
+      "trans": 98,
+      "gap": 0.3,
+      "drag": 1.1
+    },
+    "target": [
+      {
+        "key": "B11",
+        "ok": true,
+        "total": 190429.79796868688,
+        "obs": null
+      },
+      {
+        "key": "P3",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "P4",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "P8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "C4",
+        "ok": true,
+        "total": 192909.8461670903,
+        "obs": null
+      },
+      {
+        "key": "C8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "Mix",
+        "ok": true,
+        "total": 181528.04415114122,
+        "obs": null
+      },
+      {
+        "key": "Rotor",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "Sektor",
+        "ok": false,
+        "total": "",
+        "obs": 1.9571717142267475e-09
+      },
+      {
+        "key": "Sektor4",
+        "ok": true,
+        "total": 166676.65193208383,
+        "obs": 6.747103907460141e-10
+      }
+    ]
+  },
+  {
+    "opt": {
+      "noise": 1.01,
+      "idle": 0,
+      "trans": 100,
+      "gap": 0,
+      "drag": 1
+    },
+    "target": [
+      {
+        "key": "B11",
+        "ok": true,
+        "total": 190429.79796868688,
+        "obs": null
+      },
+      {
+        "key": "P3",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "P4",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "P8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "C4",
+        "ok": true,
+        "total": 192909.8461670903,
+        "obs": null
+      },
+      {
+        "key": "C8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "Mix",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "Rotor",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "Sektor",
+        "ok": false,
+        "total": "",
+        "obs": 4.040615118240001e-08
+      },
+      {
+        "key": "Sektor4",
+        "ok": false,
+        "total": "",
+        "obs": 2.132764993692869e-08
+      }
+    ]
+  },
+  {
+    "opt": {
+      "noise": 0.6,
+      "idle": 12,
+      "trans": 67,
+      "gap": 3,
+      "drag": 2.4
+    },
+    "target": [
+      {
+        "key": "B11",
+        "ok": true,
+        "total": 190429.79796868688,
+        "obs": null
+      },
+      {
+        "key": "P3",
+        "ok": true,
+        "total": 184961.80556666665,
+        "obs": null
+      },
+      {
+        "key": "P4",
+        "ok": true,
+        "total": 204884.50616728395,
+        "obs": null
+      },
+      {
+        "key": "P8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "C4",
+        "ok": true,
+        "total": 192909.8461670903,
+        "obs": null
+      },
+      {
+        "key": "C8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "Mix",
+        "ok": true,
+        "total": 181528.04415114122,
+        "obs": null
+      },
+      {
+        "key": "Rotor",
+        "ok": true,
+        "total": 180412.63543337316,
+        "obs": null
+      },
+      {
+        "key": "Sektor",
+        "ok": true,
+        "total": 173958.144438792,
+        "obs": 1.6282484409394556e-10
+      },
+      {
+        "key": "Sektor4",
+        "ok": true,
+        "total": 164261.05315656005,
+        "obs": 2.5497769467506734e-11
+      }
+    ]
+  },
+  {
+    "opt": {
+      "noise": 0.85,
+      "idle": 19,
+      "trans": 88,
+      "gap": 0.6,
+      "drag": 3
+    },
+    "target": [
+      {
+        "key": "B11",
+        "ok": true,
+        "total": 190429.79796868688,
+        "obs": null
+      },
+      {
+        "key": "P3",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "P4",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "P8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "C4",
+        "ok": true,
+        "total": 192909.8461670903,
+        "obs": null
+      },
+      {
+        "key": "C8",
+        "ok": false,
+        "total": "",
+        "obs": null
+      },
+      {
+        "key": "Mix",
+        "ok": true,
+        "total": 181528.04415114122,
+        "obs": null
+      },
+      {
+        "key": "Rotor",
+        "ok": true,
+        "total": 180412.63543337316,
+        "obs": null
+      },
+      {
+        "key": "Sektor",
+        "ok": false,
+        "total": "",
+        "obs": 2.301901614336366e-09
+      },
+      {
+        "key": "Sektor4",
+        "ok": true,
+        "total": 170906.58876443797,
+        "obs": 7.954820825545456e-10
+      }
+    ]
+  }
+]

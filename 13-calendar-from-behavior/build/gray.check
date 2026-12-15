@@ -1,0 +1,1 @@
+{"design": "gray", "cells": {"SB_LUT4": 25, "SB_DFFE": 11, "SB_CARRY": 3}, "bits": 11, "checked": 32768, "tick_Q": 1.0, "tick_logic": 8.9375, "edit_Q": 1.0, "edit_logic": 1.75, "inputs_logic": 3.9753086419753085, "uniform_total": 7.523919753086419}

@@ -1,0 +1,124 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:       77 LCs used as LUT4 only
+Info:        0 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:        0 LCs used as DFF only
+Info: Packing carries..
+Info:        0 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:        0 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: Constraining chains...
+Info:        0 LCs used to legalise carry chains.
+Info: Checksum: 0x9714914a
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:      79/   7680     1%
+Info: 	        ICESTORM_RAM:       0/     32     0%
+Info: 	               SB_IO:      60/    206    29%
+Info: 	               SB_GB:       0/      8     0%
+Info: 	        ICESTORM_PLL:       0/      2     0%
+Info: 	         SB_WARMBOOT:       0/      1     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 77 cells, random placement wirelen = 3611.
+Info:     at initial placer iter 0, wirelen = 1336
+Info:     at initial placer iter 1, wirelen = 1335
+Info:     at initial placer iter 2, wirelen = 1334
+Info:     at initial placer iter 3, wirelen = 1327
+Info: Running main analytical placer, max placement attempts per cell = 10000.
+Info:     at iteration #1, type ICESTORM_LC: wirelen solved = 1336, spread = 1357, legal = 1359; time = 0.00s
+Info: HeAP Placer Time: 0.01s
+Info:   of which solving equations: 0.00s
+Info:   of which spreading cells: 0.00s
+Info:   of which strict legalisation: 0.00s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 0, wirelen = 1359
+Info:   at iteration #5: temp = 0.000000, timing cost = 0, wirelen = 1011
+Info:   at iteration #10: temp = 0.000000, timing cost = 0, wirelen = 950
+Info:   at iteration #15: temp = 0.000000, timing cost = 0, wirelen = 919
+Info:   at iteration #16: temp = 0.000000, timing cost = 0, wirelen = 919 
+Info: SA placement time 0.03s
+
+Info: No Fmax available; no interior timing paths found in design.
+Info: Checksum: 0x19e6779c
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 282 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:        290 |        8        281 |    8   281 |         0|       0.09       0.09|
+Info: Routing complete.
+Info: Router1 time 0.09s
+Info: Checksum: 0x1f27b0fa
+
+Info: Critical path report for cross-domain path '<async>' -> '<async>':
+Info:       type curr  total name
+Info:     source  0.00  0.00 Source sense[10]$sb_io.D_IN_0
+Info:    routing  2.66  2.66 Net angle[2] (6,33) -> (5,9)
+Info:                          Sink plus_SB_LUT4_O_3_I2_SB_LUT4_O_I3_SB_LUT4_O_LC.I2
+Info:                          Defined in:
+Info:                               rtl/local_P8.v:3.25-3.30
+Info:      logic  0.38  3.03 Source plus_SB_LUT4_O_3_I2_SB_LUT4_O_I3_SB_LUT4_O_LC.O
+Info:    routing  0.59  3.62 Net plus_SB_LUT4_O_3_I2_SB_LUT4_O_I3[3] (5,9) -> (5,8)
+Info:                          Sink plus_SB_LUT4_O_3_I2_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.31  3.94 Source plus_SB_LUT4_O_3_I2_SB_LUT4_O_LC.O
+Info:    routing  0.59  4.53 Net plus_SB_LUT4_O_3_I2[0] (5,8) -> (5,8)
+Info:                          Sink slot_SB_LUT4_I2_1_O_SB_LUT4_O_I2_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_O_2_LC.I3
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.31  4.84 Source slot_SB_LUT4_I2_1_O_SB_LUT4_O_I2_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_O_2_LC.O
+Info:    routing  0.59  5.43 Net slot_SB_LUT4_I2_1_O_SB_LUT4_O_I2_SB_LUT4_I3_O_SB_LUT4_I3_O[2] (5,8) -> (6,8)
+Info:                          Sink slot_SB_LUT4_I2_O_SB_LUT4_O_LC.I2
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.38  5.81 Source slot_SB_LUT4_I2_O_SB_LUT4_O_LC.O
+Info:    routing  0.90  6.71 Net slot_SB_LUT4_I2_O[2] (6,8) -> (4,8)
+Info:                          Sink fault_SB_LUT4_I2_I3_SB_LUT4_O_LC.I2
+Info:                          Defined in:
+Info:                               rtl/local_P8.v:34.17-34.27
+Info:                               /share/ice40/arith_map.v:62.5-70.4
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.38  7.09 Source fault_SB_LUT4_I2_I3_SB_LUT4_O_LC.O
+Info:    routing  1.27  8.36 Net fault_SB_LUT4_I2_I3[3] (4,8) -> (5,10)
+Info:                          Sink slot_SB_LUT4_I0_O_SB_LUT4_O_1_LC.I3
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.31  8.68 Source slot_SB_LUT4_I0_O_SB_LUT4_O_1_LC.O
+Info:    routing  2.70  11.38 Net slot_SB_LUT4_I0_O[2] (5,10) -> (12,23)
+Info:                          Sink minus_SB_LUT4_O_3_I3_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.31  11.69 Source minus_SB_LUT4_O_3_I3_SB_LUT4_O_LC.O
+Info:    routing  1.90  13.60 Net minus_SB_LUT4_O_3_I3[1] (12,23) -> (6,19)
+Info:                          Sink minus_SB_LUT4_O_3_I3_SB_LUT4_I0_LC.I0
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.45  14.05 Source minus_SB_LUT4_O_3_I3_SB_LUT4_I0_LC.O
+Info:    routing  1.64  15.69 Net minus_SB_LUT4_O_3_I3_SB_LUT4_I0_O[3] (6,19) -> (7,11)
+Info:                          Sink busy_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.31  16.00 Source busy_SB_LUT4_O_LC.O
+Info:    routing  1.70  17.71 Net busy$SB_IO_OUT (7,11) -> (7,0)
+Info:                          Sink busy$sb_io.D_OUT_0
+Info:                          Defined in:
+Info:                               rtl/local_P8.v:4.12-4.16
+Info: 3.16 ns logic, 14.55 ns routing
+
+Info: No Fmax available; no interior timing paths found in design.
+1 warning, 0 errors
+
+Info: Program finished normally.

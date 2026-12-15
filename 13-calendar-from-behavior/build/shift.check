@@ -1,0 +1,1 @@
+{"design": "shift", "cells": {"SB_DFF": 8, "SB_LUT4": 16}, "bits": 8, "checked": 4096, "tick_Q": 4.0, "tick_logic": 4.0, "edit_Q": 1.0, "edit_logic": 1.0, "inputs_logic": 3.9012345679012346, "uniform_total": 6.567901234567901}

@@ -1,0 +1,1 @@
+{"design": "tuned", "cells": {"SB_DFFE": 8, "SB_LUT4": 1813}, "bits": 8, "checked": 4096, "tick_Q": 0.9921875, "tick_logic": 377.7578125, "edit_Q": 2.6171875, "edit_logic": 472.9130859375, "inputs_logic": 43.65432098765432, "uniform_total": 508.43123070987656}

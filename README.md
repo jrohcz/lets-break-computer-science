@@ -47,6 +47,10 @@ The hardware protection observations come from a single bench. Independent confi
 7. **[`10-beyond-binary-silicon/`](10-beyond-binary-silicon/README.md)** - Spin optimization, sample statistics and clock measurements. The hybrid solver changed rank between runs. Binary framing beat every pulse timing setting on both links. See the [paired evidence](audit/2026-12-15/README.md).
 8. **[`12-overnight-verdict/`](12-overnight-verdict/AUDIT.md)** - Hostile red-team audit, live hardware reproduction across both chips, ruthless branch pruning, standalone live PoC ([`redteam_08_poc.py`](12-overnight-verdict/redteam_08_poc.py)), and RAM-only `PMP.L = 1` mitigation verification + official errata check ([`PMP-LOCK-VERIFICATION.md`](12-overnight-verdict/PMP-LOCK-VERIFICATION.md), [`verify_pmp_lock.py`](12-overnight-verdict/verify_pmp_lock.py)).
 
+### Geometrie stavů, paměť a chování hmoty (v češtině)
+9. **[`13-calendar-from-behavior/`](13-calendar-from-behavior/CTI.md)** — Kolik bitů stojí čas? Odvození hranice 11 bitů (`8 dat + 3bitový ukazatel`) z čistého chování při max. 1 změně na operaci, 60× exploze logiky na FPGA bez ukazatele (`31 → 1 813 LUT`), interaktivní ukázka [`kalendar.html`](13-calendar-from-behavior/kalendar.html).
+10. **[`14-state-geometry/`](14-state-geometry/README.md)** — Odstranění předpokladu binární buňky: 8 konečných přímek nestačí nikdy / 9 stačí ([`DUKAZ.md`](14-state-geometry/DUKAZ.md)), přesná mez 10 pro 3polohové přímky s RUP/SAT certifikáty ([`TROJICE.md`](14-state-geometry/TROJICE.md)), topologické vynucení ukazatele na 5 kruzích ([`PET.md`](14-state-geometry/PET.md)), fyzikální limit sinusových jamek ([`HMOTA.md`](14-state-geometry/HMOTA.md)) a jeho prolomení 3. harmonickou ve tvaru jamky ([`TVAR.md`](14-state-geometry/TVAR.md)), jeden nosič v 256 jamkách a 1 277 průchodech ([`CASTICE.md`](14-state-geometry/CASTICE.md)), plus 8 interaktivních HTML laboratoří a [`experiment-14.pdf`](14-state-geometry/experiment-14.pdf).
+
 ---
 
 ## The Honest Boundary (What Survived Every Attack)

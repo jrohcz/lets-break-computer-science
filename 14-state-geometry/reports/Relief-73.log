@@ -1,0 +1,131 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:      299 LCs used as LUT4 only
+Info:        0 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:        0 LCs used as DFF only
+Info: Packing carries..
+Info:        4 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:        0 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: Constraining chains...
+Info:        1 LCs used to legalise carry chains.
+Info: Checksum: 0xe156b735
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:     306/   7680     3%
+Info: 	        ICESTORM_RAM:       0/     32     0%
+Info: 	               SB_IO:      61/    206    29%
+Info: 	               SB_GB:       0/      8     0%
+Info: 	        ICESTORM_PLL:       0/      2     0%
+Info: 	         SB_WARMBOOT:       0/      1     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 296 cells, random placement wirelen = 10299.
+Info:     at initial placer iter 0, wirelen = 1705
+Info:     at initial placer iter 1, wirelen = 1623
+Info:     at initial placer iter 2, wirelen = 1624
+Info:     at initial placer iter 3, wirelen = 1620
+Info: Running main analytical placer, max placement attempts per cell = 16836.
+Info:     at iteration #1, type ICESTORM_LC: wirelen solved = 1637, spread = 2361, legal = 2366; time = 0.00s
+Info:     at iteration #2, type ICESTORM_LC: wirelen solved = 1671, spread = 2167, legal = 2205; time = 0.01s
+Info:     at iteration #3, type ICESTORM_LC: wirelen solved = 1745, spread = 2159, legal = 2162; time = 0.00s
+Info: HeAP Placer Time: 0.04s
+Info:   of which solving equations: 0.03s
+Info:   of which spreading cells: 0.00s
+Info:   of which strict legalisation: 0.00s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 0, wirelen = 2162
+Info:   at iteration #5: temp = 0.000000, timing cost = 0, wirelen = 1626
+Info:   at iteration #10: temp = 0.000000, timing cost = 0, wirelen = 1585
+Info:   at iteration #15: temp = 0.000000, timing cost = 0, wirelen = 1561
+Info:   at iteration #20: temp = 0.000000, timing cost = 0, wirelen = 1535
+Info:   at iteration #22: temp = 0.000000, timing cost = 0, wirelen = 1526 
+Info: SA placement time 0.20s
+
+Info: No Fmax available; no interior timing paths found in design.
+Info: Checksum: 0xdbdb1a9b
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 1041 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |       86        909 |   86   909 |       141|       0.26       0.26|
+Info:       1201 |      135       1060 |   49   151 |         0|       0.04       0.29|
+Info: Routing complete.
+Info: Router1 time 0.29s
+Info: Checksum: 0xa2bcc594
+
+Info: Critical path report for cross-domain path '<async>' -> '<async>':
+Info:       type curr  total name
+Info:     source  0.00  0.00 Source sense[27]$sb_io.D_IN_0
+Info:    routing  3.11  3.11 Net sense[27]$SB_IO_IN (7,33) -> (9,10)
+Info:                          Sink fault_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_2_I3_SB_LUT4_I2_O_SB_LUT4_O_I3_SB_LUT4_O_1_LC.I3
+Info:                          Defined in:
+Info:                               rtl/Relief.v:2.28-2.29
+Info:      logic  0.31  3.43 Source fault_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_2_I3_SB_LUT4_I2_O_SB_LUT4_O_I3_SB_LUT4_O_1_LC.O
+Info:    routing  1.27  4.70 Net fault_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_2_I3_SB_LUT4_I2_O_SB_LUT4_O_I3[0] (9,10) -> (7,9)
+Info:                          Sink slot_SB_LUT4_I1_I2_SB_LUT4_O_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_I1_1_O_SB_LUT4_O_1_I2_SB_LUT4_O_I3_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_O_LC.I2
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.38  5.08 Source slot_SB_LUT4_I1_I2_SB_LUT4_O_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_I1_1_O_SB_LUT4_O_1_I2_SB_LUT4_O_I3_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_O_LC.O
+Info:    routing  1.27  6.35 Net slot_SB_LUT4_I1_I2_SB_LUT4_O_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I2_SB_LUT4_I2_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_O_I2_SB_LUT4_I3_I2[0] (7,9) -> (9,8)
+Info:                          Sink slot_SB_LUT4_I1_I2_SB_LUT4_O_I3_SB_LUT4_O_2_I1_SB_LUT4_I3_O_SB_LUT4_O_1_I3_SB_LUT4_I2_O_SB_LUT4_O_I2_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.31  6.67 Source slot_SB_LUT4_I1_I2_SB_LUT4_O_I3_SB_LUT4_O_2_I1_SB_LUT4_I3_O_SB_LUT4_O_1_I3_SB_LUT4_I2_O_SB_LUT4_O_I2_SB_LUT4_O_LC.O
+Info:    routing  1.27  7.94 Net slot_SB_LUT4_I1_I2_SB_LUT4_O_I3_SB_LUT4_O_2_I1_SB_LUT4_I3_O_SB_LUT4_O_1_I3_SB_LUT4_I2_O_SB_LUT4_O_I2[2] (9,8) -> (7,8)
+Info:                          Sink slot_SB_LUT4_I1_I2_SB_LUT4_O_I3_SB_LUT4_O_2_I1_SB_LUT4_I3_O_SB_LUT4_O_1_I3_SB_LUT4_I2_O_SB_LUT4_O_LC.I2
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.38  8.32 Source slot_SB_LUT4_I1_I2_SB_LUT4_O_I3_SB_LUT4_O_2_I1_SB_LUT4_I3_O_SB_LUT4_O_1_I3_SB_LUT4_I2_O_SB_LUT4_O_LC.O
+Info:    routing  0.59  8.91 Net slot_SB_LUT4_I1_I2_SB_LUT4_O_I3_SB_LUT4_O_2_I1_SB_LUT4_I3_O_SB_LUT4_O_1_I3_SB_LUT4_I2_O[2] (7,8) -> (7,8)
+Info:                          Sink slot_SB_LUT4_I1_I2_SB_LUT4_O_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I2_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_LUT4_O_1_I1_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_O_1_LC.I2
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.38  9.28 Source slot_SB_LUT4_I1_I2_SB_LUT4_O_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I2_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_LUT4_O_1_I1_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_O_1_LC.O
+Info:    routing  1.27  10.56 Net slot_SB_LUT4_I1_I2_SB_LUT4_O_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I2_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_LUT4_O_1_I1_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_I3_O[0] (7,8) -> (6,11)
+Info:                          Sink busy_SB_LUT4_O_I3_SB_LUT4_O_I0_SB_LUT4_O_LC.I0
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.45  11.01 Source busy_SB_LUT4_O_I3_SB_LUT4_O_I0_SB_LUT4_O_LC.O
+Info:    routing  1.64  12.65 Net busy_SB_LUT4_O_I3_SB_LUT4_O_I0[2] (6,11) -> (10,16)
+Info:                          Sink slot_SB_LUT4_I1_I3_SB_CARRY_CO_CI_SB_LUT4_I3_O_SB_LUT4_O_1_LC.I2
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.38  13.03 Source slot_SB_LUT4_I1_I3_SB_CARRY_CO_CI_SB_LUT4_I3_O_SB_LUT4_O_1_LC.O
+Info:    routing  0.59  13.62 Net plus_SB_LUT4_O_2_I3[1] (10,16) -> (11,16)
+Info:                          Sink plus_SB_LUT4_O_5_I3_SB_LUT4_O_I3_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.31  13.93 Source plus_SB_LUT4_O_5_I3_SB_LUT4_O_I3_SB_LUT4_O_LC.O
+Info:    routing  0.59  14.52 Net plus_SB_LUT4_O_5_I3_SB_LUT4_O_I3[1] (11,16) -> (11,16)
+Info:                          Sink plus_SB_LUT4_O_5_I3_SB_LUT4_O_I3_SB_LUT4_I3_LC.I3
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.31  14.84 Source plus_SB_LUT4_O_5_I3_SB_LUT4_O_I3_SB_LUT4_I3_LC.O
+Info:    routing  1.96  16.80 Net minus_SB_LUT4_O_8_I2[2] (11,16) -> (17,10)
+Info:                          Sink minus_SB_LUT4_O_7_LC.I3
+Info:                          Defined in:
+Info:                               /share/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.31  17.11 Source minus_SB_LUT4_O_7_LC.O
+Info:    routing  1.85  18.96 Net minus[7]$SB_IO_OUT (17,10) -> (33,10)
+Info:                          Sink minus[7]$sb_io.D_OUT_0
+Info:                          Defined in:
+Info:                               rtl/Relief.v:1.100-1.105
+Info: 3.54 ns logic, 15.42 ns routing
+
+Info: No Fmax available; no interior timing paths found in design.
+1 warning, 0 errors
+
+Info: Program finished normally.

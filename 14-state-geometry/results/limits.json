@@ -1,0 +1,19 @@
+{
+  "z": 5.9978070150076865,
+  "sign11_z": 6.375961852710399,
+  "sign11_required": 223.59089250970027,
+  "power_lower_line": 233.82897843029022,
+  "power_lower_octagon": 248.72976829823975,
+  "worst_pair_at_sign_energy": 2.2452321826146988e-09,
+  "line_noise_ceiling": 1.0544779624471885,
+  "octagon_noise_ceiling": 1.02240459185241,
+  "binary_noise_limit": 1.078349693482016,
+  "projection_gap": {
+    "P2": 0.0,
+    "P3": 2.0,
+    "P4": 6.0,
+    "P8": 42.0,
+    "C4": 0.0,
+    "C8": 2.82842712474619
+  }
+}

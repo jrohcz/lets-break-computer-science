@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "design": "B11",
+      "width_used": 9.79,
+      "eta": 0.8,
+      "pulse_ns": 1.12,
+      "beta": 44.5,
+      "pitch2": 0.89,
+      "read_upper": 2.078881e-11,
+      "hold_upper": 2.0153631e-10,
+      "move_upper": 2.42644e-11,
+      "union_upper": 2.6737832e-10,
+      "motion": 5394.170634920635,
+      "full_signal_cost": 220895.53928492064,
+      "actual_signal_cost": 220838.33928492063
+    },
+    {
+      "design": "C4",
+      "width_used": 8.10406827533445,
+      "eta": 0.8,
+      "pulse_ns": 1.12,
+      "beta": 44.5,
+      "pitch2": 0.89,
+      "read_upper": 2.0666919e-10,
+      "hold_upper": 2.0153631e-10,
+      "move_upper": 2.42644e-11,
+      "union_upper": 6.3913908e-10,
+      "motion": 5740.0499751984125,
+      "full_signal_cost": 211815.6964251984,
+      "actual_signal_cost": 211678.79783457785
+    }
+  ],
+  "minimum_pitch_failure": 1.63859657e-09,
+  "minimum_height_failure": 2.51319469e-09,
+  "Mix_signal_floor": 429.15968984216374,
+  "Mix_motion_floor": 5096.7650462962965,
+  "Mix_cost_floor": 212050.43309169402,
+  "B11_cost_floor": 217479.1985111111,
+  "upper6_lower5_gap": 234.73666649560292,
+  "second_field": 8736.961805555555,
+  "Mix_core": 203994.43406723798,
+  "Mix_beats_compact6_below": 7821.262357960424,
+  "Mix_cannot_beat_compact6_above": 8502.225139059952
+}

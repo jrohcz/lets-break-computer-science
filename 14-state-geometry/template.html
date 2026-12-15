@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jedna změna v hmotě · Pokus 14</title>
+<style>
+:root{--ink:#172e36;--muted:#48606a;--nav:#0d2832;--sea:#006c61;--lime:#aee7bd;--orange:#ffc577;--paper:#f5f4ed;--line:#d6dedb;--red:#a02f1d}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 system-ui,sans-serif}
+main,header>div{max-width:1076px;margin:auto;padding:0 28px}header{background:var(--nav);color:#fff;padding:22px 0 32px}
+.top,.row,.toolbar,.label,.balance,.action,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{border-bottom:1px solid #405963;padding-bottom:15px}.top a{color:inherit;text-decoration:none}
+.tag,.num,.caps,output,td:not(:first-child),.small,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.caps,.tag,.small{font-size:.77rem;letter-spacing:.07em;font-weight:700;text-transform:uppercase}.caps{color:var(--sea)}.tag{color:var(--lime)}
+h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.04em;line-height:1.13}
+h1{font-size:clamp(2.15rem,5.1vw,3.8rem);margin:29px 0 13px}h2{font-size:clamp(1.42rem,3vw,2.1rem);margin:6px 0 12px}
+h3{font-size:1.15rem}p{max-width:76ch}p+p,.space{margin-top:12px}
+header p{max-width:71ch;color:#dbedec;font-size:1.06rem}
+section{margin:36px 0}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px}
+.note,footer{font-size:.88rem;color:var(--muted)}
+button,select{font:inherit;font-weight:600;cursor:pointer;background:white;color:var(--ink);border:1px solid #aebebe;padding:9px 13px;border-radius:8px;max-width:100%}select{font-size:.91rem}
+button:hover,select:hover{border-color:var(--sea)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c76500;outline-offset:3px}
+.primary{background:var(--sea);color:white;border-color:var(--sea)}.led{font-size:.84rem;font-weight:700;color:#115e47;background:#def6e4;border-radius:9px;padding:6px 10px}.led.on{background:#ffdfb4;color:#763a13}
+#agenda{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:17px 0}#agenda button{display:grid;font-size:.81rem;padding:9px 0;gap:4px}#agenda button[aria-pressed=true]{color:white;background:#143f49}#agenda b{font-size:1.3rem;line-height:1.25}#agenda button:first-child{box-shadow:0 0 0 2px #099786}
+.action{justify-content:flex-start;gap:8px}.action button{font-size:.9rem}.toolbar{margin:12px 0 0}
+#atoms{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;align-items:flex-end;margin-top:17px;background:#102e36;border-radius:12px;padding:16px 6px}
+.atom{color:white;flex:1 1 0;min-width:61px;max-width:152px;text-align:center;padding:7px 0;border-radius:9px}
+.atom small{font-size:.76rem;display:block;color:#b9d6d5}
+.atom svg{display:block;width:100%;margin:auto}.atom.active{background:#62452b;color:var(--orange)}.atom.active small{color:#ffe7c6}
+.atom.phase{border-bottom:3px solid #73d5c6}.atom .mono{font-size:.83rem}
+#caption{margin-top:11px;min-height:1.6em;font-weight:600}.note b{color:var(--ink)}
+.panel{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:20px;align-items:start}
+.slider{margin:16px 0 0}output{color:var(--sea);font-weight:bold;font-size:1rem}
+.label{font-size:.89rem;font-weight:650}input[type=range]{width:100%;display:block;accent-color:var(--sea);margin:8px 0;cursor:pointer}input[type=checkbox]{accent-color:var(--sea)}
+.presets{margin:15px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.presets button{font-size:.84rem}
+.score{background:#e8f4ec;border:1px solid #c5e1d3;border-radius:12px;padding:18px}
+.score.bad{background:#fff0e4;border-color:#f0d7c8}.score h3{margin:6px 0}
+.score .num{font-size:1.65rem;letter-spacing:-.06em;font-weight:650}
+#bars{margin:15px 0}.bar{display:grid;grid-template-columns:50px 1fr 66px;align-items:center;gap:9px;font-size:.83rem;margin:6px 0}
+.track{background:#eef1ed;border-radius:3px;height:12px}.fill{height:100%;border-radius:3px;background:#639c97}
+.bar.sel .fill{background:#006c61}.bar.base .fill{background:#315272}.bar strong{text-align:right}
+#budget{color:#233742;font-size:.92rem;margin:14px 0 0}
+table{width:100%;text-align:right;font-size:.91rem;border-collapse:collapse}
+th,td{border-bottom:1px solid #dfe5e1;padding:9px 6px;vertical-align:middle}th{font-size:.83rem;color:var(--muted);line-height:1.26}
+td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}tbody tr.sel{background:#e3f3eb}
+.fail{color:var(--red);font-weight:bold}.pass{color:var(--sea);font-weight:bold}
+summary{cursor:pointer;color:var(--sea);font-weight:650}details{margin-top:12px}details[open] summary{margin-bottom:10px}
+.equation{margin:16px 0;padding:16px;background:#163942;color:#f6faf8;border-radius:11px;font-size:1.12rem}.equation strong{color:var(--orange)}
+footer{border-top:1px solid var(--line);padding:20px 0 36px}footer a{color:var(--sea)}
+@media(max-width:720px){
+main,header>div{padding:0 14px}.top{gap:6px}.top .tag{font-size:.68rem}
+.card{padding:14px}.panel{grid-template-columns:1fr}#agenda{gap:4px}#agenda button{font-size:.71rem}
+button{padding:8px 10px}.action button{font-size:.83rem}#atoms{padding:8px 4px;gap:2px}.atom{min-width:52px;max-width:108px;padding:4px 0}.atom small{font-size:.65rem}
+th,td{font-size:.77rem;padding:8px 3px}.tab{padding:9px}.note{font-size:.84rem}
+h1{margin-top:21px}.slider .label{font-size:.85rem}section{margin:28px 0}.num{font-size:.87rem}
+.priceTable td,.priceTable th{font-size:.74rem;padding:7px 2px}.priceTable td:first-child{width:1%;white-space:nowrap}td.hide,th.hide{display:none}.wide{display:none}
+}
+@media(max-width:365px){.priceTable td,.priceTable th{font-size:.67rem}.action button{padding:7px 8px}#atoms .atom{min-width:50px}td,th{font-size:.71rem}.label{gap:4px}}
+
+#reliefPanel{border-radius:11px;padding:18px;margin-top:12px;background:#163942;color:#f2f7f3}
+#reliefPanel:not([hidden]){display:grid;grid-template-columns: minmax(230px,365px) 1fr;align-items:center;gap:22px}
+#mesh{display:grid;grid-template-columns:repeat(16,1fr);gap:2px}
+#mesh div{aspect-ratio:1;display:grid;place-items:center;font: .79rem monospace;color:#e3eeee;background:#284b53;border-radius:3px}
+#mesh .filled{background:#386b70}
+#mesh .pin{background:#ffc577;color:#102e36;font-weight:900}#mesh .tomorrow{outline:2px solid #87e8b8;outline-offset:-2px}#mesh .eighth{outline:2px solid #dcb4ff;outline-offset:-2px}
+#reliefPanel p{font-size:.91rem}#reliefPanel button{font-size:.87rem}
+@media(max-width:670px){#reliefPanel:not([hidden]){grid-template-columns:1fr;padding:12px}#mesh div{font-size:.7rem}}
+#dialBox{background:#102e36;color:white;text-align:center;padding:8px 8px 19px;border-radius:12px}
+#dial svg{width:100%;max-width:342px;display:block;margin:auto}
+#dialBox .tag{font-size:.77rem;letter-spacing:.04em}
+#spot{font-size:.93rem;margin:6px auto 0}
+#localBars .bar{grid-template-columns:66px 1fr 54px}
+#routing details.card{padding:16px}
+#racePlot svg{display:block;width:100%;margin-top:12px}
+#raceFloor{margin-top:12px}
+#duel .card details{padding:4px 0}
+
+#cornerSlots{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+#cornerSlots button{padding:7px 0}
+#cornerSlots button[aria-pressed=true]{color:white;background:#143f49}
+#cornerOptions{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:.81rem}
+.tinySlots{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;padding:4px;border-radius:4px}
+.tinySlots i{height:9px;background:#dfe8e7;border-radius:2px}
+.tinySlots .mark{background:#105c5b}.tinySlots.match{background:#ffcb83}
+.cornerDiagram{display:block;width:100%;margin:16px auto}
+#raceCert{padding:10px 12px;border-left:3px solid #006c61;background:#e8f4ec}
+#demandPlot svg,#starMap svg,#helixClock svg{display:block;width:100%;margin:16px auto}
+#phaseMap{display:grid;grid-template-columns:30px repeat(4,1fr);gap:5px;margin:12px 0}
+#phaseMap div{align-self:center;text-align:center;font-size:.81rem;font-weight:650}
+#phaseMap button{font:600 .92rem ui-monospace,monospace;padding:10px 0}
+#phaseMap button[aria-pressed=true]{box-shadow:0 0 0 2px #c36920}
+#phaseMap .nope{color:#7b4437;background:#f8f2ec;border-color:#e6d9cd}
+@media(max-width:420px){#phaseMap{gap:4px;grid-template-columns:28px repeat(4,1fr)}#phaseMap button{font-size:.77rem}}
+#starEdit button{padding:7px 10px}#starMap svg{max-width:470px}
+#wellDisplay{margin-top:16px;background:#102e36;color:white;border-radius:12px;padding:8px 14px 14px}
+#wellGraph svg{width:100%;display:block}
+#wellCaption{font-size:.87rem;color:#dbedec}
+#wellCaption .row{margin-top:8px}#wellCaption b{color:#90eed1}
+#wellCaption span{color:white}
+#waveRisks,.riskRow,#wPrices,#waveEvidence{margin:17px 0}
+.riskRow{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:.92rem}
+.riskRow .track{grid-column:span 2;height:8px}
+#wPrices .row{font-size:.89rem;margin:7px 0}
+#mGrid td:not(:first-child){font-size:1.04rem;font-weight:650}
+#waveEvidence{border-left:3px solid #006c61;padding:10px 14px;background:#eef5f1}
+@media(max-width:365px){.riskRow,#wPrices .row{font-size:.81rem}#wellDisplay{padding:7px 9px 10px}}
+</style></head>
+<body>
+<header><div>
+<div class="top"><span class="tag">Let’s break computer science</span><a class="tag" href="#field">Pokus 14 · Tvar pole ↓</a><a class="tag" href="#duel">Šum ↓</a><a class="tag" href="#focus">Jen dnešek ↓</a><a class="tag" href="#particle">Jediná částice ↓</a></div>
+<h1>Kolik stojí jedna změna?</h1>
+<p>Pomyslné zrnko může zůstat v důlku, posunout se do sousedního nebo obíhat po kruhu. Zkus z těchto pohybů postavit kalendář. Pak přidej teplo a rozostři měření.</p>
+</div></header>
+<main>
+<section id="pos">
+<div class="caps">01 / Pohyb</div>
+<h2>Osm míst v čase, jediný pohyb v hmotě</h2>
+<p>Každé políčko přepneš dotykem. Po posunu času se druhé stane prvním. Rozvrh se opakuje dokola. Zařízení samo ukazuje pouze obsazenost právě teď. Ostatní údaje vidíš pro kontrolu.</p>
+<div class="card">
+<div class="row"><label for="design"><b>Uspořádání hmoty</b></label><select id="design"></select></div>
+<div id="agenda"></div>
+<div class="row"><div class="action"><button class="primary" id="tick">Posunout čas →</button><button id="pattern">Střídat</button><button id="empty">Vyprázdnit</button></div><div id="lamp" class="led" aria-live="polite"></div></div>
+<div id="atoms"></div>
+<div class="space"><button id="gridBtn">Vyzkoušet sdílenou plochu 16 × 16</button></div>
+<div id="reliefPanel" hidden><div id="mesh" aria-hidden="true"></div>
+<div><div class="tag">Devět os / detail plochy</div><h3 class="space">Jeden bod, dvě role</h3>
+<p id="meshText" class="space"></p>
+<p>Číslo je začátek čtení. Světlejší místa nesou osmou značku. Z oranžového místa vede krok k fialovému sousedovi, který změní jen tuto značku. Zelený soused posune čas a značku zachová. U zcela plného i prázdného rozvrhu zůstává časový pohyb vypnutý.</p>
+<div class="action space"><button id="moveMark">Přepnout osmou značku</button><button id="moveTime">Posunout čas</button></div>
+<p class="space">Daň za úsporu osy je vysoká. Návrh používá 37 prahů a 299 logických tabulek. Při η = 1 a λ = 0 vychází riziko chyby při čtení celé polohy až 83,55 %. I když započítáme různé polohy se stejnou budoucností jako úspěch, průměrná chyba rozvrhu je 82,40 %. Při otázce „Je teď obsazeno?“ je to 27,33 %.</p>
+</div></div>
+<p id="caption" aria-live="polite"></p>
+<p class="note" id="desc"></p>
+<p class="note">Oranžová označuje poslední pohyb. Tyrkysová čára označuje část, která určuje, odkud čteme. Číslice počítáme od nuly. Při změně uspořádání zachováme rozvrh a přenastavíme začátek. Ukázka pohybu je ideální, chyby prozkoumáš níž.</p>
+</div>
+</section>
+@@WAVE@@
+@@DUEL@@
+<section id="noise">
+<div class="caps">04 / Původní širší srovnání</div>
+<h2>Kdy se pořadí obrátí?</h2>
+<p>Teď povolíme prvkům využít celý vlastní podíl bariér bez předchozí meze tuhosti. Devět možností odpovídá horní ukázce kalendáře. Po 1ns pulzu předpokládáme zachycení v nejbližším důlku. Pro únik k sousednímu dnu používáme Kramersův odhad. Výpočty proto mají jiné meze než souboj výše.</p>
+<p>Všechny návrhy mají stejné celkové okno signálu a stejný rozpočet na udržení poloh. Sledujeme tři rizika. Každé musí samostatně vyjít nejvýš 10⁻⁹. Červená vyřazuje návrh, i kdyby byl levný. Ceny jsou modelové. Při dvou odečtech, držení a pohybu je společná horní mez 4 × 10⁻⁹ pro tyto čtyři příležitosti k chybě.</p>
+<div class="presets"><button id="base">Tichá laboratoř</button><button id="offset">Pootočit o 4°</button><button id="saddle">Platit za každou bariéru</button><button id="flex">Měnit dobu měření</button></div>
+<div class="card panel">
+<div>
+<h3>Podmínky pokusu</h3>
+<div id="sliders"></div>
+<div class="space"><label for="mode" class="label">Jak se platí za čas měření</label>
+<select id="mode"><option value="fixed">Jeden pevný odečet</option><option value="integer">Celé opakované odečty</option><option value="continuous">Plynule nastavitelná doba</option></select></div>
+<details><summary>Upravit modelové ceny</summary>
+<div id="prices"></div>
+<p class="note">Jednotkou je k<sub>B</sub>T při 300 K. Ceny snímačů i logiky jsou volitelné předpoklady. Ostatní koeficienty najdeš v rozpadu ceny.</p>
+</details>
+</div>
+<div>
+<div id="score" class="score" aria-live="polite"></div>
+<div id="bars"></div>
+<p class="note">Délka sloupce ukazuje modelovou energii na příkaz. Cena hardwaru není změřená. Čísla jsou v tisících k<sub>B</sub>T. Pomlčka znamená nesplněnou podmínku. Změň λ nebo zlevni B11 a sleduj pořadí.</p>
+<p id="budget"></p>
+</div>
+</div>
+<div class="card tab">
+<div class="row"><h3>Nejhorší případ</h3><span class="note">Požadavek ≤ 10⁻⁹ v každém sloupci</span></div>
+<table class="priceTable space"><thead><tr><th>Tvar</th><th>Únik<br>za 1 s</th><th>Chyba<br>odečtu</th><th>Chyba<br>kroku</th><th>Doba<br>čtení ×</th><th class="hide">Síla<br>pulzu ×</th></tr></thead><tbody id="risk"></tbody></table>
+<p class="note space">Při navýšení síly zkracujeme impulz ve stejném poměru. Při pevném odečtu sílu neměníme. Pro osm úhlů uvádíme konzervativní horní odhad chyby čtení. Únik zahrnuje i návrat po přeskoku. Čas a energie nejsou měřené na fyzickém čipu.</p>
+<details><summary id="breakTitle">Rozpad ceny</summary><div id="breakdown"></div></details>
+<details><summary>Co přesně měníš</summary>
+<p><b>Šum η.</b> Směrodatná odchylka detektoru vůči jednotkové hodnotě. Teplo chvěje polohou v důlku zvlášť. Delší odečet tlumí jen nezávislou část šumu.</p>
+<p><b>Odchylka směru.</b> Společná neopravená chyba osy odečtu u kruhových prvků. Přímku neotáčíme.</p>
+<p><b>Cena dalších bariér λ.</b> Na nule platíme výšku potenciálu jednou za celý prvek. Na jedničce ji platíme pro každý průchod mezi sousedy zvlášť. Pevnou zásobu 550 k<sub>B</sub>T dělíme mezi tolik efektivních bariér. Výsledek závisí na skutečném materiálu.</p>
+<p><b>Zpoždění.</b> Zkoušíme obě znaménka odchylky trvání impulzu. Nominální délka je 1 ns. Cena je jmenovitá. Nezapočítává energii neúspěšných pokusů, které jsme vyřadili.</p>
+<p>Čtení se řídí nejhorším stavem. Odečet kontroluje úplnou polohu, i když některé záměny zachovají stejný rozvrh. Při plynulém měření je cena úměrná délce integrace. Počet rozhodnutí na jejím konci zůstane stejný. Celé opakované odečty průměrují fyzický signál před tímto rozhodnutím. Ztracenou polohu tím neobnovíme.</p>
+</details>
+</div>
+</section>
+@@ROUTE@@
+<section>
+<div class="caps">06 / Hranice</div>
+<h2>Jak může pět prvků potřebovat jedenáct směrů?</h2>
+<p>Uvažuj dvě obsazená sousední místa. Můžeš změnit kterékoli z osmi míst. Další dvě různé možnosti známe z předchozího a příštího okamžiku. Máme deset sousedů. Jeden kruh nabízí jen dva směry pohybu, takže potřebujeme nejméně pět kruhů, pokud používáme jen kruhy.</p>
+@@CORNERS@@
+<div class="equation"><strong>28 + 16 + 2 = 46</strong> různých výsledků ve dvou krocích. Deset dvojstavových směrů nabízí jen <strong>45</strong> dvojic.</div>
+<p>Každou hranici na přímce můžeme pro důkaz označit podle toho, na které straně se bod nachází. U kruhu se sudým počtem poloh tak označíme dvojice protilehlých hranic. Každý krok změní jedinou značku. Odtud plyne nejméně 11 potřebných značek. Pro skutečnou výrobu tím nepředepisujeme jedenáct součástek.</p>
+<p>Pokud na přímkách potřebujeme aspoň dvě rozhraní za sebou, pak je nutné překročit aspoň <strong>dvanáct</strong> různých předělů. V prostoru devíti dvojic a jedné trojice chybí po posunu a úpravách dva volné směry tam, kde smí chybět nejvýš jeden. Celý důkaz je v souboru REZY.md.</p>
+<details><summary>Proč čtyři polohy mohou remizovat, osm už platí víc</summary>
+<p>Má-li být odstup od každé hranice aspoň jedna jednotka, čtyři rovnoměrné polohy na kruhu potřebují poloměr √2. Cena ve druhé mocnině je 2, stejně jako dva nezávislé směry. Osm poloh potřebuje poloměr 1/sin(π/8). Cena je 6,83 za čtyři rozlišovací přímky. Na přímce se třemi polohami je to 4 za dvě značky.</p>
+<p>U konečných přímek je potřeba nejméně devět os. Uspořádání se dvěma šestnáctipolohovými přímkami a sedmi krátkými přímkami dokazuje, že devět stačí. Při omezení na tři, čtyři nebo osm poloh na osu mám konstrukci s deseti osami. U tří poloh je deset nutných i tehdy, když čas sdílí libovolný počet pevných značek a umožníme jim všechna společná nastavení fáze. Otázku devíti os s úplně volnou vnitřní geometrií při těchto nižších stropech tento důkaz neřeší.</p>
+</details>
+</section>
+<section>
+<div class="caps">07 / Dva skutečné čipy Ember</div>
+<h2>Co opravdu ukázala hmota</h2>
+<p>Rozhodovací prahy jsem určil podle prvního čipu a na druhém je ponechal beze změny. Cíle jsou rozmístěné rovnoměrně na přímce. Sloupec vpravo počítá skupiny, ve kterých selhal alespoň jeden ze šestnácti odečtů.</p>
+<div class="card tab"><table><thead><tr><th>Polohy</th><th>Chyby</th><th>Nejhorší<br>poloha</th><th>Zasažené<br>skupiny</th></tr></thead><tbody id="ember"></tbody></table>
+<p class="note space">Původní měření provedli Anjiang Wei a kol. pro PBA, ICCAD 2023. Jde o kvantované odečty přibližně po sekundě. Data neříkají, kolik stál přesun, a nepopisují fázi. Nulový počet chyb v malém souboru nestačí k ověření spolehlivosti jedna ku miliardě.</p></div>
+</section>
+@@FOCUS@@
+@@JUNCTION@@
+<footer class="foot"><span>Lokální laboratoř · 15. 12. 2026 · Bez připojení</span><a href="#pos">Zpět k pohybu ↑</a></footer>
+</main>
+<script>
+'use strict';
+const DB=@@DATA@@;
+const $=s=>document.getElementById(s),pi=Math.PI, D=DB.items, keys=Object.keys(D),limit=1e-9;
+const f=(v,k=2)=>Number(v).toLocaleString('cs-CZ',{minimumFractionDigits:k,maximumFractionDigits:k});
+const sci=x=>x==null||!Number.isFinite(x)?'–':x===0?'0':x>0.01?f(x,3):x.toExponential(2).replace('.',',').replace('e-','e−');
+const q=a=>+a.slice(1),circle=a=>a[0]=='C';
+const labels={Relief:'Reliéf · dvě přímky se společnou rolí',B11:'B11 · 11 dvojic poloh',P3:'P3 · čtverec 3 × 3',P4:'P4 · obdélník 4 × 2',P8:'P8 · obdélník 8 × 2',C4:'C4 · pět kruhů a dvě polohy',C8:'C8 · pět kruhů po osmi',Mix:'Mix · čtyři kruhy po 4 a jeden po 8',Rotor:'Rotor · osm dvojic a jeden kruh'};
+const notes={Relief:'Prvních sedm poloh nese sedm značek. Dvě poslední souřadnice společně rozhodují o čase i osmé značce.',B11:'Každý bod má jen dvě krajní polohy. Tři poslední určují okamžik v cyklu.',P3:'Poslední dvojice poloh obchází obvod čtverce. Střed se nepoužívá. Přeskočit z jednoho konce přímky na druhý nejde.',P4:'Čas obchází obdélník o stranách čtyři a dvě polohy.',P8:'Čas obchází šestnáct poloh. Stejná odpověď se vrátí už po osmi krocích.',C4:'Každý z prvních čtyř kruhů ovládá dvě místa. Začátek čtení určuje poslední kruh společně s jednou přímkou.',C8:'V každém kruhu je osm poloh. První čtyři kruhy opakují tentýž význam po půlotáčce.',Mix:'První čtyři kruhy mají po čtyřech polohách. Každý spravuje dvě místa. Poslední kruh má osm poloh a otáčí se s časem.',Rotor:'Osm dvojic poloh drží rozvrh. Kruh určuje, kde je právě teď.'};
+for (const k of keys) $('design').add(new Option(labels[k],k));
+$('design').value='Mix';
+let gcell=0,pos=0,coords=[],chosen='Mix',recent=-1;
+function seq(p){return [0,1,3,2][p%4]}
+function readAgenda(){
+ let d=D[chosen],w=0;
+ for(let j=0;j<d.marks;j++) w|=d.marks!==4?coords[j]<<j:seq(coords[j])<<(2*j);
+ if(chosen==="Relief")w|=DB.relief[gcell][1]<<7;
+ return ((w>>(pos%8))|(w<<(8-pos%8)))&255;
+}
+function setup(w){
+ pos=0;recent=-1;chosen=$('design').value;const d=D[chosen];
+ if(chosen==='Relief'){
+   gcell=DB.relief.findIndex(([p,b])=>p===0 && b===(w>>7));
+   coords=Array.from({length:7},(_,i)=>(w>>i)&1).concat([gcell>>4,gcell%16]);return;
+ }
+ coords=Array.from({length:d.marks},(_,i)=>d.marks===8?(w>>i)&1:[0,1,3,2].indexOf((w>>(2*i))&3)).concat(d.tour[0]);
+}
+function step(i){
+ let d=D[chosen],w=readAgenda();recent=-1;
+ if(chosen==='Relief'){
+   if(i===8&&(w===0||w===255)) return;
+   if(i<8&&(pos+i)%8!==7){recent=(pos+i)%8;coords[recent]^=1;return}
+   let next=DB.relief[gcell][i===8?3:2];recent=next%16===gcell%16?7:8;
+   gcell=next;pos=DB.relief[next][0];coords[7]=next>>4;coords[8]=next%16;return;
+ }
+ if(i===8){
+  if(w!==0&&w!==255){
+   pos=(pos+1)%d.tour.length;
+   d.tour[pos].forEach((value,k)=>{let j=k+d.marks;if(value!==coords[j])recent=j;coords[j]=value});
+  }
+ }else{
+  let j=(i+pos)%8;
+  if(d.marks===8){recent=j;coords[j]^=1}
+  else {let h=j>>1,n=q(d.axes[h]);recent=h;coords[h]=(coords[h]+n+((coords[h]&1)===(j&1)?1:-1))%n}
+ }
+}
+function drawAtom(a,j){
+ const n=q(a),k=coords[j],phase=j>=D[chosen].marks;
+ const C=circle(a),color=recent===j?'#ffbf6f':'#a0e9ce',g='#638890';
+ let svg=C?'<circle cx="50" cy="50" r="36" fill="none" stroke="'+g+'" stroke-width="2.5"/>':'<path d="M50 14 V86" stroke="'+g+'" stroke-width="2.5"/>';
+ let points=Array.from({length:n},(_,i)=>[C?50+36*Math.sin(2*pi*i/n):50,C?50-36*Math.cos(2*pi*i/n):86-72*i/(n-1)]);
+ if(C)svg+='<path d="M50 50 L'+points[k].join(' ')+'" stroke="'+color+'" stroke-width="3"/>';
+ for(let z=0;z<n;z++){
+  let [x,y]=points[z],r=z===k?(n===16?4.8:n>=8&&!C?6.6:9.5):(n===16?1.8:n>=8&&!C?2.8:4.7);
+  svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(z===k?color:g)+'"/>';
+ }
+ return '<div class="atom'+(phase?' phase':'')+(recent===j?' active':'')+'"><small>'+(phase?(chosen==='Relief'?'plocha':'čas'):D[chosen].marks!==4?'#'+j:(2*j)+' / '+(2*j+1))+'</small><svg aria-hidden="true" viewBox="0 0 100 100">'+svg+'</svg><div class="mono">'+a+' · '+k+'</div></div>';
+}
+function show(msg){
+ let x=readAgenda(),d=D[chosen];
+ [...$('agenda').children].forEach((el,j)=>{
+   const b=(x>>j)&1;
+   el.innerHTML=(j?'+'+j:'Teď')+'<b>'+(b?'●':'○')+'</b>';
+   el.setAttribute('aria-pressed',String(!!b));
+   el.setAttribute('aria-label',(j?'Za '+j+' kroků':'Teď')+(b?', obsazeno':', volno'));
+ });
+ $('atoms').innerHTML=d.axes.map(drawAtom).join('');
+ $('lamp').textContent=x&1?'Obsazeno':'Volno';$('lamp').className='led'+(x&1?' on':'');
+ $('desc').textContent=notes[chosen];
+ $('gridBtn').hidden=chosen==='Relief';$('reliefPanel').hidden=chosen!=='Relief';
+ if(chosen==='Relief'){
+  const [p,mark,e,t]=DB.relief[gcell];
+  $('mesh').innerHTML=DB.relief.map(([h,b],i)=>'<div class="'+(b?'filled ':'')+(i===gcell?'pin':i===e?'eighth':i===t?'tomorrow':'')+'">'+h+'</div>').join('');
+  $('meshText').textContent='Poloha ['+(gcell>>4)+', '+gcell%16+']. Čteme od '+p+'. Osmá značka je '+(mark?'obsazená.':'volná.');
+ }
+ $('caption').textContent=msg|| (recent===-1?'Prázdný i zcela plný rozvrh smí zůstat stát.':'Jeden krok. Pohnul se prvek číslo '+(recent+1)+'.');
+}
+for(let j=0;j<8;j++){let el=document.createElement('button');el.onclick=()=>{step(j);show()};$('agenda').append(el)}
+$('tick').onclick=()=>{step(8);show()};
+$('empty').onclick=()=>{setup(0);show('Všechna místa jsou volná.')};
+$('pattern').onclick=()=>{setup(85);show('Teď zkus posunout čas.')};
+$('gridBtn').onclick=()=>{$('design').value='Relief';$('design').onchange()};
+$('moveMark').onclick=()=>{step((7-pos)%8);show()};
+$('moveTime').onclick=()=>{step(8);show()};
+$('design').onchange=()=>{setup(readAgenda());show('Stejný rozvrh v novém uspořádání.');render()};
+function slider(id,label,lo,hi,st,value,unit='',box='sliders'){
+ let el=document.createElement('div');el.className='slider';
+ el.innerHTML='<div class="label"><label for="'+id+'">'+label+'</label><output id="'+id+'out" for="'+id+'"></output></div><input id="'+id+'" min="'+lo+'" max="'+hi+'" step="'+st+'" value="'+value+'" type="range"/>';
+ $(box).append(el);
+ $(id).oninput=render;$(id).format=()=>{ $(id+'out').value=f(+$(id).value,st<1?2:0)+unit };
+}
+slider('eta','Šum detektoru η',.3,1.4,.01,.8);
+slider('angle','Odchylka směru',0,12,.1,0,'°');
+slider('lam','Cena dalších bariér λ',0,1,.01,0);
+slider('drift','Odchylka délky impulzu ±',0,25,1,0,' %');
+slider('rotor','Reference na jeden kruh',0,10000,100,1000,'','prices');
+slider('saving','Sleva z celého účtu B11',0,40,1,0,' %','prices');
+slider('sampling','Měření jedné osy',0,15000,100,5000,'','prices');
+slider('comp','Jedno prahové rozhodnutí',0,8000,100,2000,'','prices');
+slider('fan','Změna na zatíženém výstupu',0,2000,50,500,'','prices');
+$('mode').onchange=render;
+// Gaussian survivor via the convergent erf series near 0 and the continued
+// fraction for the Mills ratio in the tails. All terms in the series are positive.
+function Q(x){
+ if(x<0)return 1-Q(-x);
+ if(x>38)return 0;
+ let g=Math.exp(-.5*x*x)*.3989422804014327;
+ if(x<2.5){let term=x,v=term;for(let j=3;j<=61;j+=2){term*=x*x/j;v+=term}return .5-g*v}
+ let r=0;for(let j=50;j>=1;j--)r=j/(x+r);return g/(x+r)
+}
+function equilibrium(b){
+ let nodes=[],W=0;
+ DB.nodes.forEach((v,i)=>{let a=DB.weights[i]*Math.exp(-b*Math.sin(pi*v)**2);for(let u of [-v,v]){nodes.push([u,a]);W+=a}});
+ return nodes.map(([u,a])=>[u,a/W])
+}
+function prob(list){return -Math.expm1(list.reduce((s,p)=>s+Math.log1p(-Math.max(0,Math.min(p,1))),0))}
+function estimate(k,options){
+ const {eta,angle,lam,drift,mode,rotor,saving,sampling,comp,fan}=options;
+ const d=D[k],ax=d.axes,m=ax.length,rings=ax.filter(circle).length,eq=[...new Set(ax)];
+ const edges=a=>circle(a)?q(a):q(a)-1;
+ let bonds=ax.reduce((s,a)=>s+edges(a),0),b=550/(m+lam*(bonds-m)),spots=equilibrium(b);
+ let escape=Math.max(...d.panel.map(line=>-Math.expm1(-line.reduce((u,n,i)=>u+n*pi*b*1e9/d.drive[ax[i]]*Math.exp(-b),0))));
+ function err(noise){
+  const t=Math.sqrt(520/d.W)/noise;
+  let p={};
+  for(let a of eq){
+   let end=0,mid=0;
+   if(circle(a)){
+    const th=pi/q(a),med=t/Math.sin(th);
+    for(let [u,w] of spots){
+     const z=2*th*u+pi*angle/180;
+     let r=Q(med*Math.sin(th+z)),v=Q(med*Math.sin(th-z));
+     end+=w*(a==='C4'?r+v-r*v:Math.min(1,r+v))
+    }
+    mid=end
+   }else{
+    for(let [u,w] of spots){end+=w*Q(t*(1-2*Math.max(u,0)));mid+=2*w*Q(t*(1-2*u))}
+   }
+   p[a]=[end,mid];
+  }
+  return Math.max(...d.panel.map(line=>prob(line.map((n,j)=>p[ax[j]][n-1]))))
+ }
+ function pulse(mult){
+  let worst=0;
+  for(let [a,two] of d.motion){
+   for(let delta of (drift===0?[0]:[-drift,drift])){
+    let s=Math.sqrt(d.drive[a]*mult/(2*(1+delta))),loss=0;
+    for(let [u,w] of spots)loss+=w*(Q((.5+u+delta)*s)+(two?Q((.5-u-delta)*s):0));
+    worst=Math.max(worst,loss)
+   }
+  }
+  return worst;
+ }
+ function solve(fun,min){
+  if(fun(min)<=limit)return min;
+  let l=min,h=1;
+  while(fun(h)>limit&&h<128)h*=2;
+  if(fun(h)>limit)return Infinity;
+  for(let j=0;j<27;j++){let c=(l+h)*.5;if(fun(c)<=limit)h=c;else l=c}
+  return h
+ }
+ let r=1,w=1;
+ if(mode!=='fixed'&&escape<=limit){
+   r=solve(v=>err(eta/Math.sqrt(v)),1e-4);
+   if(mode==='integer')r=Math.ceil(r);
+   w=solve(pulse,1)
+ }
+ let finite=isFinite(r)&&isFinite(w);
+ let obs=finite?err(eta/Math.sqrt(r)):err(eta),act=finite?pulse(w):pulse(1);
+ const good=finite&&Math.max(obs,act,escape)<=limit*1.0000001;
+ const P=DB.price;
+ let a=0;
+ for(let [t,inner,y] of d.motion)a+=y*(P.drive+(d.drive[t]*w+2*b*(1+lam*(edges(t)-1)))/P.efficiency);
+ let columns=[520*r,2*r*(m+rings)*sampling,2*d.senses*comp,2*m*(P.direction+P.latch),P.fabric*d.lc+fan*d.loaded,a,rotor*rings,bonds*P.edge_reserve,P.common];
+ let total=columns.reduce((v,p)=>v+p,0);
+ const credit=k==='B11'?total*saving/100:0;
+ columns.push(-credit);total-=credit;
+ return {k,escape,obs,act,good,r,w,total,columns,b}
+}
+function options(){let out={mode:$('mode').value};for(let el of document.querySelectorAll('#noise input[type=range]')){out[el.id]=+el.value;el.format()}out.drift/=100;return out}
+function render(){
+ let opt=options(),arr=keys.map(k=>estimate(k,opt)),ref=arr[0],me=arr.find(x=>x.k===chosen);
+ let sorted=arr.filter(x=>x.good).sort((a,b)=>a.total-b.total);
+ let best=sorted[0],mx=Math.max(...sorted.map(x=>x.total),1);
+ let msg='Změň šum nebo způsob měření.';
+ if(best&&ref.good)msg=best.k==='B11'?'Reference má nejnižší modelovou cenu.':'O '+f(100*(1-best.total/ref.total),1)+' % levnější než B11 v tomto scénáři.';
+ if(best&&!ref.good)msg='B11 nesplňuje požadovanou spolehlivost.';
+ $('score').className=best?'score':'score bad';
+ $('score').innerHTML='<div class="small">Výsledek modelu</div><h3>'+(best?labels[best.k]:'Nikdo nesplnil podmínky')+'</h3>'+(best?'<div class="num">'+f(best.total/1000,1)+' tis. k<sub>B</sub>T</div>':'')+'<p>'+msg+'</p>';
+ $('bars').innerHTML=arr.map(x=>'<div class="bar '+(x.k===chosen?'sel':x.k==='B11'?'base':'')+'"><b>'+x.k+'</b><div class="track"><div class="fill" style="width:'+(x.good?100*x.total/mx:0)+'%"></div></div><strong>'+(x.good?f(x.total/1000,1):'–')+'</strong></div>').join('');
+ $('budget').innerHTML='<b>'+chosen+'</b> má '+D[chosen].axes.length+' pohyblivých prvků. O poloze rozhoduje '+D[chosen].senses+' prahů. Na jednu bariéru připadá '+f(me.b,1)+' k<sub>B</sub>T.';
+ const risk=v=>'<td class="'+(v>limit?'fail':'pass')+'">'+sci(v)+'</td>';
+ $('risk').innerHTML=arr.map(x=>'<tr class="'+(x.k===chosen?'sel':'')+'"><td>'+x.k+'</td>'+risk(x.escape)+risk(x.obs)+risk(x.act)+'<td>'+(isFinite(x.r)?f(x.r,2):'>128')+'</td><td class="hide">'+(isFinite(x.w)?f(x.w,2):'>128')+'</td></tr>').join('');
+ $('breakTitle').textContent='Rozpad ceny pro '+chosen+' a B11';
+ const cols=['Signál','Měření os','Porovnání','Volba směru a zachycení','Rozhodovací logika','Buzení a obnova bariér','Úhlové reference','Rezerva na bariéry','Společné řízení','Sleva B11'];
+ $('breakdown').innerHTML='<table><thead><tr><th>Položka v kBT</th><th>'+chosen+'</th><th>B11</th></tr></thead><tbody>'+cols.map((c,i)=>'<tr><td>'+c+'</td><td>'+f(me.columns[i],0)+'</td><td>'+f(ref.columns[i],0)+'</td></tr>').join('')+'</tbody></table><p class="note space">Při nesplnění podmínek jde pouze o rozklad neúspěšného pokusu. Při ztrátě polohy v klidu nemá smysl prodlužovat čtení. Laboratoř hledá prodloužení nejvýše 128×. Zaokrouhlení může změnit poslední číslici.</p><p class="note">V modelu platíme dvakrát za čtení, za 700 + 300 kBT na řízený směr, 50 za osazený logický prvek, 2 500 za spuštění pohybu, 10 za průchod mezi sousedy a 20 000 za společnou režii. Účinnost pohonu je 25 %. Vnější provozní příkon v klidu je v ukázce nulový pro všechny. Trvalá spotřeba, chlazení nebo kalibrace skutečné desky mohou pořadí změnit.</p>';
+}
+function preset(v){
+ let a={eta:.8,lam:0,angle:0,drift:0,rotor:1000,saving:0,sampling:5000,comp:2000,fan:500,mode:'fixed',...v};
+ for(const [k,val] of Object.entries(a))$(k).value=val;
+ render()
+}
+$('base').onclick=()=>preset({});$('offset').onclick=()=>preset({angle:4});
+$('saddle').onclick=()=>preset({lam:1});$('flex').onclick=()=>preset({mode:'continuous',eta:1});
+$('ember').innerHTML=DB.ember.map(r=>'<tr><td>'+r.q+'</td><td>'+r.errors+' / '+r.n+'</td><td>'+f(100*r.worst,2)+' %</td><td>'+r.hit_groups+' / '+r.groups+'</td></tr>').join('');
+setup(3);show('Dvě sousední schůzky. Zkus posunout čas.');render();
+@@WAVEJS@@
+@@DUELJS@@
+@@ROUTEJS@@
+@@CORNERSJS@@
+@@FOCUSJS@@
+@@DEMANDJS@@
+@@JUNCTIONJS@@
+</script></body></html>

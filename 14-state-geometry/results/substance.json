@@ -1,0 +1,101 @@
+{
+  "lower": {
+    "multilevel_at_1": 3.36367314e-09,
+    "nine_at_1": 2.072883028942e-05,
+    "nine_at_133488": 1.0000835e-09,
+    "ten_with_w16_at_1": 4.46480148547e-06,
+    "ten_with_w16_at_125108": 1.00021166e-09,
+    "five_at_1": 1.18614714e-09,
+    "five_at_100412": 1.00015624e-09,
+    "slope_only_16": 1.85017793e-09,
+    "slope_only_18": 5.24943121e-09
+  },
+  "upper": [
+    {
+      "design": "B11",
+      "cap": 1.0,
+      "elements": 11,
+      "squared_budget_upper": 11.0,
+      "pin_kBT": 550.0,
+      "max_slope_factor": 1.0,
+      "hold_upper": 8.247e-13,
+      "types": [
+        {
+          "medium": "P2",
+          "count": 11,
+          "pitch2": "1",
+          "beta": "50"
+        }
+      ]
+    },
+    {
+      "design": "C4",
+      "cap": 1.0,
+      "elements": 6,
+      "squared_budget_upper": 10.999999999999993,
+      "pin_kBT": 550.0,
+      "max_slope_factor": 1.0,
+      "hold_upper": 6.8268e-13,
+      "types": [
+        {
+          "medium": "C4",
+          "count": 5,
+          "pitch2": "1233700550136169/1000000000000000",
+          "beta": "50"
+        },
+        {
+          "medium": "P2",
+          "count": 1,
+          "pitch2": "1",
+          "beta": "50"
+        }
+      ]
+    },
+    {
+      "design": "Mix",
+      "cap": 1.00413,
+      "elements": 5,
+      "squared_budget_upper": 10.999999999888248,
+      "pin_kBT": 485.8498409569197,
+      "max_slope_factor": 0.9322627848835617,
+      "hold_upper": 9.9974464e-10,
+      "types": [
+        {
+          "medium": "C4",
+          "count": 4,
+          "pitch2": "86197924879/100000000000",
+          "beta": "8655392230875027/200000000000000"
+        },
+        {
+          "medium": "C8",
+          "count": 1,
+          "pitch2": "83435900763/100000000000",
+          "beta": "8378049103315119/200000000000000"
+        }
+      ]
+    },
+    {
+      "design": "P3",
+      "cap": 1.25109,
+      "elements": 10,
+      "squared_budget_upper": 11.0,
+      "pin_kBT": 461.3493230727091,
+      "max_slope_factor": 1.043248634287452,
+      "hold_upper": 9.9987834e-10,
+      "types": [
+        {
+          "medium": "P2",
+          "count": 8,
+          "pitch2": "2172944159/3125000000",
+          "beta": "271854870788331/6250000000000"
+        },
+        {
+          "medium": "P3",
+          "count": 2,
+          "pitch2": "2123930841/3125000000",
+          "beta": "265722863586669/6250000000000"
+        }
+      ]
+    }
+  ]
+}

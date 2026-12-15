@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "design": "B11",
+      "eta": 0.8,
+      "read_upper": 8.9807e-13,
+      "union_upper": 4.88127e-12
+    },
+    {
+      "design": "C4",
+      "eta": 0.8,
+      "read_upper": 1.929e-13,
+      "union_upper": 3.32891e-12
+    },
+    {
+      "design": "Mix",
+      "eta": 0.8,
+      "gain_tol": 0.0,
+      "read_upper": 2.5544956e-10,
+      "union_upper": 8.7796741e-10
+    },
+    {
+      "design": "Mix",
+      "eta": 0.81,
+      "gain_tol": 0.0,
+      "read_upper": 3.9838937e-10,
+      "union_upper": 1.16384703e-09
+    },
+    {
+      "design": "Mix",
+      "eta": 0.79,
+      "gain_tol": 0.01,
+      "read_upper": 1.7264143e-10,
+      "union_upper": 8.9659124e-10
+    }
+  ],
+  "failures": {
+    "delay_04": 1.187361e-09,
+    "angle_5_at_07": 1.99182608e-09,
+    "eta_1": 3.164321165e-08
+  }
+}

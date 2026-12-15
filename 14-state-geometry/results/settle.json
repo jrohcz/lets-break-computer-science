@@ -1,0 +1,78 @@
+{
+  "eta": "7/10",
+  "pulse_ns": "28/25",
+  "bins": 2048,
+  "unit": "1000000000000000000000000000000",
+  "cases": [
+    {
+      "design": "B11",
+      "read": 2.74e-15,
+      "move": 2.26041e-12,
+      "detail": [
+        {
+          "medium": "P2",
+          "read": 2.5e-16,
+          "capture": 1.34941e-12,
+          "extra": 1.51e-15
+        }
+      ]
+    },
+    {
+      "design": "C4",
+      "read": 4.3e-16,
+      "move": 2.26041e-12,
+      "detail": [
+        {
+          "medium": "C4",
+          "read": 4e-17,
+          "capture": 7.335e-14,
+          "extra": 2e-17
+        },
+        {
+          "medium": "P2",
+          "read": 2.5e-16,
+          "capture": 1.34941e-12,
+          "extra": 1.51e-15
+        }
+      ]
+    },
+    {
+      "design": "Mix",
+      "read": 2.08436e-12,
+      "move": 9.594923e-11,
+      "detail": [
+        {
+          "medium": "C4",
+          "read": 4.643e-13,
+          "capture": 4.61823e-11,
+          "extra": 1.3178e-13
+        },
+        {
+          "medium": "C8",
+          "read": 2.2717e-13,
+          "capture": 9.471414e-11,
+          "extra": 3.256e-13
+        }
+      ]
+    },
+    {
+      "design": "P3",
+      "read": 2.312382e-11,
+      "move": 9.2478599e-10,
+      "detail": [
+        {
+          "medium": "P2",
+          "read": 1.52749e-12,
+          "capture": 5.826011e-10,
+          "extra": 6.83237e-12
+        },
+        {
+          "medium": "P3",
+          "read": 5.45196e-12,
+          "capture": 9.1206327e-10,
+          "extra": 1.181323e-11
+        }
+      ]
+    }
+  ]
+}

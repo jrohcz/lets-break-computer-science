@@ -1,0 +1,32 @@
+<div class="card panel" id="bends">
+<div>
+<h3>Smí čas v půli cesty zatočit?</h3>
+<p class="space">Na pěti kruzích má každý bod deset sousedů. Od chvíle o krok dřív vede jedna cesta do přítomnosti. Zbývá devět možností. Totéž platí pro okamžik o krok později, pokud se časová řada neopakuje po jednom nebo dvou krocích.</p>
+<svg viewBox="0 0 360 184" aria-label="Při změně osy by se minulost a budoucnost musely setkat také na čtvrtém rohu čtverce." role="img" class="cornerDiagram">
+<rect width="360" height="184" rx="12" fill="#102e36"/>
+<path d="M92 135V46H252" stroke="#aee7bd" stroke-width="3.6" fill="none"/>
+<path d="M92 135H252V46" stroke="#ffc577" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+<path d="M86 89l6 -10 6 10M166 40l10 6 -10 6" fill="none" stroke="#aee7bd" stroke-width="3.4"/>
+<g fill="#aee7bd"><circle cx="92" cy="135" r="6"/><circle cx="92" cy="46" r="6"/><circle cx="252" cy="46" r="6"/></g>
+<circle cx="252" cy="135" r="16" stroke="#ffc577" stroke-width="1.8" fill="#102e36"/>
+<g text-anchor="middle" fill="#fff" font-size="14" font-weight="600">
+<text x="92" y="24">Teď</text><text x="252" y="24">Potom</text>
+<text x="92" y="163">Předtím</text><text x="252" y="141" fill="#ffc577" font-size="18">?</text>
+<text x="252" y="172" fill="#ffc577" font-size="13">Společný soused</text>
+</g></svg>
+<p class="note">Kdyby se ve druhém kroku pohnul jiný prvek, dokončil by se čtverec. Do čtvrtého rohu by se musela vejít jedna z možností z každé strany. Existuje rozvrh společný oběma seznamům?</p>
+</div>
+<div>
+<h3>Změň přítomnost</h3>
+<div id="cornerSlots" class="space"></div>
+<div class="presets"><button id="cornerPair">Dvě vedle sebe</button><button id="cornerOne">Jediná</button><button id="cornerNow">Z horní ukázky</button></div>
+<div class="space" id="cornerOptions"></div>
+<p class="note space">Každý řádek je celý možný rozvrh. Dnešek je vlevo. Oranžově jsou možnosti na obou stranách.</p>
+<div id="cornerResult" class="score space" aria-live="polite"></div>
+</div>
+</div>
+<p class="space">U 192 z 256 rozvrhů čtvrtý roh nemá řešení. Stačí sledovat dvě sousední schůzky. Po každém posunu zůstávají vedle sebe, takže se po celou dobu musí hýbat týž prvek. Oběh se uzavře po násobku osmi poloh.</p>
+<details><summary>Jak z toho vyjdou čtyři dvojice a přesná mez šesti prvků při šumu</summary>
+<p>Podél časového kruhu se počet značek nemění. Osm ostatních pohybů musí být úpravy. Všechny sousední řady proto existují a mají opačnou sudost počtu značek. Tímto argumentem projdeme celou sestavu. Ve čtverci dvou úprav se musejí protilehlé změny týkat téhož místa. Na každém z dalších čtyř kruhů se proto střídají právě dvě značky, každá po oběhu suděkrát.</p>
+<p>Pět prvků potřebuje nejméně čtyři čtyřpolohové kruhy a jeden osmipolohový. Při našem společném okně a η = 1 už nejhůře rozlišitelná sousední dvojice dává chybu aspoň 1,592 × 10⁻⁹. To platí i při znalosti samotné tepelné výchylky. Šest prvků stačí. V souboji se stejnou tuhostí vyzkoušej C4 s přesným natočením. Úplný důkaz obsahují PET.md a PRIMKY.md ve staženém balíčku.</p>
+</details>
