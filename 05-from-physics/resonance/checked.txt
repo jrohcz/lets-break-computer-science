@@ -1,0 +1,19 @@
+rational checks passed, displayed values rounded
+unobserved sites 25 minimum touched 1310
+max exterior difference <= 7.602633262e-08
+preparations 48 nonzero times 57 samples 2736
+cosine coefficient l1 1.508958549
+filter count bound 0.0001946202623
+spatial alias count bound 8.432360565e-19
+read error count bound 0.04355706857
+total count bound 0.04375168883
+width budget 6.00 | 4096 inputs | observed span 6.000000 | commutator norm 0.000000 | diagonal OK
+width budget 6.08 | 4096 inputs | observed span 6.074989 | commutator norm 0.006758 | diagonal OK
+all 256 four-site detunings passed, dense vs propagated returns < 2e-11
+screen finite check: 401 times, exterior < 1e-10, full access > 1
+case | oracle | distributed estimate | worst signed errors | uniform estimate
+all qualified | 32768 | 32767.99998 | [32767.95642, 32768.04353] | 32767.99989
+all absent | 0 | 0.00000 | [-0.04355, 0.04355] | 0.00000
+alternating | 16384 | 16384.00000 | [16383.95645, 16384.04355] | 12410.41398
+mixed | 4048 | 4048.00000 | [4047.95645, 4048.04355] | 3765.64067
+one edit | 4047 | 4047.00000 | [4046.95645, 4047.04355] | 3764.75300

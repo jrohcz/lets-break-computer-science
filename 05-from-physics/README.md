@@ -17,6 +17,7 @@ This is a research notebook. The initial hypothesis is a question, not a conclus
 - [Reboot recovery and live migration using a 13-byte medium](durable-calendar/README.md)
 - [Geometry, communication and two different errors](geometry/README.md)
 - [Arithmetic tensor geometry, mixed alphabets and a simulated ternary intersection circuit](geometry/radix/README.md)
+- [A count in a wave spectrum, and how it can escape detection](resonance/README.md) · [Český pokus](resonance/pokus.html)
 - [17 candidate machines](machine/README.md), [frozen predictions](machine/frozen.json) and [held-out results](machine/RESULTS.md)
 - [Address locality and memory size on a virtual CPU](scale/README.md)
 - [Reanalysis of simultaneous CPU and module-level power measurements](energy/README.md)

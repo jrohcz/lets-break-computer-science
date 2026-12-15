@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jedna změna v řetězci · Fyzika výpočtu</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f2eb;color:#172e32;font:16px/1.53 system-ui,sans-serif}
+main{width:min(960px,94%);margin:28px auto 42px}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(28px,5vw,47px);letter-spacing:-.045em;line-height:1.04}
+h2{font-size:20px;letter-spacing:-.025em}p{max-width:78ch}
+.k{font:700 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;color:#35635c}
+section{padding:clamp(15px,3vw,26px);background:#fff;border-radius:14px;margin:17px 0}
+#stage{background:#102e36;color:#ecf5f2}#stage p{color:#c1d7da}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.between{justify-content:space-between}
+button,select{border:1px solid #6b888a;border-radius:9px;padding:10px 14px;background:white;font:600 15px system-ui;color:#172e32;cursor:pointer}
+#flip{color:#1e2829;background:#ffbc80;border-color:#ffc88e}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #73c792;outline-offset:3px}
+#row{display:grid;grid-template-columns:repeat(33,1fr);gap:clamp(1px,.35vw,4px);position:relative;align-items:end;height:80px;margin:6px 0 20px}
+.cell{background:#7498ab;border-radius:3px 3px 0 0;position:relative}
+.cell.mid{background:#ffbc80}.cell.zero{background:#65dec9}
+.cell.selected:after{content:"▲";font-size:13px;color:white;position:absolute;left:50%;top:100%;transform:translateX(-50%)}
+input{width:100%;margin:4px 0 8px;accent-color:#65dec9}
+#chart{display:block;width:100%;height:166px;margin-top:8px}
+.small,small{font-size:14px;color:#51696e}.small{margin:6px 0}
+#stage small{color:#b4d7d9}
+#maxdiff{font-variant-numeric:tabular-nums;font-weight:650;color:#ffca9b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.box{padding:13px 15px;border-radius:10px;background:#e6f4f0}
+.box:first-child{background:#f4eee8}
+strong.num{display:block;font:600 clamp(21px,4vw,36px)/1.4 ui-monospace,monospace;letter-spacing:-.045em}
+summary{cursor:pointer;font-weight:600} details{border-top:1px solid #c5d1d1;padding:13px 0}
+#result{margin:0;min-height:1.7em}#legend{display:flex;gap:16px;flex-wrap:wrap}
+a{color:#065e59}
+@media(max-width:520px){.grid{grid-template-columns:1fr}#chart{height:135px}main{margin-top:16px}.box{padding:8px 13px}#row{height:74px}}
+</style>
+<main>
+<p class="k">Fyzika výpočtu / pokus se 33 rezonátory</p>
+<h1>Co je slyšet z kraje řetězce?</h1>
+<p>Uprostřed změň jedinou podmínku. Ve spektru přibude nebo ubude jeden kmit v nízkém pásmu. Posuň čidlo od kraje ke středu a sleduj, kde se změna projeví.</p>
+<section id="stage">
+<div class="row between"><h2 id="who">Čidlo</h2><button id="flip">Změnit prostřední podmínku</button></div>
+<div id="row" aria-hidden="true"></div>
+<input type="range" min="1" max="33" value="1" id="pos" aria-label="Poloha buzení a čidla">
+<div class="row between"><small>1 · levý okraj</small><button id="move">Přesunout do středu</button><small>33 · pravý okraj</small></div>
+<p class="small">Výška sloupce ukazuje počet chybějících podmínek. Tyrkysová značí shodu, oranžová měněné místo bez shody. Trojúhelník označuje čidlo.</p>
+<svg id="chart" viewBox="0 0 800 174" preserveAspectRatio="none" role="img" aria-label="Časová odezva v místě buzení před změnou a po ní"></svg>
+<small class="row between"><span>Čas 0</span><span>Čas 5,60 v jednotkách modelu</span></small>
+<div id="legend"><span style="color:#ffbc80">━ Bez shody uprostřed</span><span style="color:#65dec9">┄ Se shodou uprostřed</span></div>
+<p class="small">Největší rozdíl na vykreslených vzorcích <span id="maxdiff"></span></p>
+<p id="result"></p>
+</section>
+<section>
+<h2>Kolik míst splňuje všechny tři podmínky?</h2>
+<p>Teď použij celý řetězec. Pozorovatel může budit všechna místa stejně, nebo je rozdělit do pravidelně rozmístěných skupin a odezvy kombinovat.</p>
+<div class="row between"><label for="patterns">Způsob měření</label><select id="patterns"><option value="1">Všechna místa najednou</option><option value="2">Dvě střídavé skupiny</option><option value="4">Čtyři skupiny</option><option value="33">Každé místo zvlášť</option></select></div>
+<div style="height:16px"></div>
+<div class="grid" aria-live="polite">
+<div class="box">Odhad z odezvy<strong class="num" id="est"></strong><small id="round"></small></div>
+<div class="box">Přímá kontrola zadání<strong class="num" id="truth"></strong><small id="band"></small></div>
+</div>
+<p id="interpret"></p>
+<button id="stripe">Zkusit střídavý vstup</button>
+</section>
+<details><summary>Jak je pokus spočítaný</summary>
+<p>Simulace používá 33 spřažených rezonátorů. Každá chybějící podmínka posune frekvenci o 16. Vazba sousedů je 1 a útlum amplitudy je 0,1. Čidlo měří reálnou část návratu jednotkového buzení ve stejném místě. Křivky jsou ideální výpočet. Pod úrovní numerické přesnosti se může objevit chyba zaokrouhlení.</p>
+<p>Pokud je změna menší než dvojnásobek povolené chyby 10⁻⁶, může oběma stavům odpovídat stejný vzorek. Graf zobrazuje 801 časů. Důkaz pro všechny časy v textu platí mimo úsek míst 5 až 29 v původním uspořádání.</p>
+<p>Spodní odhad využívá 57 okamžiků a známou počáteční hodnotu. Na krátkém řetězci stačí pro přesné oddělení diagonály 33 skupin. Výpočet pro 32 768 míst používá 48 skupin. Přímá kontrola do odhadu nevstupuje.</p>
+</details>
+<p class="small">Matematický model. Fyzické měření by vyžadovalo kalibrované buzení, čtení a kontrolu ztrát. <a href="https://github.com/jrohcz/lets-break-computer-science/tree/codex/physical-observer/05-from-physics/resonance">Důkazy a reprodukce na GitHubu</a></p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), n=33, mid=16;
+const weights=[0.228021208546929, 0.41567461200017103, 0.30825166421182204, 0.1689519048116172, 0.03975760388186905, -0.04697379359710899, -0.07917773122345542, -0.06590496289327408, -0.029344592521275373, 0.006930736258332005, 0.027565918488282336, 0.029099372876747177, 0.017539355440938695, 0.0025672321777939285, -0.0080295468471057, -0.011209510656250645, -0.008366966239561058, -0.003072000765973823, 0.0013844934736261384, 0.003395248934879272, 0.0031069193793775004, 0.0016353690146161067, 0.00014419486031192532, -0.0007112771031859322, -0.0008589247613384077, -0.0005759264728176028, -0.00019719037628322677, 6.599892201729342e-05, 0.0001612069401448488, 0.0001377449543471257, 7.086868750242497e-05, 1.353570639780616e-05, -1.5405129513974333e-05, -2.0500918867636348e-05, -1.4072003540814516e-05, -6.005508227890375e-06, -7.520250187312008e-07, 1.3052592307368676e-06, 1.4309678437600696e-06, 8.899925130902599e-07, 3.7499989999024056e-07, 8.384480789021538e-08, -2.441814973662285e-08, -4.0585092488403226e-08, -2.7915952783484758e-08, -1.408782397801895e-08, -5.7876393651581926e-09, -2.0066712571165306e-09, -5.955360889612749e-10, -1.5187944768512754e-10, -3.3201855978090555e-11, -6.172680719664645e-12, -9.62636296121934e-13, -1.2323935512229597e-13, -1.2519553536233241e-14, -9.536378670177664e-16, -4.89045060009111e-17, -1.2869606842345026e-18];
+const fmt=(x,k=0)=>x.toLocaleString('cs-CZ',{minimumFractionDigits:k,maximumFractionDigits:k});
+let qualified=false, stripes=false, model;
+function modes(m) {
+  const mat=f=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>f(i,j)));
+  const h=mat((i,j)=>i===j?16*m[i]:+(Math.abs(i-j)===1)), v=mat((i,j)=>+(i===j));
+  // Symmetric Jacobi sweeps. Columns of v are normalized modes.
+  for(let iter=0;iter<80;iter++){
+    let max=0;
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+      const b=h[i][j]; max=Math.max(max,Math.abs(b)); if(Math.abs(b)<1e-14) continue;
+      const r=(h[j][j]-h[i][i])/(2*b), t=(r>=0?1:-1)/(Math.abs(r)+Math.hypot(1,r));
+      const c=1/Math.hypot(1,t), s=t*c;
+      h[i][i]-=t*b; h[j][j]+=t*b; h[i][j]=h[j][i]=0;
+      for(let k=0;k<n;k++){
+        if(k!==i&&k!==j){
+          const a=h[k][i],d=h[k][j];
+          h[k][i]=h[i][k]=c*a-s*d; h[k][j]=h[j][k]=s*a+c*d;
+        }
+        const u=v[k][i],w=v[k][j]; v[k][i]=c*u-s*w; v[k][j]=s*u+c*w;
+      }
+    }
+    if(max<1e-13)break;
+  }
+  return {m,v,f:h.map((a,i)=>a[i])};
+}
+function solve(){
+  const half=[0,2,1,0,...Array(6).fill(1),...Array(6).fill(3)];
+  model=[1,0].map(value=>{
+    const m=stripes?Array.from({length:n},(_,i)=>i%2):[...half,0,...half.slice().reverse()];
+    m[mid]=value; return modes(m);
+  });
+}
+function display(){
+  const p=+$('patterns').value, idx=+$('pos').value-1, {m,v,f}=model[+qualified];
+  $('row').innerHTML=m.map((x,i)=>'<div class="cell '+(x===0?'zero':i===mid?'mid':'')+(i===idx?' selected':'')+'" style="height:'+(12+18*x)+'px"></div>').join('');
+  $('who').textContent='Čidlo na místě '+(idx+1);
+  $('move').textContent=idx===mid?'Přesunout na kraj':'Přesunout do středu';
+  $('flip').textContent=qualified?'Zrušit shodu uprostřed':'Přidat shodu uprostřed';
+  $('stripe').textContent=stripes?'Vrátit dvě bariéry':'Zkusit střídavý vstup';
+  const lines=['',''];let delta=0;
+  for(let i=0;i<=800;i++){
+    const t=i/800*57*Math.PI/32, pair=model.map(({v,f})=>
+      Math.exp(-.1*t)*f.reduce((a,x,j)=>a+v[idx][j]**2*Math.cos(x*t),0));
+    delta=Math.max(delta,Math.abs(pair[0]-pair[1]));
+    pair.forEach((y,k)=>lines[k]+=(i?'L':'M')+i+','+(87-80*y).toFixed(3));
+  }
+  $('chart').innerHTML='<path d="M0 87H800 M0 7H800 M0 167H800" stroke="#41606a"/>'+
+    lines.map((d,k)=>'<path d="'+d+'" stroke="'+(k?'#65dec9':'#ffbc80')+'" stroke-dasharray="'+(k?'5 4':'none')+'" fill="none" stroke-width="2.8" vector-effect="non-scaling-stroke"/>').join('');
+  $('maxdiff').textContent=delta<1e-12?'pod 10⁻¹²':delta.toExponential(3).replace('.',',');
+  $('result').textContent=delta>2e-6?'Alespoň v jednom čase je změna větší než dvojnásobek povolené chyby.':'Při chybě ±0,000001 mohou oběma stavům odpovídat stejná měření.';
+  let estimate=0;
+  for(let j=0;j<n;j++){
+    let overlap=0;
+    for(let r=0;r<p;r++){
+      let total=0;for(let i=r;i<n;i+=p)total+=v[i][j];overlap+=total**2;
+    }
+    estimate+=overlap*weights.reduce((sum,w,k)=>sum+w*Math.cos(f[j]*Math.PI*k/32),0);
+  }
+  const exact=m.filter(a=>a===0).length;
+  $('est').textContent=fmt(estimate,5);$('truth').textContent=exact;
+  $('band').textContent='Počet kmitů v pásmu je '+f.filter(x=>x<8).length+'.';
+  $('round').textContent='Po zaokrouhlení vyjde '+Math.round(estimate)+'.';
+  $('interpret').textContent=(Math.round(estimate)===exact?'Tento vstup vyšel správně. ':'Výsledek se liší. ')+(p===n?'Každý vlastní kmit přispěje právě jednou.':'Některé kmity mají s buzením větší překryv a ovlivní výsledek silněji. Zkus číst každé místo zvlášť.');
+}
+$('flip').onclick=()=>{qualified=!qualified;display()};
+$('move').onclick=()=>{$('pos').value=+$('pos').value===17?1:17;display()};
+$('stripe').onclick=()=>{stripes=!stripes;qualified=stripes;solve();display()};
+$('pos').oninput=display;$('patterns').onchange=display;solve();display();
+</script></html>
