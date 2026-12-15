@@ -1,0 +1,9 @@
+New E18 service 0x183a0001 327.25 us
+[LOAD] Uploaded 2,267,088 B (2214.0 KiB) in 2214 UDP chunks: tx=490.3 ms (37.0 Mbps), commit+repack=23.34 ms, total=513.9 ms | CRC32=0x2a9820a4
+Model confirmed 0x2a9820a4
+0 120 821.9 tok/s 11.742 mJ/tok
+1 120 820.3 tok/s 11.661 mJ/tok
+2 120 820.4 tok/s 11.737 mJ/tok
+3 120 818.9 tok/s 11.823 mJ/tok
+4 113 827.1 tok/s 11.592 mJ/tok
+OK

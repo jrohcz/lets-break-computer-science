@@ -1,0 +1,13 @@
+{
+  "model": "M92P_BITNET_V1",
+  "params_total": 7877760,
+  "params_ternary": 7077888,
+  "binary_bytes": 2267088,
+  "crc32": "0x2a9820a4",
+  "train_steps": 12000,
+  "train_tokens": 393216000,
+  "train_seconds": 359.9,
+  "final_val_loss": 1.5704,
+  "final_val_ppl": 4.81,
+  "gpu": "NVIDIA GeForce RTX 4090"
+}

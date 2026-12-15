@@ -1,0 +1,71 @@
+{
+  "calls": 735,
+  "bytes_compared": 311377920,
+  "differing_bytes": 0,
+  "control": {
+    "position": 11,
+    "n": 64,
+    "mask": 1,
+    "different_bytes": 197996
+  },
+  "H1": true,
+  "paired_cpu_speedup_range": [
+    2.5478375962317164,
+    2.821666217245099
+  ],
+  "H2": true,
+  "sum_auto_us": 554399.171,
+  "sum_best_fixed_us": 555500.889,
+  "H2_ratio": 0.9980167124449012,
+  "H3": true,
+  "paired_package_ratio_range": [
+    2.587020294149699,
+    2.9672373601060764
+  ],
+  "calibration": {
+    "rtt_us": 346780.375,
+    "cpu_us": 345632.823,
+    "cycles": 1002335188,
+    "pkg_uj": 3239837.646,
+    "pp0_uj": 2487670.898,
+    "result": 406454273
+  },
+  "slower_than_best": [
+    1,
+    2,
+    7,
+    8,
+    16,
+    31,
+    63,
+    64,
+    96,
+    136,
+    224
+  ],
+  "reference_ids": 593,
+  "original_tok_s": 839.0007040942014,
+  "new_tok_s": 821.6437786592084,
+  "relative_change": -0.020687617245484735,
+  "golden_device_ids": 395,
+  "crc_pairs": 144,
+  "story_split": [
+    109,
+    43,
+    23
+  ],
+  "file_bytes": [
+    192,
+    252,
+    283
+  ],
+  "first_token_ms": {
+    "steps": 169.436417,
+    "packed": 130.912083,
+    "auto": 49.293458
+  },
+  "coverage": {
+    "lengths": 255,
+    "additional_bytes": 401080320
+  }
+}
