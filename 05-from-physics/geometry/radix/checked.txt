@@ -1,0 +1,29 @@
+2^count -> diagonal over Z and modulo 2 through n=5
+negative control: (-1)^count collapses to a constant modulo 2
+b=1, q=4, squared relative residual after differences: 1/128
+negative control: moving the half-unit error gives squared ratio 256
+n=1: 1.516899 < certificate < 1.5168992
+n=32768: 49705.749 < certificate < 49705.751
+lattice pairs: 157080
+seam checks: 2424 boundary saturation checks: 606
+long and short random segments: 20000
+scalar maps on three flags: 6561 closed: 117 max protected: 1
+drift q isolated paired unrestricted (positions per mask)
+0 5 16384 16384 14113
+1 4 16384 16384 16384
+2 4 16384 16384 16384
+3 4 16384 16384 16384
+4 3 32768 21846 20675
+5 3 32768 21846 20675
+6 3 32768 21846 20675
+7 3 32768 21846 20675
+8 3 32768 21846 20675
+9 2 32768 32768 32768
+restoration: all 65 allowed indices at drift 8, counterexample at drift 9
+merge gates 92 depth 15 max operand uses per nonconstant node 24
+count gates 12 depth 6 max operand uses per nonconstant node 5
+add gates 18 depth 7 max operand uses per nonconstant node 5
+tables: 81 + 9 + 27 rows, both associations on 512 valid triples
+256 chains of 32 intersections, every intermediate state checked
+full counts: 32768 0 4054
+simulated scalar gate restorations: 13271270

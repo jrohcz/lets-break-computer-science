@@ -72,3 +72,5 @@ Run with Python 3 and a C++20 compiler for the common trace generator.
 [Continuous state and noisy readout](INFORMATION.md) gives a lower bound before choosing a storage alphabet and checks the channel capacities of the two empirical tables.
 
 [Fixed-device follow-up](compound/README.md). If a whole word stays on a single unknown chip, three positions carry exactly 131 messages instead of 125, using the same read sets.
+
+[Computing with restored symbols](../geometry/radix/README.md). Under the independent union model, two jointly processed trits carry three flags through exact intersections. A single isolated trit can protect only one.

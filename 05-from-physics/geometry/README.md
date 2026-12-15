@@ -48,6 +48,8 @@ The gap between 1.5 n and √3 n on the triangle is left open by this analysis. 
 
 [Follow-up for exact classical messages](three/README.md). A simultaneous three-way cut improves the lower bound to 1.507393356… n, strictly separating the exact classical problem from the half-perimeter benchmark, even with arbitrary relays. The 1% error statement above continues to use the original bound.
 
+[Mixed alphabets and a sharper partition](radix/README.md). A new allocation of length raises the zero-error bound to **1.516899100… n**. The same study turns the count into a shared label by integer differences and tests a ternary machine on the archived read supports.
+
 ## Two meanings of “allow 1% error”
 
 The exact lower bound survives a 1% chance of getting the integer wrong. It need not survive a tolerance of **one percentage point of the population**. With input-independent common randomness, sample m distinct coordinates uniformly without replacement. A and B each send those m bits to C, which uses its local C bits. Count sample successes x and return the nearest integer to nx/m. Inputs must be fixed before the sample is drawn. If the parties have to send a new random seed or sample list, charge that separately.

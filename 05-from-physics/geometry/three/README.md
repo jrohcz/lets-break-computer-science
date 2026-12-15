@@ -1,5 +1,7 @@
 # The half-perimeter bound is strictly too small for this classical task
 
+[Later refinement](../radix/TRIANGLE.md) increases the three-way weight by a factor of 16/7. This page preserves the original construction.
+
 Under the [fixed binary slot model](../README.md), require **zero error** on every input. For three sources at the vertices of a unit equilateral triangle, arbitrary intermediate sites, and the exact population count delivered at C, the total weighted link budget W satisfies
 
     W ≥ n [3/2 + λ (log₂ 3 − 3/2)]
