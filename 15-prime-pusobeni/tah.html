@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Která částice pohne táhlem?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1e9;color:#142f34;font:16px/1.5 system-ui,sans-serif}
+main{width:min(850px,93%);margin:26px auto 36px}
+header{display:flex;justify-content:space-between;font:600 12px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:#40675f}
+h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.05em;line-height:1.04;margin:16px 0}
+h2{font-size:18px;margin:0 0 8px}p{margin:6px 0 12px}
+button{color:inherit;background:white;font:600 14px system-ui;border:1px solid #82918b;border-radius:8px;cursor:pointer;padding:9px 14px}
+button:focus-visible,summary:focus-visible{outline:3px solid #ee9251;outline-offset:2px}
+section{padding:clamp(13px,3vw,23px);border-radius:16px;background:white;margin:14px 0}
+.drobne{font-size:14px;color:#496563}
+.zahlavi{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#pole{display:grid;grid-template-columns:24px repeat(8,1fr);gap:clamp(3px,.7vw,7px);align-items:center;text-align:center;margin:10px 0}
+#pole button{font-size:18px;padding:3px 0;background:#f6eee5;color:#74553a;border:none;min-height:33px}
+#pole button[aria-pressed=true]{background:#19665b;color:white}
+#pole span{font-size:13px;font-weight:600}
+#zmena{background:#ffcf95;border:1px solid #cb955a;color:#40270c}
+#teleso{background:#0d323b;color:#f5fcf8}
+#teleso .drobne{color:#c3d9d7}
+.pruh{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:8px 0 13px}
+.policko{position:relative;text-align:center;display:grid;place-items:center;min-height:46px;background:#1f4652;border-radius:6px;border-bottom:3px solid #77aaa8}
+.policko i{display:block;width:clamp(14px,4vw,25px);aspect-ratio:1;border:1px dashed #7ba19f;border-radius:100%}
+.policko.plne i{background:#64dac0;border:1px solid #b1f4dd;box-shadow:inset -3px -4px 0 #48b49c}
+.policko.drahe{border-color:#5a7180;background:#23414d}
+.policko.pohyblive{border:2px solid #ffc783;background:#493f32}
+.policko.pohyblive.plne i{background:#ffbd76;box-shadow:inset -3px -4px 0 #d89256;border-color:#ffe0b9}
+.vysledek{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:10px;margin-top:12px;border-top:1px solid #47707a}
+#sipka{font-size:28px;font-weight:750;color:#ffcf95;letter-spacing:-.03em}
+#overeni{font-weight:600;margin:0 0 5px}
+.chyba{color:#ffd2a5}
+#zprava{margin:0}
+details{margin-top:16px}
+summary{font-weight:650;cursor:pointer}
+a{color:#19665b}
+@media(max-width:500px){body{font-size:15px}main{margin-top:16px}header{font-size:10px}.pruh{gap:4px}.vysledek{gap:4px}.policko{min-height:39px}}
+</style>
+<main>
+<header><span>Fyzika výpočtu / 15</span><span>8 částic · 16 míst</span></header>
+<h1>Která částice pohne táhlem?</h1>
+<p>Táhlo má jít doprava, když se najde aspoň pět úplných shod. Předpětí ho táhne doprava. Jediná částice na oranžově označeném místě ho přetáhne doleva.</p>
+<section>
+<div class="zahlavi"><h2>Tři podmínky v osmi sloupcích</h2><button id="zmena">Přidat pátou shodu</button></div>
+<div id="pole"></div>
+<div class="zahlavi"><span class="drobne">Změň libovolnou podmínku. Shoda vyžaduje tři zatržítka pod sebou.</span><button id="obnova">Výchozí stav</button></div>
+</section>
+<section id="teleso" aria-live="polite">
+<h2 id="prvni"></h2>
+<div id="nahore" class="pruh"></div>
+<p class="drobne">Vlastní stavy první soustavy seřazené podle energie. Jedna hladina může zasahovat více míst řetězce.</p>
+<h2 id="druhe"></h2>
+<div id="dole" class="pruh"></div>
+<p id="vysvetleni" class="drobne"></p>
+<div class="vysledek"><div id="sipka"></div><div><div id="overeni"></div><div class="drobne" id="zprava"></div></div></div>
+</section>
+<section>
+<h2>Nech počet stejný a změň přijímač</h2>
+<p>Zkus pět shod. Jedno z levných míst pak přesuň nad pohyblivou hladinu. Může první soustava zůstat ve správném stavu a táhlo se přesto vydat opačně?</p>
+<button id="porucha" aria-pressed="false">Přesunout jedno levné místo mezi drahá</button>
+<details><summary>Jak je ukázka spočítaná</summary>
+<p>Jde o nejnižší energii v prostřední poloze táhla. Osm částic obsadí osm nejnižších hladin z obou těles. Směr určuje obsazenost jediného pohyblivého místa. Počet shod ukázka kontroluje zvlášť až pro porovnání.</p>
+<p>V první soustavě mění každá nesplněná podmínka místní energii o 448 kBT, vazba sousedů je 28 kBT a společný posun je −224 kBT. V přijímači jsou pevné hladiny kolem −108 a +108 kBT. Pohyblivá hladina leží mezi nimi na celé dráze. Kroužek bez výplně je volný stav.</p>
+<p>Obrázek neukazuje časový průběh ani tepelné úniky. Ty řeší <a href="https://github.com/jrohcz/lets-break-computer-science/tree/codex/prime-pusobeni/15-prime-pusobeni">důkaz a samostatná simulace</a>.</p>
+</details>
+</section></main>
+<script>
+'use strict';
+const prvek=x=>document.getElementById(x);
+let data, vada;
+function zacatek(){
+  data=[[1,1,1,1,1,0,1,0],[1,1,1,1,1,1,0,0],[1,1,1,1,0,0,0,0]];
+  vada=false; vykresli();
+}
+// Počet vlastních hodnot pod mezí z rozkladu symetrické třídiagonální matice.
+function hladiny(d){
+  function pod(x){
+    let pivot=1, pocet=0;
+    for(let i=0;i<8;i++){
+      pivot=d[i]-x-(i?28*28/pivot:0);
+      if(Math.abs(pivot)<1e-14)pivot=-1e-14;
+      if(pivot<0)pocet++;
+    }
+    return pocet;
+  }
+  return d.map((_,k)=>{
+    let a=-300,b=1200;
+    for(let i=0;i<55;i++){let x=(a+b)/2;if(pod(x)>k)b=x;else a=x}
+    return (a+b)/2;
+  });
+}
+function vypocet(){
+  const d=Array.from({length:8},(_,i)=>data.reduce((s,r)=>s+448*(1-r[i]),-224));
+  const prvni=hladiny(d).map(e=>({e,typ:'vlastní'}));
+  const druhe=Array.from({length:8},(_,i)=>{
+    const levna=vada?2:3;
+    return i<levna?{e:-108+i/10,typ:'levne'}:i===levna?{e:0,typ:'pohyblive'}:{e:108+i/10,typ:'drahe'};
+  });
+  const vse=prvni.concat(druhe).sort((a,b)=>a.e-b.e);
+  vse.forEach((v,i)=>v.obsazeno=i<8);
+  return [prvni,druhe];
+}
+function znacky(jmeno,pole){
+  const popis={vlastní:'vlastní',levne:'levná',drahe:'drahá',pohyblive:'pohyblivá'};
+  prvek(jmeno).innerHTML=pole.map(v=>'<div class="policko '+v.typ+(v.obsazeno?' plne':'')+'" title="'+popis[v.typ]+' hladina, energie '+v.e.toFixed(2).replace('.',',')+' kBT"><i></i></div>').join('');
+}
+function vykresli(){
+  const [a,b]=vypocet(), vlevo=b.find(x=>x.typ==='pohyblive').obsazeno;
+  const shody=data[0].filter((_,i)=>data.every(x=>x[i])).length;
+  const sedi=vlevo===(shody<5);
+  data.forEach((radek,j)=>radek.forEach((v,i)=>{
+    const tl=prvek('b'+j+i);
+    tl.textContent=v?'✓':'–';tl.setAttribute('aria-pressed',String(!!v));
+  }));
+  prvek('zmena').textContent=shody===5?'Vrátit čtyři shody':'Nastavit pět shod';
+  prvek('prvni').textContent='První těleso · obsazeno '+a.filter(x=>x.obsazeno).length+' z 8';
+  prvek('druhe').textContent='Přijímač · obsazeno '+b.filter(x=>x.obsazeno).length+' z 8';
+  znacky('nahore',a);znacky('dole',b);
+  prvek('vysvetleni').textContent=(vada?'Dvě levná místa, pohyblivé a pět drahých. ':'Tři levná místa, pohyblivé a čtyři drahá. ')+(vlevo?'Pohyblivé místo je obsazené.':'Pohyblivé místo je volné.');
+  prvek('sipka').textContent=vlevo?'← Doleva':'Doprava →';
+  prvek('overeni').textContent=sedi?'Táhlo míří správně.':'Táhlo míří na špatnou stranu.';
+  prvek('overeni').className=sedi?'':'chyba';
+  prvek('zprava').textContent='Úplných shod je '+shody+'. Podle zadání má táhlo jít '+(shody<5?'doleva.':'doprava.');
+  prvek('porucha').textContent=vada?'Vrátit místo mezi levná':'Přesunout jedno levné místo mezi drahá';
+  prvek('porucha').setAttribute('aria-pressed',String(vada));
+}
+prvek('pole').innerHTML='<span></span>'+Array.from({length:8},(_,i)=>'<span>'+(i+1)+'</span>').join('');
+['A','B','C'].forEach((j,r)=>{
+  prvek('pole').insertAdjacentHTML('beforeend','<span>'+j+'</span>');
+  for(let i=0;i<8;i++){
+    let b=document.createElement('button');b.id='b'+r+i;b.setAttribute('aria-label','Podmínka '+j+', sloupec '+(i+1));
+    b.onclick=()=>{data[r][i]=1-data[r][i];vykresli()};prvek('pole').append(b);
+  }
+});
+prvek('zmena').onclick=()=>{
+  const pet=data[0].filter((_,i)=>data.every(x=>x[i])).length===5;
+  data=[[1,1,1,1,1,0,1,0],[1,1,1,1,1,1,0,0],[1,1,1,1,+!pet,0,0,0]];
+  vykresli();
+};
+prvek('obnova').onclick=zacatek;
+prvek('porucha').onclick=()=>{vada=!vada;vykresli()};
+zacatek();
+</script></html>

@@ -1,0 +1,27 @@
+Racionální nerovnosti ověřeny. Zobrazené hodnoty jsou zaokrouhlené.
+Pasivní vazba, horní mez rozdílu 7,60263326e-08
+Rozdělení částic po celý poslední úsek, horní mez chyby 9,78156089e-17
+Hladká dráha při správném tahu, horní mez chyby 3,77513455e-11
+Obě služby najednou, horní mez chyby 3,77514433e-11
+Rychlost 2/3 a nejmenší tah 44, horní mez chyby 6,9392623e-10
+Jamka při tahu 48, dolní mez střední doby k polovině 136672,445
+Jamka, horní mez úspěchu do času 49 0,000358521427
+Hranice obrácení tahu při společné chybě protisíly, K = 16 384 (ppm) 30,5166468
+Kapacitní vazba, horní mez chyby 4,11992761e-11
+S odchylkou předpětí 1/12 na hladké dráze 2,8239474e-10
+Kontrola poklesu při každém rozdělení částic do n = 12, případů 81536
+Nastavení přijímače 5406 a záměrně obrácených účinků 144
+Pasivní vazba, 54 průběžných kontrol pod mezí. S přístupem do středu rozdíl nad 1.
+Přímá kontrola minima energie a překryvů pro 1536 nastavení.
+Kvadratura, střední doba prvního dotyku středu ze špatného dorazu 62193337,681
+Směr | vazba a dráha | pravděpodobnost správné strany na dvou sítích
+vlevo | součet hladká | 0,999999999962 | 0,999999999962
+vlevo | součet pevná | 0,000000751095 | 0,000000744495
+vlevo | součet tvarovaná | 1,000000000000 | 1,000000000000
+vlevo | kapacitní hladká | 0,999999999721 | 0,999999999721
+vlevo | kapacitní tvarovaná | 1,000000000000 | 1,000000000000
+vpravo | součet hladká | 0,999999999962 | 0,999999999962
+vpravo | součet pevná | 0,000000751095 | 0,000000744495
+vpravo | součet tvarovaná | 1,000000000000 | 1,000000000000
+vpravo | kapacitní hladká | 0,999999999721 | 0,999999999721
+vpravo | kapacitní tvarovaná | 1,000000000000 | 1,000000000000

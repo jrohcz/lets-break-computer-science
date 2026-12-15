@@ -105,18 +105,26 @@ def profil(u, druh):
     raise ValueError(druh)
 
 
-def vyvoj(vstupy, hranice, druh, dilu, kroku, start):
+def vyvoj(vstupy, hranice, druh, dilu, kroku, start, kapacita=False, odchylka=0):
     """Pravděpodobnosti všech obsazení a poloh. Do generátoru nevstupuje počet shod."""
     n = len(vstupy[0])
     konfigurace = list(combinations(range(2*n), n))
     index = {x:i for i, x in enumerate(konfigurace)}
     u = np.linspace(0, 1, dilu+1)
     krajina, posun, prevod = profil(u, druh)
+    if kapacita:
+        prevod, pasmo = (43, 196) if druh == 'tvarovaná' else (28, 108)
+        prijimac = np.concatenate((np.full(n-hranice, -pasmo),
+                                   [0], np.full(hranice-1, pasmo)))
+        pohyb = np.zeros(2*n)
+        pohyb[2*n-hranice] = 1
+        protitah = .5*(1+odchylka)
+    else:
+        prijimac = np.array([-.8, -.2, 1.])
+        pohyb = np.r_[np.zeros(n), np.ones(n)]
+        protitah = n-hranice+.5
     vlastni, _ = retez(vstupy, prevod)
-    prijimac = np.array([-.8, -.2, 1.])
-    energie = np.vstack([np.repeat(vlastni[:, None], len(u), axis=1),
-                         prijimac[:, None]+posun])
-    protitah = n-hranice+.5
+    energie = np.r_[vlastni, prijimac][:, None]+pohyb[:, None]*posun
     velikost = len(konfigurace)*len(u)
     cil, zdroj, miry = [], [], []
 
@@ -130,13 +138,13 @@ def vyvoj(vstupy, hranice, druh, dilu, kroku, start):
         # Každý povolený jednotlivý přechod mezi oběma tělesy.
         for a in z:
             for b in range(2*n):
-                if (a<n)==(b<n) or b in z:
+                if b in z or (a<n and b<n) or (a>=n and b>=n and not kapacita):
                     continue
                 nove = tuple(sorted((set(z)-{a})|{b}))
                 prechod(body, body+(index[nove]-i)*len(u),
                         np.exp(-np.maximum(energie[b]-energie[a], 0.)))
         # Připojení částic a změny krajiny jsou v téže energii.
-        rozsah = sum(j >= n for j in z)
+        rozsah = sum(pohyb[j] for j in z)
         potencial = krajina+(rozsah-protitah)*posun
         for smer in (1, -1):
             rozdil = np.diff(potencial[::smer])
@@ -168,18 +176,21 @@ def test_pohybu():
         data = np.ones((3, 3), int)
         data[0, 0] = 0
         data[1, 1] = int(pravy)
-        for druh in ('hladká', 'pevná', 'tvarovaná'):
+        for druh, kapacita in [('hladká', False), ('pevná', False), ('tvarovaná', False),
+                               ('hladká', True), ('tvarovaná', True)]:
+            odchylka = (1-2*int(pravy))/12 if kapacita and druh == 'hladká' else 0
             vysledky = []
             for dilu, kroku in ((80, 196), (160, 784)):
-                vpravo = vyvoj(data, 2, druh, dilu, kroku, 0 if pravy else 1)
+                vpravo = vyvoj(data, 2, druh, dilu, kroku, 0 if pravy else 1,
+                               kapacita, odchylka)
                 vysledky.append(vpravo if pravy else 1-vpravo)
             if druh == 'pevná':
                 assert max(vysledky) < .001
             else:
                 assert min(vysledky) > .99999
             assert abs(vysledky[0]-vysledky[1]) < 1e-5
-            print('vpravo' if pravy else 'vlevo', druh,
-                  *(f'{x:.10f}'.replace('.', ',') for x in vysledky), sep=' | ')
+            print('vpravo' if pravy else 'vlevo', ('kapacitní ' if kapacita else 'součet ')+druh,
+                  *(f'{x:.12f}'.replace('.', ',') for x in vysledky), sep=' | ')
 
 
 if __name__ == '__main__':
