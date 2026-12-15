@@ -106,7 +106,9 @@ A manifesto that hides its failures is marketing. Four hypotheses lost cleanly o
 
 The planned v2 hardening wave was not executed during the overnight window, leaving a crisp, self-contained next engineering milestone grounded in `12-overnight-verdict/AUDIT.md`:
 
-1. **Silicon PMP Bypass Mitigation Matrix (ESP32-C3 rev v0.4):** Test in RAM whether locked PMP entries (`L = 1`) and/or Espressif's hardware **PMS / World Controller** block `sw/sb/sh + {ecall, ebreak, illegal}`, and test whether targeting `0x3FC80100` (`trap_entry` DBUS alias) escalates to full arbitrary M-mode code execution on unhardened `08`.
+1. **Silicon PMP Bypass Mitigation Matrix (ESP32-C3 rev v0.4):**
+   - **Done ([`12-overnight-verdict/PMP-LOCK-VERIFICATION.md`](12-overnight-verdict/PMP-LOCK-VERIFICATION.md)):** Live RAM-only test (`verify_pmp_lock.py`) confirmed that locked read-only PMP (`L = 1, W = 0`) blocks all three `sw + {ecall, ebreak, illegal}` writes (protecting immutable M-mode code/keys, while leaving writable M-mode SRAM unprotected by PMP alone). Official `espressif/esp-chip-errata` check (Dec 15, 2026) confirmed no documented PMP / `sw + trap` erratum.
+   - **Remaining:** Test in RAM whether Espressif's bus-level **PMS / World Controller** isolates writable M-mode SRAM against `sw/sb/sh + {ecall, ebreak, illegal}`, and test whether targeting `0x3FC80100` (`trap_entry` DBUS alias) escalates on unhardened `08`.
 2. **Harden All 3 Layers of `08` (< 3 KB monitor):**
    - **Layer 1 (Z3):** Fix `_is_sat` (`!= z3.unsat`), prove true 32-round XTEA and full sortedness + multiset/permutation equivalence for `sort8_network`, and assert both `redteam_08_poc.py` zeroing stubs are rejected.
    - **Layer 2 (HW SHA-256 + Watchdog):** Eliminate the `R_HW_MAC` leak on `ERR_AUTH`, bind a monotonic/TRNG challenge nonce (with `DIG_CLK8M_EN=1` + GF(2) sanity) into HMAC, and wire a `TIMG0` hardware timer interrupt to preempt U-mode infinite loops (`j .`).
@@ -127,6 +129,9 @@ python 08-proof-carrying-silicon/host.py --port /dev/cu.usbmodem1101
 
 # 3. ESP32-C3 live hostile red-team PoC (offline Z3 loopholes + zero-key oracle + live HW PMP bypass)
 python 12-overnight-verdict/redteam_08_poc.py --port /dev/cu.usbmodem1101
+
+# 3b. ESP32-C3 live PMP L=0 vs L=1 mitigation verification (100% RAM-only, zero flash writes)
+python 12-overnight-verdict/verify_pmp_lock.py --port /dev/cu.usbmodem1101
 
 # 4. ESP32-C3 HW TRNG GF(2) 29/32 subspace collapse + Ising solver (100% RAM-only, zero flash writes)
 python 10-beyond-binary-silicon/exp1_silicon_noise.py --port /dev/cu.usbmodem1101
