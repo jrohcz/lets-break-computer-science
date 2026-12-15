@@ -1,0 +1,10 @@
+--- 1B: 32-Spin Frustrated Ising Solver (64 paired trials x 128 sweeps, E* = -78) ---
+DETERMINISTIC_GREEDY       | hits= 1/64 (  1.6%) | meanE=-65.84 best=-78 |     12213 cyc/tr (   76.3 us) | TTS99=    3578327 cyc ( 22364.5 us)
+RAW_SAR_UNWHITENED_BURST   | hits=10/64 ( 15.6%) | meanE=-72.47 best=-78 |   1104146 cyc/tr ( 6900.9 us) | TTS99=   30916093 cyc (193225.6 us)
+RAW_SAR_UNWHITENED_P100    | hits= 8/64 ( 12.5%) | meanE=-72.16 best=-78 |   4510584 cyc/tr (28191.2 us) | TTS99=  157870449 cyc (986690.3 us)
+HW_TRNG_ALL_OFF_BURST      | hits=45/64 ( 70.3%) | meanE=-77.41 best=-78 |    584568 cyc/tr ( 3653.5 us) | TTS99=    2338271 cyc ( 14614.2 us)
+HW_TRNG_SAR_ON_BURST       | hits=50/64 ( 78.1%) | meanE=-77.56 best=-78 |    584638 cyc/tr ( 3654.0 us) | TTS99=    2338551 cyc ( 14615.9 us)
+HW_TRNG_SAR_ON_PACED_500   | hits=44/64 ( 68.8%) | meanE=-77.34 best=-78 |   1098596 cyc/tr ( 6866.2 us) | TTS99=    4394383 cyc ( 27464.9 us)
+HW_TRNG_SAR_ON_PACED_4000  | hits=48/64 ( 75.0%) | meanE=-77.50 best=-78 |   4682411 cyc/tr (29265.1 us) | TTS99=   18729644 cyc (117060.3 us)
+HYBRID_HW_SEED_SW_PRNG     | hits=52/64 ( 81.2%) | meanE=-77.62 best=-78 |    586133 cyc/tr ( 3663.3 us) | TTS99=    1758399 cyc ( 10990.0 us)
+SW_PRNG_XORSHIFT32         | hits=45/64 ( 70.3%) | meanE=-77.41 best=-78 |    582281 cyc/tr ( 3639.3 us) | TTS99=    2329125 cyc ( 14557.0 us)

@@ -1,0 +1,38 @@
+=== Experiment 2: Real Dual-Crystal Asynchronous Physics & Timing-Encoding Kill-Test ===
+Both boards RAM-booted cleanly: C3(mpccr=167023253), ESP8266(ccount=57809449)
+
+--- 2.0: On-Chip Silicon Internal Stability (ESP32-C3 mpccr vs TIMG0 40MHz XTAL/2) ---
+Internal on-chip 1ms tick stability: TIMG0 std = 49.80 ns (max 50.0 ns), PLL/TIMG0 ratio = 7.99999903 (exact 8.00000000)
+
+--- 2.1: Simultaneous 60s Dual-Crystal Drift Run (600 beacons @ 100 ms each) ---
+ESP32-C3 (40 MHz XTAL -> 160 MHz PLL): offset=-9.209 ppm (Q1=-8.848 -> Q4=-7.324, warmup=+1.524 ppm) | link jitter std=146.6 us, p95=61.6 us, p99=269.1 us, max=2304.4 us
+   Overlapping Allan dev (ppm): {'0.1s': 1795.0936, '0.2s': 898.4881, '0.5s': 362.213, '1.0s': 183.7728, '2.0s': 94.7323, '5.0s': 40.0664, '10.0s': 20.9736}
+ESP8266EX (26 MHz XTAL -> 80 MHz PLL): offset=+0.360 ppm (Q1=+3.429 -> Q4=-1.709, warmup=-5.138 ppm) | link jitter std=359.1 us, p95=159.7 us, p99=1381.6 us, max=5181.2 us
+   Overlapping Allan dev (ppm): {'0.1s': 4388.856, '0.2s': 2226.434, '0.5s': 889.4005, '1.0s': 451.1775, '2.0s': 234.8509, '5.0s': 88.6959, '10.0s': 33.7675}
+Dual-Crystal Relative Drift (C3 - 8266): -9.569 ppm -> autonomous phase slip = 9.569 us/s = 0.574 ms/min!
+
+--- 2.2: Non-Binary Pulse-Interval Timing Encoding vs Classical Binary Framing ---
+
+[ESP32-C3_USB_JTAG] (measured crystal offset = -9.209 ppm)
+  CLASSICAL BINARY (1024 B + CRC32): crc_ok=True BER=0.000000 | host_goodput=6251645.5 bps | chip_goodput=7604063.3 bps (21.0 cyc/bit)
+  TIMING M16_step50us    | gap_std=  34.4 us max=  95.3 us | SER(uncal= 28.1%, cal= 28.1%) BER(cal=10.94%) | MI=2.81/4b | goodput= 3446.2 bps ( 1814.1x slower than binary)
+  TIMING M16_step100us   | gap_std=  20.8 us max=  60.8 us | SER(uncal=  3.1%, cal=  3.1%) BER(cal= 1.95%) | MI=3.59/4b | goodput= 2991.8 bps ( 2089.6x slower than binary)
+  TIMING M16_step250us   | gap_std=  30.3 us max=  69.4 us | SER(uncal=  0.0%, cal=  0.0%) BER(cal= 0.00%) | MI=3.77/4b | goodput= 1547.7 bps ( 4039.2x slower than binary)
+  TIMING M16_step500us   | gap_std=  44.4 us max= 106.1 us | SER(uncal=  0.0%, cal=  0.0%) BER(cal= 0.00%) | MI=3.89/4b | goodput=  790.1 bps ( 7912.6x slower than binary)
+  TIMING M16_step1000us  | gap_std=  28.9 us max=  66.3 us | SER(uncal=  0.0%, cal=  0.0%) BER(cal= 0.00%) | MI=3.89/4b | goodput=  483.4 bps (12932.1x slower than binary)
+  TIMING M16_step2000us  | gap_std=  30.6 us max=  62.7 us | SER(uncal=  0.0%, cal=  0.0%) BER(cal= 0.00%) | MI=3.80/4b | goodput=  216.5 bps (28874.6x slower than binary)
+  TIMING M16_step4000us  | gap_std=  32.5 us max=  88.7 us | SER(uncal=  0.0%, cal=  0.0%) BER(cal= 0.00%) | MI=3.55/4b | goodput=   99.4 bps (62881.2x slower than binary)
+  TIMING M64_step250us   | gap_std=  80.6 us max= 270.3 us | SER(uncal=  6.2%, cal=  6.2%) BER(cal= 1.04%) | MI=4.50/6b | goodput=  465.9 bps (13417.9x slower than binary)
+  TIMING M128_step250us  | gap_std=  32.5 us max=  72.3 us | SER(uncal=  0.0%, cal=  0.0%) BER(cal= 0.00%) | MI=4.62/7b | goodput=  257.5 bps (24280.1x slower than binary)
+
+[ESP8266EX_CH340_UART] (measured crystal offset = +0.360 ppm)
+  CLASSICAL BINARY (1024 B + CRC32): crc_ok=True BER=0.000000 | host_goodput=  87580.3 bps | chip_goodput=  91591.8 bps (873.4 cyc/bit)
+  TIMING M16_step50us    | gap_std=3307.1 us max=25720.9 us | SER(uncal= 87.5%, cal= 87.5%) BER(cal=44.14%) | MI=0.10/4b | goodput=  212.8 bps (  411.7x slower than binary)
+  TIMING M16_step100us   | gap_std=4591.4 us max=25401.5 us | SER(uncal= 84.4%, cal= 84.4%) BER(cal=42.58%) | MI=0.21/4b | goodput=  192.3 bps (  455.5x slower than binary)
+  TIMING M16_step250us   | gap_std= 880.7 us max=2709.8 us | SER(uncal= 56.2%, cal= 56.2%) BER(cal=21.48%) | MI=2.22/4b | goodput=  936.8 bps (   93.5x slower than binary)
+  TIMING M16_step500us   | gap_std= 648.1 us max=1553.8 us | SER(uncal= 18.8%, cal= 18.8%) BER(cal= 7.03%) | MI=3.39/4b | goodput=  686.9 bps (  127.5x slower than binary)
+  TIMING M16_step1000us  | gap_std= 525.6 us max=1988.9 us | SER(uncal= 10.9%, cal= 10.9%) BER(cal= 4.69%) | MI=3.50/4b | goodput=  435.0 bps (  201.3x slower than binary)
+  TIMING M16_step2000us  | gap_std= 409.1 us max=1983.0 us | SER(uncal=  2.1%, cal=  2.1%) BER(cal= 0.52%) | MI=3.73/4b | goodput=  212.7 bps (  411.8x slower than binary)
+  TIMING M16_step4000us  | gap_std=  81.3 us max= 211.7 us | SER(uncal=  0.0%, cal=  0.0%) BER(cal= 0.00%) | MI=3.55/4b | goodput=   99.4 bps (  881.0x slower than binary)
+  TIMING M64_step250us   | gap_std= 244.5 us max= 984.5 us | SER(uncal=  9.4%, cal=  9.4%) BER(cal= 3.65%) | MI=4.44/6b | goodput=  459.6 bps (  190.6x slower than binary)
+  TIMING M128_step250us  | gap_std= 647.2 us max=1799.9 us | SER(uncal= 25.0%, cal= 25.0%) BER(cal= 6.70%) | MI=4.29/7b | goodput=  238.8 bps (  366.8x slower than binary)

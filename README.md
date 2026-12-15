@@ -4,9 +4,11 @@
 >
 > What happens when we move universality from **runtime** to **synthesis time** - compiling human intent directly into minimal, formally verified machines without an OS, apps, or a human-readable middle - and then red-team every claim on real physical silicon?
 
-This repository is a falsifiable open-hardware and systems-research playground. Every claim is tagged by evidence type (formal proof, live physical silicon measurement, emulation, or negative result), reproduced on real desk hardware (**ESP32-C3** RISC-V and **IdeaSpark ESP8266MOD** Xtensa + 128x64 OLED), and pruned ruthlessly when classical physics or classical CS wins.
+We test which parts of an application can move from a running system into a generated program. The repository includes proofs, emulators, hardware observations and failed experiments. Each type of evidence answers a different question.
 
-**Latest synthesis:** [`OVERNIGHT-2026-12-15.md`](OVERNIGHT-2026-12-15.md) - Full overnight dual-board campaign report, live silicon measurements, hostile red-team audit, and pruned dead branches.
+**Start with the [overnight evidence audit](audit/2026-12-15/README.md).** It pairs the first measurements with the repeat, records three interrupted stages, and includes a Python checker that needs no boards. The [campaign report](OVERNIGHT-2026-12-15.md) gives the original research context.
+
+The hardware protection observations come from a single bench. Independent confirmation, root cause and the scope of any product impact remain open.
 
 ---
 
@@ -21,8 +23,8 @@ This repository is a falsifiable open-hardware and systems-research playground. 
    - **Z3 formal verification over the binary rejected every single bypass payload in `< 0.5 ms` before it touched the chip**, while the audit also caught a Layer 2 MAC-leak signing oracle and vacuous Layer 1 Z3 postconditions (setting up v2 hardening as the next milestone).
 3. **Hardware TRNG GF(2) Subspace Collapse Caught Live on Silicon (`10`):**
    - Entropy-starved ESP32-C3 hardware TRNG (`0x600260B0`, `DIG_CLK8M_EN=0`, SAR OFF, 14-cycle uniform bursts) passes every 1st-order randomness check (`H_bit = 1.000000`, `H_byte = 7.9974-7.9975`, `chi2 p = 0.84-0.92`, `16,384/16,384` unique words) while trapped inside a **29-dimensional GF(2) subspace** (`global_rank = 29/32`, 3 exact parity invariants holding on **16,384/16,384 words = 100%**). Enabling a single physical entropy source immediately restores `32/32` rank.
-4. **Autonomous Dual-Crystal Drift vs. On-Chip 50 ns Physics (`10`):**
-   - On-chip ESP32-C3 `MPCCR` (160 MHz PLL) vs `TIMG0` (20 MHz XTAL/2) holds **`49.80 ns` std / `50.0 ns` max**, while the two physical quartz crystals on the same desk drift apart at **`-8.666` to `-9.569 ppm`** (`0.520 - 0.574 ms/min`), walking out of a `250 us` slot in ~14 seconds without resync.
+4. **Clock drift on two boards (`10`)**
+   - The relative frequency estimates were -8.6659 and -9.5686 ppm. At those rates a clock would move from the center to the edge of a 250 us slot in 14.42 and 13.06 seconds. Two counters on the C3 agreed to within one 50 ns reference tick in these captures.
 
 ---
 
@@ -42,7 +44,7 @@ This repository is a falsifiable open-hardware and systems-research playground. 
 4. **[`06-polymorphic-device/`](06-polymorphic-device/README.md)** - Zero-OS polymorphic device on physical **IdeaSpark ESP8266MOD** (2,640 B bare-metal receiver + Z3 safety verifier + pixel-exact offline emulator [`oled.html`](06-polymorphic-device/oled.html) + [`COMPARISON.md`](06-polymorphic-device/COMPARISON.md) + verified hardware run photos).
 5. **[`08-proof-carrying-silicon/`](08-proof-carrying-silicon/README.md)** - Zero-OS, zero-VM native RV32I proof-carrying execution on physical **ESP32-C3** (2,192 B M-mode monitor @ 160 MHz, Z3 over RV32I semantics, hardware SHA-256 HMAC, hardware RISC-V PMP, verbatim silicon transcript [`live-silicon-transcript.txt`](08-proof-carrying-silicon/live-silicon-transcript.txt)). *Note: see `12-overnight-verdict/` for live red-team breaks requiring v2 hardening.*
 6. **[`09-alien-synthesis/`](09-alien-synthesis/README.md)** - *(Honest Negative / Pruned)* Bounded Z3 superoptimization vs. Clang 19.1.7 `-O3` across 306 live ESP32-C3 runs (all 3 wins collapsed to ties on 1-line C rewrites; Clang won on branching `clip`) + RAM-only 111.67 ACKed fps ESP8266 OLED overclock (unverified visually, no SDK baseline).
-7. **[`10-beyond-binary-silicon/`](10-beyond-binary-silicon/README.md)** - *(Split Verdict)* Live RAM-only silicon noise & dual-crystal experiments on both boards: **SURVIVED:** ESP32-C3 HW TRNG 29/32 GF(2) subspace collapse + dual-crystal drift (`-8.67` to `-9.57 ppm`) vs 50 ns on-chip stability. **PRUNED:** Raw SAR / paced HW TRNG Ising solvers lose to register `xorshift32` by `6x - 187x`; analog pulse-interval timing loses to classical binary framing by `405x - 4,039x`.
+7. **[`10-beyond-binary-silicon/`](10-beyond-binary-silicon/README.md)** - Spin optimization, sample statistics and clock measurements. The hybrid solver changed rank between runs. Binary framing beat every pulse timing setting on both links. See the [paired evidence](audit/2026-12-15/README.md).
 8. **[`12-overnight-verdict/`](12-overnight-verdict/AUDIT.md)** - Hostile red-team audit, live hardware reproduction across both chips, ruthless branch pruning, standalone live PoC ([`redteam_08_poc.py`](12-overnight-verdict/redteam_08_poc.py)), and RAM-only `PMP.L = 1` mitigation verification + official errata check ([`PMP-LOCK-VERIFICATION.md`](12-overnight-verdict/PMP-LOCK-VERIFICATION.md), [`verify_pmp_lock.py`](12-overnight-verdict/verify_pmp_lock.py)).
 
 ---

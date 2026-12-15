@@ -1,0 +1,8 @@
+  CLASSICAL BINARY (1024 B + CRC32): crc_ok=True BER=0.000000 | host_goodput=6378199.5 bps | chip_goodput=7839844.0 bps (20.4 cyc/bit)
+  TIMING M16_step50us    | gap_std=  39.1 us max= 157.8 us | SER(uncal= 25.0%, cal= 25.0%) BER(cal=12.89%) | MI=3.00/4b | goodput= 3676.1 bps ( 1735.0x slower than binary)
+  TIMING M16_step100us   | gap_std=  25.5 us max=  66.5 us | SER(uncal=  7.8%, cal=  7.8%) BER(cal= 3.91%) | MI=3.46/4b | goodput= 2879.5 bps ( 2215.0x slower than binary)
+  TIMING M16_step250us   | gap_std=  32.6 us max=  81.5 us | SER(uncal=  0.0%, cal=  0.0%) BER(cal= 0.00%) | MI=3.77/4b | goodput= 1547.9 bps ( 4120.6x slower than binary)
+  TIMING M16_step500us   | gap_std=  29.7 us max=  84.3 us | SER(uncal=  0.0%, cal=  0.0%) BER(cal= 0.00%) | MI=3.89/4b | goodput=  789.8 bps ( 8075.9x slower than binary)
+  TIMING M16_step1000us  | gap_std=  74.1 us max= 399.2 us | SER(uncal=  0.0%, cal=  0.0%) BER(cal= 0.00%) | MI=3.89/4b | goodput=  483.5 bps (13192.8x slower than binary)
+  TIMING M16_step2000us  | gap_std=  37.1 us max=  98.9 us | SER(uncal=  0.0%, cal=  0.0%) BER(cal= 0.00%) | MI=3.80/4b | goodput=  216.5 bps (29461.9x slower than binary)
+  TIMING M16_step4000us  | gap_std=  42.2 us max=  92.1 us | SER(uncal=  0.0%, cal=  0.0%) BER(cal= 0.00%) | MI=3.55/4b | goodput=   99.4 bps (64160.5x slower than binary)

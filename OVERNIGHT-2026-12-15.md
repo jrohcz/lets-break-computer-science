@@ -2,7 +2,7 @@
 
 **Two real microcontrollers on one desk. Zero OS. Zero SDK. Zero eFuse burns. Zero fabricated logs.**
 
-Over a single continuous overnight campaign (December 14, 21:00 CET to December 15, 05:45 CET), we pushed the thesis of `lets-break-computer-science` directly onto physical silicon across two distinct CPU architectures, then subjected every result to hostile red-team exploitation, live hardware reproduction, and ruthless branch pruning.
+Five of eight scheduled research stages completed between 21:02 and 05:49 CET. The [evidence audit](audit/2026-12-15/README.md) includes the three interrupted stages, recovered repeat measurements, pilot results and an offline checker. The 11:24 follow-up belongs to the next morning.
 
 ## Physical Test Bench
 
@@ -15,9 +15,9 @@ All silicon numbers in this report come from unmodified off-the-shelf hardware o
 
 ---
 
-## Executive Verdict Matrix (After Hostile Red-Team Audit & Live Reproduction)
+## Results and evidence limits
 
-Every experimental branch was independently re-run on physical silicon during the final audit (`12-overnight-verdict/AUDIT.md`). Dead, overclaimed, or defeated hypotheses were pruned immediately and recorded as honest negative results.
+The repeat covered selected tests on the same boards. Some proposals never reached measurement. The protection observations below reflect one bench and still need independent validation. They do not establish cause or the scope of any affected products.
 
 | Experiment | Core Question Tested on Silicon | Verdict | Headline Verified Silicon Evidence |
 | --- | --- | --- | --- |
@@ -26,14 +26,14 @@ Every experimental branch was independently re-run on physical silicon during th
 | **`09-alien-synthesis/` Race 1** | Can Z3 SMT superoptimization beat Clang 19.1.7 `-O3` on real ESP32-C3 cycle counts? | **`HONEST NEGATIVE / PRUNED`** | All 306 live runs reproduced cycle-for-cycle. All 3 initial wins (`3x`, `1.5x`, `1.33x` marginal) collapsed into exact ties after rewriting 1 line of C (`signed_delta`, `wide`, `prefix`); Clang beat SMT on `clip` (`9` vs `10` cycles, `12 B` vs `16 B`); widened Z3 menus timed out (`unknown`) in 2 s. Optimizing compilers won cleanly. |
 | **`09-alien-synthesis/` Race 2** | Bare-metal high-FPS OLED bit-bang push on 2014 ESP8266EX (RAM-only) | **`HONEST NEGATIVE / PRUNED`** | Reproduced `366,791,710` cycles = **111.67 ACKed frames/s** (`~1.05 MHz` equivalent I2C, 2.6x above SSD1306's 400 kHz spec), but zero optical/pixel-integrity check and no SDK baseline. ACK throughput is not verified visual refresh. |
 | **`10-beyond-binary-silicon/` 10A** | Does naive 1st-order statistics catch entropy-starved hardware TRNG silicon? | **`SURVIVED ON SILICON`** | Entropy-starved ESP32-C3 `0x600260B0` (`DIG_CLK8M_EN=0`, SAR OFF, 14-cycle uniform burst) passes every 1st-order check (`H_bit=1.000000`, `H_byte=7.9974-7.9975`, `chi2 p=0.84-0.92`, `16,384/16,384` unique) while trapped in a **29-dimensional GF(2) subspace** (`global_rank=29/32`, 3 exact parity invariants holding on **16,384/16,384 words = 100%**). Enabling `DIG_CLK8M_EN=1` or `SAR_ON` immediately restores `32/32` rank. |
-| **`10-beyond-binary-silicon/` 10B** | Can real physical silicon noise (raw SAR ADC2 or HW TRNG) beat software `xorshift32` on a Z3-certified 32-spin frustrated Ising solver? | **`HONEST NEGATIVE / PRUNED`** | Raw SAR noise (`std=0.567 LSB`, `p1=0.288`, `r_32=+0.755`) collapsed hit rate to **4.7%-17.2%** (`11.9x-186.8x` worse `TTS99`). Paced HW TRNG (`25 us/word`) cost **8.08x more cycles/trial** and **6.06x-8.08x worse `TTS99`**, and its initial `79.7%` hit edge flipped to `68.8%` on reproduction (`n=64` binomial noise). Register `xorshift32` (+1 physical TRNG seed = `+0.6%-0.7%` overhead) won decisively. |
-| **`10-beyond-binary-silicon/` 10C** | Real dual-crystal autonomous clock drift vs on-chip crystal/PLL stability | **`SURVIVED ON SILICON` (boundary)** | On-chip C3 `MPCCR` (160 MHz PLL) vs `TIMG0` (20 MHz XTAL/2) held **`49.80 ns` std / `50.0 ns` max** (+/-1 tick). Simultaneously, the two desk crystals drifted apart at **`-8.666 ppm`** (`0.520 ms/min`) and shifted thermally to **`-9.569 ppm`** (`0.574 ms/min`) 2.5 hours later. |
-| **`10-beyond-binary-silicon/` 10D** | Can analog pulse-interval timing encoding beat classical binary framing across real serial links? | **`HONEST NEGATIVE / PRUNED`** | Classical binary framing (`BER=0.000000`) crushed timing by **3,751x-4,039x** on C3 USB-JTAG (`5.81-6.25 Mbps` vs `1,548 bps` robust) and **405x-881x** on ESP8266 CH340 (`87.6-87.8 kbps` vs `99.4-216.5 bps`). Scaling alphabet `M = 16 -> 64 -> 128` degraded goodput 6x (`1,548 -> 466 -> 257.5 bps`) via `O(2^k)` unary wait time. |
-| **`11-two-chip-organism/`** | Live dual-chip crypto-to-OLED pipeline + BLE vs UART byte floor | **`UNEXECUTED / PRUNED`** | Scheduled experiment was never executed (0 files, 0 commits, 0 hardware runs). Recorded honestly as absent. |
+| **`10` 10B** | Did any solver consistently improve on software? | **Mixed** | Hybrid hit the optimum 48 then 40 times out of 64. Software hit it 45 times in each run. Pacing at 4,000 cycles cost 8.08x as much per trial in both runs. |
+| **`10` 10C** | How fast did the two clocks diverge? | **Measured on one pair** | The two estimates imply 0.520 and 0.574 ms/min of relative drift. The internal timer comparison resolved one 50 ns tick. |
+| **`10` 10D** | Can pulse timing beat binary framing here? | **No** | At the first 16-symbol spacing with zero observed errors in both captures, binary payload rate divided by the timing metric was 3,751x and 4,039x on the C3, and 883x and 881x on the ESP8266. |
+| **`11-two-chip-organism/`** | Did both boards run one integrated application? | **Untested** | W5 stopped before integration. The simultaneous clock measurements exercised two independent streams. |
 
 ---
 
-## Deep Dive: The Three Results That Survived Hostile Silicon Scrutiny
+## Findings from the original bench
 
 ### 1. Proof-Carrying Native Silicon & Live ESP32-C3 Hardware PMP Bypass (`08` + `12`)
 
@@ -78,27 +78,27 @@ On the same ESP32-C3 running 100% RAM-only firmware (`10-beyond-binary-silicon/`
 
 ---
 
-### 3. Autonomous Dual-Crystal Drift vs. On-Chip 50 ns Stability (`10C`)
+### 3. Clock drift and on-chip timer agreement (`10C`)
 
 Running simultaneous RAM-only beacon firmware on **ESP32-C3** (40 MHz XTAL -> 160 MHz PLL) and **ESP8266EX** (26 MHz XTAL -> 80 MHz PLL) sitting side-by-side on the desk:
 
 - **On-chip timing stability (`ESP32-C3` `MPCCR` vs `TIMG0`, 255 x 1 ms):** `std = 49.80 ns`, **`max = 50.0 ns`** (+/-1 single 20 MHz timer quantization tick; `PLL/TIMG0 = 7.99999903`).
-- **Simultaneous 60 s dual-crystal drift (Run 1 -> Run 2, 2.5 hours apart):**
+- **Two 600-beacon captures, about 2 hours 24 minutes apart**
   - ESP32-C3: `-8.218 ppm` -> `-9.209 ppm`
-  - ESP8266EX: `+0.448 ppm` -> `+0.360 ppm` (with `+1.244 ppm` warm-up drift over 60 s)
-  - **Relative divergence (`C3 - 8266`):** **`-8.666 ppm`** (`0.520 ms/min`) -> **`-9.569 ppm`** (`0.574 ms/min`), walking completely out of a `250 us` timing slot in **13.1 - 14.4 seconds** without resynchronization.
-- **Link jitter wall:** External USB-JTAG (`56.8 us` std, `853 us` max) and CH340 UART (`62.2 us` std, up to `5.7 ms` coalescing spikes) are **~1,100x noisier** than on-chip 50 ns silicon timing.
+  - ESP8266EX: `+0.448 ppm` -> `+0.360 ppm`. The change between first and last quarters reversed sign, from +1.244 to -5.138 ppm.
+  - **Relative difference (C3 minus ESP8266)** was -8.6659 ppm then -9.5686 ppm. At constant drift it takes 14.42 s or 13.06 s to move 125 us, from the center to the edge of a 250 us slot.
+- **Host observations** varied between runs. The standard deviation of beacon intervals rose from 56.8 to 146.6 us on the C3 and from 62.2 to 359.1 us on the ESP8266. These host measurements include the transport path. The counter comparison above uses a different time interval and reference.
 
 ---
 
-## Honest Negative Results (What Physics & Classical CS Beat Decisively)
+## Negative and mixed results
 
 A manifesto that hides its failures is marketing. Four hypotheses lost cleanly on real silicon and were pruned:
 
 1. **SMT superoptimization vs. Clang `-O3` (`09` Race 1):** Selecting 5 bit-twiddling kernels after reading compiler output gave 3 apparent marginal wins (`2 vs 6`, `4 vs 6`, `3 vs 4` cycles), every one of which vanished into an exact tie when 1 line of C was rewritten; Clang beat straight-line synthesis on `clip` via branching (`9 vs 10` cycles, `12 B vs 16 B`); widening Z3's opcode menu hit a 2 s `unknown` timeout on CRC depth 4.
 2. **Unverified OLED I2C overclock (`09` Race 2):** Reaching `111.67` ACKed frames/s (`~1.05 MHz` bit-bang I2C on ESP8266EX) exceeded the SSD1306 400 kHz spec by 2.6x with zero pixel readback or optical refresh verification and no SDK baseline.
-3. **Physical silicon noise computing on a digital MCU (`10B`):** On a Z3-certified 32-spin frustrated spin glass (`E* = -78`, 80 edges, 64 paired trials x 128 sweeps), raw SAR ADC2 noise collapsed hit rate to `4.7%-17.2%` (`11.9x-186.8x` worse `TTS99`) due to bias (`p1=0.288`) and correlation (`r_32=+0.755`). Pacing the HW TRNG to physical SAR refresh (`25 us/word`) cost **8.08x more cycles/trial** and **6.06x-8.08x worse `TTS99`** than 3-op register `xorshift32`. On von Neumann MCUs, the Pareto-optimal design is 1 physical TRNG seed + register PRNG (`+0.6%-0.7%` overhead). True physical p-bit computing requires co-located bit-cell noise devices with zero bus traversal.
-4. **Analog pulse-interval timing modulation vs. classical binary framing (`10D`):** Binary framing (`BER = 0`) crushed timing modulation by **3,751x-4,039x** on ESP32-C3 USB-JTAG and **405x-881x** on ESP8266EX CH340 UART, and larger timing alphabets (`M = 16 -> 64 -> 128`) strictly worsened goodput (`1,548 -> 466 -> 257.5 bps`) because `O(2^k)` unary wait time overwhelms `O(k)` bits.
+3. **Spin optimization (`10B`).** Variable elimination and Z3 agree on the minimum energy of -78 for this graph. The hybrid solver added less than 1% in cycles, while its hit rate changed direction relative to software. The [repeat solver data](audit/2026-12-15/repeat/ising.json) include all nine modes.
+4. **Timing versus binary (`10D`).** At 2,000 us the ESP8266 went from zero errors in 48 symbols to one in 48. Both 4,000 us samples had zero errors in 32 symbols. The [comparison](audit/2026-12-15/README.md) distinguishes raw timing rate, an empirical information estimate and checked binary payload rate.
 
 ---
 

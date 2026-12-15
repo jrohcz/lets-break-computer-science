@@ -7,7 +7,7 @@ We tested both claims directly in bare-metal firmware on two physical microcontr
 1. **Board A (`ESP32-C3`):** RV32IMC RISC-V core, physical 40 MHz crystal locked to 160 MHz PLL, native USB-Serial-JTAG (`0x60043000`), hardware TRNG (`0x600260B0`), internal SAR ADC2 (`0x60040030`), machine cycle counter CSR `0x7E2` (`mpccr`), and 40 MHz XTAL `TIMG0`.
 2. **Board B (`ESP8266EX`):** Xtensa LX106 core, physical 26 MHz crystal locked to 80 MHz PLL, CH340 115,200-baud UART, cycle counter `ccount`.
 
-Every non-binary hypothesis that lost to classical binary computation on real silicon is flagged below as **`PRUNED / NEGATIVE RESULT`** with exact measured numbers.
+The tables below describe the first complete run. The [paired audit](../audit/2026-12-15/README.md) adds a separate repeat on the same bench and marks partial pilot data. Read the two runs together before drawing conclusions about reliability.
 
 ---
 
@@ -15,12 +15,12 @@ Every non-binary hypothesis that lost to classical binary computation on real si
 
 | Hypothesis Tested on Live Silicon | Verdict | Hard Physical Evidence |
 |---|---|---|
-| **H1a: Use raw un-whitened silicon thermal noise (`SAR ADC2` LSBs) directly as a p-bit Ising resource** | **`PRUNED / NEGATIVE RESULT`** | Raw SAR ADC2 thermal noise (`std = 0.567 LSB`, `p1 = 0.288`, lag-32 `r = +0.755`) breaks Glauber detailed balance: ground-state hit rate collapses to **4.7%-14.1%** (vs **70.3%** for software `xorshift32`), and time-to-solution (`TTS99`) is **14.7x-186.8x worse** (`213.4 ms - 2,705.3 ms` vs `14.48 ms`). |
-| **H1b: Use paced hardware TRNG (`0x600260B0`, SAR ON) inside a digital MCU p-bit Ising solver to beat software PRNG** | **`PRUNED / NEGATIVE RESULT`** | Respecting even a single 25 us SAR conversion cycle (`4,000` CPU cycles/word) costs **8.08x more cycles/trial** (`4,679,355` vs `579,186` cycles) and **6.06x worse `TTS99`** (`87.74 ms` vs `14.48 ms`), while burning extra analog SAR ADC power for statistically indistinguishable hit rate (**79.7%** vs **70.3%**, `n=64`, binomial SE ~5.4%). |
+| **H1a: Raw sample input improves the spin solver** | **Unsupported here** | The raw burst mode hit the minimum 9 and 11 times out of 64. The paced variant hit it 3 times on both runs. These results alone cannot identify the cause. |
+| **H1b: A 4,000-cycle delay improves performance over software** | **Unsupported here** | The delay cost 8.08x as many cycles per trial on both runs. The ground-state count went from 51/64 to 44/64. |
 | **H1c: Naive 1st-order statistics (`H_bit`, `H_byte`, `chi2`, lag autocorrelation) can verify physical hardware TRNG entropy** | **`PRUNED / NEGATIVE RESULT`** | With SAR ADC and `DIG_CLK8M_EN` OFF, `0x600260B0` passes every 1st-order test (`H_bit = 1.000000`, `H_byte = 7.9975`, `chi2_b = 224.2`, `p = 0.919`, `16,384/16,384` unique words) while actually being **trapped inside a 29-dimensional GF(2) subspace** where 3 exact parity equations hold on **16,384/16,384 words (100.00%)**. |
-| **H2: Analog pulse-interval / timing encoding beats classical binary framing across real asynchronous silicon links** | **`PRUNED / NEGATIVE RESULT`** | Loses by **1,550x-58,396x** on ESP32-C3 USB-JTAG (best 0%-SER timing goodput **3,077.9 bps** vs **5,805,124 bps** binary) and **99x-883x** on ESP8266EX CH340 UART (first 0%-SER timing goodput **216.5 bps** at `step = 2000 us` vs **87,750.7 bps** binary; catastrophic **82.8%-87.5% SER** below `250 us`). Scaling alphabet size `M = 16 -> 64 -> 128` strictly *worsens* goodput (`1,548 -> 466 -> 257.5 bps`) because `O(2^k)` duration beats `O(k)` bits. |
-| **S1: Hybrid 1-shot physical TRNG seeding + register PRNG expansion + GF(2) subspace audit** | **SURVIVED** | Adds true physical non-determinism across runs for only **+0.7% cycle overhead** (`583,167` vs `579,186` cycles/trial, **75.0%** ground-state hit rate), while global GF(2) rank immediately separates entropy-starved (`rank = 29/32`) from physically active (`rank = 32/32`) TRNG silicon. |
-| **S2: Real autonomous dual-crystal phase slip & 50 ns on-chip timing stability** | **SURVIVED** | Two real quartz crystals on the same desk drift apart at **`-8.666 ppm`** (`8.666 us/s = 0.520 ms/min`), proving global-clock assumptions fail physically over seconds. Meanwhile ESP32-C3 on-chip `mpccr` vs `TIMG0` holds **`50.0 ns` max jitter** (1,100x cleaner than USB/UART bridges), bounding where timing-domain computing can actually live: inside dedicated direct-wire / on-chip physics, not across packetized serial bridges. |
+| **H2: Pulse intervals carry more information than binary framing** | **Unsupported here** | Even the nominal pulse rates, with errors ignored, fell below the measured binary payload rate for every setting in both runs. |
+| **S1: Hybrid seeding costs little** | **Observed** | The hybrid added 0.69% then 0.61% in cycles relative to software. Its success count went from 48 to 40 out of 64. |
+| **S2: Clock agreement** | **Measured on one pair** | We observed relative offsets of -8.6659 and -9.5686 ppm. The on-chip counters agreed within one reference tick. |
 
 ---
 
@@ -59,7 +59,7 @@ We toggled physical entropy sources using the exact Espressif `bootloader_random
 
 To test whether real physical silicon noise helps solve a hard combinatorial optimization problem, we generated a **32-spin frustrated spin glass** (`4x8` periodic torus + 16 long-range frustrated chords = 80 signed weighted edges `w in {-2, -1, +1, +2}`, degrees `4..6`) and proved its **exact global ground-state energy `E* = -78`** (`mask = 0xc7e62acf`) offline using Z3 (`gen_instance.py`).
 
-All 9 solvers ran on the **exact same ESP32-C3 silicon** over **64 paired trials** (identical initial spin configurations per trial) x **128 sweeps** (4,096 spin updates/trial) using an identical 16-stage integer fixed-point Glauber sigmoid LUT (`beta = 0.15 -> 2.00`, 8-bit threshold per spin = 4 spins per 32-bit random word). Every returned spin configuration's energy was independently re-verified on the host.
+The nine modes used the same graph and 64 trials each. Eight stochastic modes ran 128 sweeps. The greedy control could stop as soon as a sweep made no change. The host recomputed the energy of the best mask from each trial. The saved files summarize the results by mode.
 
 | Solver Mode (Live ESP32-C3 RV32I @ 160 MHz) | Ground Hits (`E*=-78`) | Hit Rate (`p_opt`) | Mean Best `E` | Cycles / Trial | Time / Trial | `TTS99` (Cycles) | `TTS99` (ms) | Cycles vs SW PRNG |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -71,12 +71,12 @@ All 9 solvers ran on the **exact same ESP32-C3 silicon** over **64 paired trials
 | `HW_TRNG_SAR_ON_BURST` (0 wait, oversampled) | 49 / 64 | 76.6% | -77.53 | 581,340 | 3.633 ms | 2,325,361 | 14.53 ms | 1.004x (`TTS99` 1.004x) |
 | `HW_TRNG_ALL_OFF_BURST` (entropy OFF control) | 50 / 64 | 78.1% | -77.53 | 581,423 | 3.634 ms | 2,325,694 | 14.54 ms | 1.004x (`TTS99` 1.004x) |
 | `HYBRID_HW_SEED_SW_PRNG` (1 HW seed + PRNG) | 48 / 64 | 75.0% | -77.50 | 583,167 | 3.645 ms | 2,332,666 | 14.58 ms | **1.007x (`TTS99` 1.007x)** |
-| **`SW_PRNG_XORSHIFT32` (3-op register PRNG)** | **45 / 64** | **70.3%** | **-77.41** | **579,186** | **3.620 ms** | **2,316,745** | **14.48 ms** | **1.000x (WINNER)** |
+| **`SW_PRNG_XORSHIFT32` (software baseline)** | **45 / 64** | **70.3%** | **-77.41** | **579,186** | **3.620 ms** | **2,316,745** | **14.48 ms** | **1.000x** |
 
-#### Brutal Kill-Test Diagnosis for Experiment 1
-- **`PRUNED / NEGATIVE RESULT` (Raw Silicon Noise Computing):** Feeding raw un-whitened analog thermal noise (`RAW_SAR_UNWHITENED_*`) directly into a stochastic p-bit solver is a disaster: `p_opt` drops from ~75% to **4.7%-14.1%** and `TTS99` worsens by **14.7x-186.8x** because raw analog noise is biased (`p1 = 0.288`) and temporally correlated (`r = +0.755`).
-- **`PRUNED / NEGATIVE RESULT` (MMIO Hardware TRNG vs Software PRNG on Digital MCUs):** Once you digitally whiten the noise and pace reads to respect physical SAR ADC refresh (`HW_TRNG_SAR_ON_PACED_4000`), `SW_PRNG_XORSHIFT32` crushes it by **8.08x in raw cycles/trial** and **6.06x in `TTS99`** with zero analog peripheral power. Even the unpaced `HW_TRNG_SAR_ON_BURST` only ties `SW_PRNG_XORSHIFT32` (within 0.4% cycles) because at 14 cycles/word it is **not consuming fresh physical entropy**; `HW_TRNG_ALL_OFF_BURST` with all physical entropy sources shut off matches it identically (`581,423` cycles, `78.1%` hit rate).
-- **Physical Lesson:** Why do real hardware p-bit chips (like stochastic magnetic tunnel junctions) matter in physics, while an ESP32-C3 TRNG loses to `xorshift32`? Because a centralized APB-bus TRNG pays bus-crossing and analog-refresh latency behind a von Neumann CPU; true physical noise computing only wins when the stochastic physical device is **co-located at each bit cell** with zero bus traversal and sub-nanosecond uncorrelated switching! On a digital MCU, the Pareto-optimal design is **`HYBRID_HW_SEED_SW_PRNG`** (1 physical TRNG seed per trial + register PRNG = **+0.7% overhead**).
+#### What repeated in the spin solver
+- Software reached the ground state in 45 of 64 trials in both runs. The hybrid moved from 48 to 40. These aggregate counts give no consistent hybrid advantage.
+- The 4,000-cycle pacing cost repeated. The greedy control stopped early, so dividing its cycles by the full sweep budget would understate the actual cost per update.
+- The estimated time to 99% success depends on a model of independent restarts. One graph and two sets of aggregate counts cannot establish a general solver ranking. [Repeat values](../audit/2026-12-15/repeat/ising.json)
 
 ---
 
@@ -86,17 +86,17 @@ All 9 solvers ran on the **exact same ESP32-C3 silicon** over **64 paired trials
 
 We simultaneously booted RAM-only firmware on **ESP32-C3** (40 MHz XTAL -> 160 MHz PLL) and **ESP8266EX** (26 MHz XTAL -> 80 MHz PLL) sitting side-by-side on the desk and emitted **600 phase-locked hardware-cycle beacons at nominal 100 ms intervals** (`16,000,000` cycles on C3, `8,000,000` cycles on ESP8266) simultaneously against the host monotonic clock (`time.perf_counter_ns()`).
 
-To separate **intrinsic on-chip silicon crystal/PLL stability** from **external USB/UART transport jitter**, we also ran an on-chip cross-check (`2.0`) comparing ESP32-C3 `mpccr` (160 MHz PLL) against `TIMG0` (20 MHz directly divided from the 40 MHz crystal) over 255 x 1.000 ms intervals:
+For the internal cross-check we compared `mpccr` (160 MHz PLL) with `TIMG0` (20 MHz, divided from the same crystal) over 255 intervals of 1 ms each.
 
-- **On-chip ESP32-C3 internal stability (`mpccr` vs `TIMG0`):** `std = 49.80 ns`, **`max = 50.0 ns`** (literally +/-1 single 20 MHz timer quantization tick!), `PLL/TIMG0` ratio = `7.99999903` (exact `8.00000000` to 0.1 ppm).
+- Both captures record `49.80 ns` standard deviation and `50.0 ns` maximum absolute deviation. The measured counter ratio was `7.99999903` against nominal `8`. Both counters share a clock source, so this check cannot establish absolute timing accuracy.
 
 | Physical Board | Crystal -> CPU Clock | Frequency Offset vs Host (ppm) | Warm-Up Drift (`Q1 -> Q4`) | Link Arrival Jitter `std` | Link Jitter `p95` / `p99` / `max` | Allan Dev @ `0.1s` / `1.0s` / `10.0s` |
 |---|---|---:|---:|---:|---:|---:|
 | **ESP32-C3** | 40 MHz XTAL -> 160 MHz PLL (USB-JTAG) | **`-8.218 ppm`** | `-7.673 -> -7.885` (`-0.212 ppm`) | `56.8 us` | `65.6 / 97.8 / 853.1 us` | `699.8 / 69.4 / 5.46 ppm` |
 | **ESP8266EX** | 26 MHz XTAL -> 80 MHz PLL (CH340 UART) | **`+0.448 ppm`** | `-0.165 -> +1.079` (`+1.244 ppm`) | `62.2 us` | `127.9 / 224.4 / 294.2 us` | `712.5 / 129.0 / 10.98 ppm` |
-| **Relative (`C3 - 8266`)** | Autonomous dual-crystal divergence | **`-8.666 ppm`** | **Phase slip: `8.666 us/s = 0.520 ms/min` (`31.2 ms/hour`)** | External link is **~1,100x noisier** than on-chip `50 ns` silicon timing | | |
+| **Relative (C3 minus ESP8266)** | Clock offset | **`-8.6659 ppm`** | Projected slip of 0.520 ms/min at a constant rate | | | |
 
-Notice the `1/tau` white phase-noise Allan deviation slope on both boards (`699.8 -> 69.4 -> 5.46 ppm` as `tau` grows 100x from `0.1 s` to `10.0 s`): short-term timing observations over USB-JTAG and CH340 UART are completely dominated by **tens to hundreds of microseconds of USB/bridge framing jitter**, NOT by the quartz crystals themselves.
+The [second capture](../audit/2026-12-15/repeat/exp2_dual_crystal.json) gave -9.5686 ppm. The host sees both board timing and link jitter. Temperature and USB scheduling were not independently controlled.
 
 ---
 
@@ -119,7 +119,7 @@ On **both live physical links**, each chip transmitted PRBS symbol sequences enc
 | `M64_step250us` (6 b/pulse) | 250 us | 28.0 / 61.6 us | 0.0% / 0.0% | 0.00% | 4.50 / 6 b | 466.0 bps | **12,457.9x slower** |
 | `M128_step250us` (7 b/pulse) | 250 us | 30.6 / 68.7 us | 0.0% / 0.0% | 0.00% | 4.62 / 7 b | 257.5 bps | **22,546.8x slower** |
 
-*(Note: In an initial pre-run before adding `M64`/`M128`, `M16_step100us` hit 7.8% SER on ESP32-C3 when USB jitter spiked to 66.5 us; the truly robust 0%-SER guard band on native USB-JTAG is `step >= 250 us`, yielding `1,547.7 bps` = **3,751x slower than binary**.)*
+The [partial pilot](../audit/2026-12-15/pilot/c3-timing.txt) had 7.8% symbol errors at 100 us. The complete sweeps then gave 0/64 and 2/64 at that step. With 16 symbols at 250 us both recorded 0/64. At the same step, the 64-symbol repeat had 2/32 errors.
 
 #### Board B: ESP8266EX (CH340 115,200-baud UART)
 - **Classical Binary Framing Baseline (`1,024 B + CRC32`):** **`87,750.7 bps`** host goodput (`91,591.8 bps` chip-side, `873.4 cyc/bit`), **`BER = 0.000000`**, `CRC32 = OK`.
@@ -136,12 +136,12 @@ On **both live physical links**, each chip transmitted PRBS symbol sequences enc
 | `M64_step250us` (6 b/pulse) | 250 us | 564.7 / 1,979.4 us | 25.0% / 25.0% | 7.81% | 4.31 / 6 b | 446.8 bps | **196.4x slower** |
 | `M128_step250us` (7 b/pulse) | 250 us | 798.1 / 1,980.3 us | 31.2% / 31.2% | 7.59% | 4.31 / 7 b | 240.1 bps | **365.5x slower** |
 
-#### Brutal Kill-Test Diagnosis for Experiment 2
-- **`PRUNED / NEGATIVE RESULT` (Analog Pulse-Interval Encoding vs Binary Framing):** Classical binary framing wins by **two to four orders of magnitude** on both real physical links (`99x-883x` on 115,200-baud CH340 UART; `1,550x-58,396x` on native USB-Serial-JTAG) with `0.000000` BER!
-- **Two Fundamental Physical Reasons Why Timing Encoding Lost:**
-  1. **Transport Jitter Floor (`20 us - 5.7 ms`):** USB Full-Speed polling frames and CH340 UART-to-USB coalescing obliterate fine pulse intervals (forcing `Delta_t >= 250 us` on USB-JTAG and `>= 2,000 us` on CH340 UART for 0% SER), whereas classical binary framing packs 8 bits inside a single `86.8 us` UART byte (or 512 bits inside a 64-byte USB packet) immune to inter-packet jitter!
-  2. **Exponential Unary Time Scaling (`k / (2^k * Delta_t)`):** Trying to pack more bits per pulse (`M = 16 -> 64 -> 128` at fixed `Delta_t = 250 us`) **cuts effective goodput by 6x** (`1,548 -> 466 -> 257.5 bps` on C3) because each extra bit doubles average waiting time while adding only +1 bit of information!
-- **Why ppm Calibration Didn't Rescue Short Pulses (Yet Still Matters Over Time):** Crystal ppm drift (`-8.2 ppm` / `+0.45 ppm`) shifts a `1 ms` pulse by only `0.008 us` (10,000x below link jitter), so `uncal` and `cal` SER are identical per pulse. However, without periodic resynchronization, the two crystals' real relative drift (`8.666 us/s`) walks completely out of a `250 us` timing slot in **14.4 seconds** (`125 us / 8.666 us/s`)!
+#### What repeated on both links
+- For the ESP8266 at 2,000 us, the first run had 0/48 symbol errors and the repeat had 1/48. At 4,000 us both had 0/32. The 405x comparison in the first table applies only to its 2,000 us row.
+- Across both complete captures, binary framing exceeded every nominal timing rate even before accounting for symbol errors. The timing table uses empirical mutual information per second. It excludes setup and trailer, whereas the binary host timer includes the request and framing.
+- Changing alphabet size also changed the number of symbols and base interval. We cannot isolate alphabet size from this sweep.
+- Clock correction left every symbol error count unchanged in these captures. Drift can still matter over many intervals.
+- At -8.6659 ppm, moving 125 us from the center of a 250 us slot to its edge would take 14.42 seconds. At -9.5686 ppm it would take 13.06 seconds.
 
 ---
 
