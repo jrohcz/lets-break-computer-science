@@ -1,0 +1,37 @@
+=== Experiment 1: Real Silicon Noise & p-bit Ising Solver Kill-Test (ESP32-C3) ===
+Z3-certified 32-spin frustrated spin glass: M=80 edges, E*=-78, ground_mask=0xc7e62acf
+C3 RAM-boot verified: magic=C310 mpccr=27171151 clk_conf=0x11583618 sar_ctrl2=0x0000a1fe
+
+--- 1A: Physical Hardware TRNG (0x600260B0) & Raw SAR ADC2 (0x60040030) ---
+ALL_OFF_UNROLLED   |    8.50 cyc/w (602.22 Mbps) | H_bit=1.000000 H_byte=7.9975 H_min=7.790 | chi2_b=  229.2 (p=0.8756) | r_b1=-0.0006 r_32=+0.0007 | gf2_blk=29.86 gf2_all=32/32 uniq=16384/16384
+ALL_OFF_BURST      |   14.00 cyc/w (365.69 Mbps) | H_bit=1.000000 H_byte=7.9969 H_min=7.729 | chi2_b=  285.8 (p=0.0896) | r_b1=-0.0001 r_32=-0.0016 | gf2_blk=29.00 gf2_all=29/32 uniq=16384/16384
+   -> GF(2) SUBSPACE COLLAPSE: 3 exact parity invariants ['0xab4abf71', '0x0ede3a6a', '0xea303f64'] hold on 16384/16384 words (100.00%)!
+SAR_OFF_BURST      |   14.00 cyc/w (365.69 Mbps) | H_bit=0.999999 H_byte=7.9975 H_min=7.795 | chi2_b=  224.2 (p=0.9186) | r_b1=+0.0029 r_32=-0.0003 | gf2_blk=29.00 gf2_all=29/32 uniq=16384/16384
+   -> GF(2) SUBSPACE COLLAPSE: 3 exact parity invariants ['0x2f743e81', '0x0a4e547a', '0x20f42bf4'] hold on 16384/16384 words (100.00%)!
+CLK8M_ONLY_BURST   |   14.00 cyc/w (365.69 Mbps) | H_bit=0.999996 H_byte=7.9971 H_min=7.786 | chi2_b=  266.8 (p=0.2932) | r_b1=-0.0005 r_32=-0.0028 | gf2_blk=31.17 gf2_all=32/32 uniq=16384/16384
+SAR_ON_UNROLLED    |    8.50 cyc/w (602.22 Mbps) | H_bit=1.000000 H_byte=7.9970 H_min=7.710 | chi2_b=  277.6 (p=0.1582) | r_b1=-0.0014 r_32=+0.0005 | gf2_blk=31.07 gf2_all=32/32 uniq=16384/16384
+SAR_ON_BURST       |   14.00 cyc/w (365.69 Mbps) | H_bit=0.999998 H_byte=7.9970 H_min=7.757 | chi2_b=  269.7 (p=0.2517) | r_b1=+0.0005 r_32=+0.0006 | gf2_blk=31.07 gf2_all=32/32 uniq=16384/16384
+SAR_ON_PACED_500   |  500.00 cyc/w ( 10.24 Mbps) | H_bit=1.000000 H_byte=7.9969 H_min=7.757 | chi2_b=  285.1 (p=0.0949) | r_b1=+0.0023 r_32=+0.0002 | gf2_blk=31.22 gf2_all=32/32 uniq=16384/16384
+SAR_ON_PACED_4000  | 4000.00 cyc/w (  1.28 Mbps) | H_bit=0.999998 H_byte=7.9974 H_min=7.766 | chi2_b=  235.8 (p=0.7999) | r_b1=+0.0006 r_32=+0.0008 | gf2_blk=31.12 gf2_all=32/32 uniq=16384/16384
+SW_XORSHIFT32      |   12.25 cyc/w (417.92 Mbps) | H_bit=1.000000 H_byte=7.9970 H_min=7.766 | chi2_b=  273.8 (p=0.1997) | r_b1=-0.0028 r_32=-0.0011 | gf2_blk=32.00 gf2_all=32/32 uniq=16384/16384
+RAW_SAR_OFF_4000   | 4000.01 cyc/w (  1.28 Mbps) | H_bit=0.896038 H_byte=2.0000 H_min=2.000 | chi2_b=1032192.0 (p=0.0000) | r_b1=+0.2500 r_32=+1.0000 | gf2_blk= 1.00 gf2_all= 1/32 uniq=1/4096
+   -> RAW ADC12: mean=1755 std=0.0 [1755..1755] lsb_p1=1.0 lsb_H=0.0 | ch9(n=4096): mean=1755 std=0.0 range=[1755..1755] uniq=1
+RAW_SAR_ON_4000    | 4000.01 cyc/w (  1.28 Mbps) | H_bit=0.794147 H_byte=2.3606 H_min=1.300 | chi2_b=999573.7 (p=0.0000) | r_b1=+0.4796 r_32=+0.7552 | gf2_blk= 3.82 gf2_all= 4/32 uniq=8/4096
+   -> RAW ADC12: mean=1536.39 std=580.7 [0..1757] lsb_p1=0.28784 lsb_H=0.86592 | ch9(n=2560): mean=1755.88 std=0.567 range=[1754..1757] uniq=4
+
+--- 1B: 32-Spin Frustrated Ising Solver (64 paired trials x 128 sweeps, E* = -78) ---
+DETERMINISTIC_GREEDY       | hits= 1/64 (  1.6%) | meanE=-65.84 best=-78 |     12213 cyc/tr (   76.3 us) | TTS99=    3578327 cyc ( 22364.5 us)
+RAW_SAR_UNWHITENED_BURST   | hits= 9/64 ( 14.1%) | meanE=-71.97 best=-78 |   1101675 cyc/tr ( 6885.5 us) | TTS99=   34151918 cyc (213449.5 us)
+RAW_SAR_UNWHITENED_P100    | hits= 3/64 (  4.7%) | meanE=-69.66 best=-78 |   4508887 cyc/tr (28180.5 us) | TTS99=  432853182 cyc (2705332.4 us)
+HW_TRNG_ALL_OFF_BURST      | hits=50/64 ( 78.1%) | meanE=-77.53 best=-78 |    581423 cyc/tr ( 3633.9 us) | TTS99=    2325694 cyc ( 14535.6 us)
+HW_TRNG_SAR_ON_BURST       | hits=49/64 ( 76.6%) | meanE=-77.53 best=-78 |    581340 cyc/tr ( 3633.4 us) | TTS99=    2325361 cyc ( 14533.5 us)
+HW_TRNG_SAR_ON_PACED_500   | hits=46/64 ( 71.9%) | meanE=-77.38 best=-78 |   1095327 cyc/tr ( 6845.8 us) | TTS99=    4381309 cyc ( 27383.2 us)
+HW_TRNG_SAR_ON_PACED_4000  | hits=51/64 ( 79.7%) | meanE=-77.59 best=-78 |   4679355 cyc/tr (29246.0 us) | TTS99=   14038064 cyc ( 87737.9 us)
+HYBRID_HW_SEED_SW_PRNG     | hits=48/64 ( 75.0%) | meanE=-77.50 best=-78 |    583167 cyc/tr ( 3644.8 us) | TTS99=    2332666 cyc ( 14579.2 us)
+SW_PRNG_XORSHIFT32         | hits=45/64 ( 70.3%) | meanE=-77.41 best=-78 |    579186 cyc/tr ( 3619.9 us) | TTS99=    2316745 cyc ( 14479.7 us)
+
+--- 1C: Direct Overhead Ratios (vs SW_PRNG_XORSHIFT32) ---
+  HYBRID_HW_SEED_SW_PRNG    :   1.01x cycles/trial | TTS99 ratio =   1.01x | hit rate = 75.0% vs SW 70.3%
+  HW_TRNG_SAR_ON_BURST      :   1.00x cycles/trial | TTS99 ratio =   1.00x | hit rate = 76.6% vs SW 70.3%
+  HW_TRNG_SAR_ON_PACED_500  :   1.89x cycles/trial | TTS99 ratio =   1.89x | hit rate = 71.9% vs SW 70.3%
+  HW_TRNG_SAR_ON_PACED_4000 :   8.08x cycles/trial | TTS99 ratio =   6.06x | hit rate = 79.7% vs SW 70.3%
