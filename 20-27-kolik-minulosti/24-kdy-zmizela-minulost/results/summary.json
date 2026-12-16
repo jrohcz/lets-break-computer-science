@@ -1,0 +1,64 @@
+{
+  "prefix_witness": {
+    "old": 988,
+    "prefixes": [
+      1029,
+      17413,
+      33797,
+      50181,
+      58373
+    ],
+    "refined": [
+      999,
+      16392,
+      29953,
+      43866,
+      50040
+    ],
+    "outputs": [
+      [
+        364,
+        364,
+        364,
+        364
+      ],
+      [
+        284,
+        364,
+        364,
+        364
+      ],
+      [
+        284,
+        284,
+        284,
+        364
+      ],
+      [
+        284,
+        284,
+        284,
+        284
+      ],
+      [
+        284,
+        284,
+        364,
+        364
+      ]
+    ]
+  },
+  "program_bytes": [
+    885464,
+    981088
+  ],
+  "pxe_bytes": 142768,
+  "modes": 4,
+  "paths_per_mode": 262144,
+  "states_per_device": 18874368,
+  "returned_ids_per_device": 65536000,
+  "original_model_ids": 19530,
+  "handoffs": 596,
+  "trace_retries": 0,
+  "acquisition_seconds": 41.4057
+}

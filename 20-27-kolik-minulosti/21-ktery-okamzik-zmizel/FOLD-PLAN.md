@@ -1,0 +1,9 @@
+# 21, navazující otázka po prvních svědcích
+
+Pilot a kontrola 72 případů na E20 jsou hotové, první měření kombinací stále běží. Následující rozšíření zapisujeme před pokusem o fyzické skládání dvou krajních průběhů.
+
+Můžeme zpracovat dvě minulosti, jednu celou pod 4 a jednu celou pod 20, a jejich úseky pak později míchat, jako by původní zpracování už znalo všechna budoucí rozhodnutí?
+
+1. Na první vrstvě vypočítá zadaný token klíč a hodnotu nezávisle na všech volbách. Dotaz se liší podle současné volby. Ani pohled do minulosti v této vrstvě tím nepřenese cizí rozhodnutí, protože čte právě shodné K a V. Vstup druhé vrstvy na téže pozici tedy závisí jen na jediném současném bitu. Ze dvou krajních běhů lze po jednotlivých pozicích skládat přesné stavy až po dotaz, klíč a hodnotu druhé vrstvy včetně. Teprve její pozornost může přečíst dřívější rozhodnutí. Změříme přesně, kde se naivní slepení celých K a V rozbije, a jestli to má pozorovatelný následek.
+2. Počáteční značka BOS bude mít jen jednu kopii pro všech šest vrstev. Na zbylých pozicích převezmeme z jedné ze dvou krajních drah první vrstvu a vstup druhé. Od první vazby mezi rozhodnutími dopočítáme zbytek. Na poslední vrstvě pro známou historii použijeme zkrácení z E18. Otestujeme každý uzel binárního stromu 18 voleb na arm64 i Lenovu proti původnímu výpočtu. Shoda každé právě dopsané pozice K a V spolu s nezměněností dřívějších pozic dává indukci až do všech listů.
+3. Na Lenovu chceme ze tří fyzických bajtů obnovit stejnou budoucnost jako z dlouhé cesty jednotlivých voleb. Uvést užitečné bity, přidané veřejné tabulky, předvýpočet i přehrání zvlášť. Pro zjištění, co bylo nutné přenést, bude dál rozhodovat skutečný výstup. Stejná vnitřní data jsou silný důkaz shody, rozdílná vnitřní data sama o sobě různost budoucnosti neprokazují.

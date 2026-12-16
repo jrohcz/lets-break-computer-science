@@ -1,0 +1,16 @@
+{
+  "pair_marked": {
+    "storage": 8,
+    "LUT4": 2065,
+    "DFFSR": 8,
+    "DFFE": 0,
+    "tested_rows": 32768
+  },
+  "pair_own": {
+    "storage": 10,
+    "LUT4": 2027,
+    "DFFSR": 0,
+    "DFFE": 0,
+    "tested_rows": 4096
+  }
+}

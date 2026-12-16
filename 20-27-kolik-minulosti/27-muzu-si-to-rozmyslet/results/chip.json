@@ -1,0 +1,37 @@
+{
+  "before": [
+    654316033,
+    6708,
+    32496,
+    4,
+    0
+  ],
+  "after": [
+    654316033,
+    6708,
+    32496,
+    4,
+    0
+  ],
+  "tests": [
+    {
+      "mode": 14,
+      "bytes": 32496,
+      "seconds": 0.00705,
+      "retries": 0
+    },
+    {
+      "mode": 18,
+      "bytes": 11272192,
+      "seconds": 9.32179,
+      "retries": 0
+    },
+    {
+      "mode": 19,
+      "bytes": 11272192,
+      "seconds": 10.18129,
+      "retries": 0
+    }
+  ],
+  "image": "7c460a67efc50c8bfcfb546cf0a42a31620ac2e5b908a856340a71aad1a6844c"
+}

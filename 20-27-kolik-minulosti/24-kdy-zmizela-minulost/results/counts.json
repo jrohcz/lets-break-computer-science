@@ -1,0 +1,172 @@
+{
+  "counts": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16381,
+    32317,
+    52784,
+    56092,
+    27727
+  ],
+  "widths": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    16,
+    15
+  ],
+  "with_time": 16,
+  "without_time_ready": 18,
+  "total": 201684,
+  "inputs": 262144,
+  "outputs": 16252928,
+  "proof": {
+    "high_bit": {
+      "k": 17,
+      "a": 4573,
+      "b": 70109,
+      "left": 3681,
+      "right": 36449,
+      "next_left": [
+        1245,
+        3762
+      ],
+      "next_right": [
+        1245,
+        2217
+      ],
+      "distinction": {
+        "tail": 1,
+        "question": 459,
+        "left_id": 335,
+        "right_id": 1260
+      }
+    },
+    "single_event": {
+      "k": 17,
+      "a": 0,
+      "b": 32,
+      "left": 0,
+      "right": 32,
+      "next_left": [
+        0,
+        1
+      ],
+      "next_right": [
+        0,
+        52
+      ],
+      "distinction": {
+        "tail": 1,
+        "question": 1457,
+        "left_id": 785,
+        "right_id": 286
+      }
+    },
+    "first_merges": [
+      {
+        "k": 14,
+        "a": 78,
+        "b": 4174,
+        "left": 78,
+        "right": 78,
+        "next_left": [
+          156,
+          157
+        ],
+        "next_right": [
+          156,
+          157
+        ],
+        "distinction": null
+      },
+      {
+        "k": 14,
+        "a": 1705,
+        "b": 9897,
+        "left": 1705,
+        "right": 1705,
+        "next_left": [
+          3402,
+          3403
+        ],
+        "next_right": [
+          3402,
+          3403
+        ],
+        "distinction": null
+      },
+      {
+        "k": 14,
+        "a": 9836,
+        "b": 13932,
+        "left": 9835,
+        "right": 9835,
+        "next_left": [
+          19500,
+          19501
+        ],
+        "next_right": [
+          19500,
+          19501
+        ],
+        "distinction": null
+      }
+    ],
+    "sample": {
+      "k": 17,
+      "a": 0,
+      "b": 131067,
+      "left": 0,
+      "right": 56091,
+      "next_left": [
+        0,
+        1
+      ],
+      "next_right": [
+        4167,
+        16903
+      ],
+      "distinction": {
+        "tail": 0,
+        "question": 1232,
+        "left_id": 1498,
+        "right_id": 331
+      }
+    }
+  },
+  "rules": {
+    "bytes": 885464,
+    "header": 584,
+    "transitions": 663064,
+    "exit_words": 221816,
+    "sha256": "6689a913da94782500b95f89ccc4762f2a6800117357dc8e16939fc2f15911dd",
+    "crc32": 76151624
+  }
+}

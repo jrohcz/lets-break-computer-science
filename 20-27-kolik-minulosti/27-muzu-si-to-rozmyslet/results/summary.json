@@ -1,0 +1,53 @@
+{
+  "widths": [
+    1,
+    14,
+    18,
+    18
+  ],
+  "classes": [
+    2,
+    10832,
+    134948,
+    262144
+  ],
+  "original_replays": 1088,
+  "responses_per_cpu": 180036592,
+  "application_readers": [
+    32496,
+    6708
+  ],
+  "circuit": [
+    {
+      "storage": 18,
+      "selectors": 1677,
+      "lut4": 1603,
+      "checks": 4980736,
+      "alterations_rejected": 2
+    },
+    {
+      "storage": 19,
+      "selectors": 1677,
+      "lut4": 1582,
+      "checks": 4980736,
+      "alterations_rejected": 2
+    }
+  ],
+  "handovers": 164,
+  "edits_and_max_changes": {
+    "14": [
+      146,
+      8
+    ],
+    "18": [
+      60,
+      1
+    ],
+    "19": [
+      60,
+      2
+    ]
+  },
+  "program_bytes": 52160,
+  "sha256": "7c460a67efc50c8bfcfb546cf0a42a31620ac2e5b908a856340a71aad1a6844c"
+}

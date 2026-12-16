@@ -1,0 +1,9 @@
+# 22 · Jeden pohyb
+
+Návrat k hypotézám 13 a 14 na skutečném chování získaném v pokusu 20. Stav odpovídá jedné z 64 minulostí. Člověk smí nahradit minulost kteroukoli ze 64 přípustných, libovolně mnohokrát v libovolném pořadí. Příkaz obsahuje její číslo pouze během události. Po ustálení může kdykoli zvolit kterýkoli z 2 044 vstupů a dostane přesnou odpověď z E20. Čtení stav nemění. Zde smí být také více čtení před další změnou. Příkaz výběru minulosti nezahrnuje nové výpočty textu.
+
+Počítáme všechny přetrvávající polohy mezi událostmi a jaké změny jim dovolí fyzické omezení. Může existovat více reprezentací stejné budoucnosti, některé polohy mohou být nepoužité. Žádné zvláštní označení aktuálního času, pomocná paměť ani dodatečný tah. Samostatně vyčíslíme společné zákony a případný pohyb při přímé realizaci na CPU. Počet měnících se souřadnic v modelu není odhadem energie procesoru.
+
+1. Bez omezení změn je šest bitů nutných a postačujících. Očekáváme přesně 63 binárních prvků při nejvýše jedné změně, přesně 63 konečných přímek při pohybu do sousední polohy jedné z nich a 32 kruhů při stejném pravidle včetně přechodu přes spoj. Dodat skutečné dekodéry a důkaz platný i pro libovolně dlouhou minulost s přebytečným zápisem. Zkontrolovat proti plné matici obou křemíků.
+2. Pokud se smí změnit dvě binární polohy, prosté počítání sousedů vyžaduje 11 bitů a rozdělením na 3 + 3 dostaneme 14. Hledat těsnější meze. Výsledek platný jen pro konkrétní rodinu řešení označit jako takový. Zastavit tuto větev, pokud se mez nezlepšuje, bez dlouhého slepého hledání.
+3. Důležitější otázka. Jak se cena změní, pokud má člověk při události k dispozici jen samotný vstup a původní stav není při zápisu čitelný? Oddělit výběr cílového stavu od změny relativně ke stávajícímu. Zkoumat, zda lze pohyb řídit přímo událostí bez závislosti na jediném dalším bitu. Nenahrazovat tuto otázku měřením propustnosti.

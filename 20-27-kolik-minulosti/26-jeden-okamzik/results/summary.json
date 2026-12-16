@@ -1,0 +1,85 @@
+{
+  "positions": [
+    7,
+    18
+  ],
+  "marked_bits": 8,
+  "own_bits": 10,
+  "marked_peak": 249,
+  "own_total": 1023,
+  "transfer": {
+    "words": [
+      547,
+      807,
+      782
+    ],
+    "visible": [
+      "was",
+      "had"
+    ],
+    "states": 1023,
+    "transitions": 4092,
+    "original_captures": 640,
+    "merged": {
+      "807": {
+        "prefixes": [
+          "001000000000",
+          "001110000101",
+          "101000010111",
+          "101110010110"
+        ],
+        "zero_history": [
+          512,
+          837,
+          166657,
+          166724
+        ],
+        "zero_other": [
+          1498,
+          331,
+          331,
+          331
+        ],
+        "other_splits": 38,
+        "had": 17,
+        "was": 47,
+        "first_change": 1
+      },
+      "782": {
+        "prefixes": [
+          "000010000111",
+          "001000000001",
+          "001000101011",
+          "010110101011",
+          "011100110011",
+          "111000000101"
+        ],
+        "zero_history": [
+          2309,
+          513,
+          2571,
+          3151,
+          36425,
+          132865
+        ],
+        "zero_other": [
+          331,
+          1498,
+          331,
+          331,
+          331,
+          331
+        ],
+        "other_splits": 21,
+        "had": 49,
+        "was": 15,
+        "first_change": 16
+      }
+    },
+    "table_bytes": 5148
+  },
+  "histories_per_design": 262144,
+  "late_errors_per_design": 5827,
+  "per_device_events": 17825792,
+  "per_device_stable_register_bits": 160432128
+}

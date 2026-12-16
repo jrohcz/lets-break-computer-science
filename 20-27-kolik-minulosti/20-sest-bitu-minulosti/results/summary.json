@@ -1,0 +1,905 @@
+{
+  "physical": {
+    "pairs": 4096,
+    "bytes_compared_per_platform": 9466019840,
+    "changed_bytes_from_slot0": [
+      0,
+      721,
+      718,
+      703,
+      680,
+      709,
+      706,
+      701,
+      712,
+      710,
+      705,
+      702,
+      668,
+      690,
+      700,
+      699,
+      705,
+      701,
+      705,
+      704,
+      674,
+      699,
+      699,
+      704,
+      700,
+      697,
+      698,
+      698,
+      665,
+      682,
+      692,
+      700,
+      707,
+      698,
+      694,
+      700,
+      666,
+      691,
+      685,
+      688,
+      698,
+      694,
+      683,
+      685,
+      662,
+      690,
+      692,
+      684,
+      691,
+      695,
+      688,
+      687,
+      664,
+      684,
+      688,
+      676,
+      680,
+      690,
+      686,
+      681,
+      642,
+      688,
+      688,
+      674
+    ],
+    "physical_bank": 147906560,
+    "ids_including_warmup": 16128,
+    "ids_measured": 14784,
+    "per_switch": {
+      "1": {
+        "cpu_us": {
+          "median": 301.3333984375,
+          "minimum": 300.915609375,
+          "maximum": 304.5776328125,
+          "paired_ratio_to_patch": 99.76171783011878,
+          "patch_smaller": 11
+        },
+        "pkg_uj": {
+          "median": 3557.68203125,
+          "minimum": 3474.9507890625,
+          "maximum": 3579.4973359375,
+          "paired_ratio_to_patch": 114.6446123638287,
+          "patch_smaller": 11
+        },
+        "pp0_uj": {
+          "median": 2313.8523046875,
+          "minimum": 2259.01603125,
+          "maximum": 2326.72690625,
+          "paired_ratio_to_patch": 95.0045747136059,
+          "patch_smaller": 11
+        }
+      },
+      "2": {
+        "cpu_us": {
+          "median": 3.0241993408203127,
+          "minimum": 3.01918115234375,
+          "maximum": 3.032504638671875,
+          "paired_ratio_to_patch": 1.0,
+          "patch_smaller": 0
+        },
+        "pkg_uj": {
+          "median": 30.875205932617188,
+          "minimum": 29.72967919921875,
+          "maximum": 31.080096923828126,
+          "paired_ratio_to_patch": 1.0,
+          "patch_smaller": 0
+        },
+        "pp0_uj": {
+          "median": 24.22183740234375,
+          "minimum": 23.350119506835938,
+          "maximum": 24.430453735351563,
+          "paired_ratio_to_patch": 1.0,
+          "patch_smaller": 0
+        }
+      }
+    },
+    "per_token": {
+      "1": {
+        "0": {
+          "cpu_us": {
+            "median": 1142.23678125,
+            "minimum": 1142.00325,
+            "maximum": 1142.586546875,
+            "paired_ratio_to_patch": 1.0369366842578875,
+            "patch_smaller": 11
+          },
+          "pkg_uj": {
+            "median": 11292.695984375,
+            "minimum": 11274.576171875,
+            "maximum": 11307.23953125,
+            "paired_ratio_to_patch": 1.0627458030802688,
+            "patch_smaller": 11
+          },
+          "pp0_uj": {
+            "median": 8445.26290625,
+            "minimum": 8427.14309375,
+            "maximum": 8462.190625,
+            "paired_ratio_to_patch": 1.0347006850189813,
+            "patch_smaller": 11
+          }
+        },
+        "1": {
+          "cpu_us": {
+            "median": 1406.909234375,
+            "minimum": 1400.750234375,
+            "maximum": 1410.304,
+            "paired_ratio_to_patch": 1.2768338455344943,
+            "patch_smaller": 11
+          },
+          "pkg_uj": {
+            "median": 14262.199390625,
+            "minimum": 14100.074765625,
+            "maximum": 14411.926265625,
+            "paired_ratio_to_patch": 1.3290783663927257,
+            "patch_smaller": 11
+          },
+          "pp0_uj": {
+            "median": 10524.988171875,
+            "minimum": 10411.2625,
+            "maximum": 10636.09121875,
+            "paired_ratio_to_patch": 1.277678260603972,
+            "patch_smaller": 11
+          }
+        },
+        "2": {
+          "cpu_us": {
+            "median": 1101.4845625,
+            "minimum": 1101.187734375,
+            "maximum": 1102.66365625,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          },
+          "pkg_uj": {
+            "median": 10614.15671875,
+            "minimum": 10593.891140625,
+            "maximum": 10748.86321875,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          },
+          "pp0_uj": {
+            "median": 8159.39903125,
+            "minimum": 8139.371859375,
+            "maximum": 8254.52803125,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          }
+        }
+      },
+      "2": {
+        "0": {
+          "cpu_us": {
+            "median": 1133.44428125,
+            "minimum": 1132.7828125,
+            "maximum": 1137.351890625,
+            "paired_ratio_to_patch": 1.030328726965794,
+            "patch_smaller": 11
+          },
+          "pkg_uj": {
+            "median": 11156.558984375,
+            "minimum": 11017.560953125,
+            "maximum": 11173.009859375,
+            "paired_ratio_to_patch": 1.040507070914885,
+            "patch_smaller": 11
+          },
+          "pp0_uj": {
+            "median": 8430.95778125,
+            "minimum": 8329.629890625,
+            "maximum": 8441.925046875,
+            "paired_ratio_to_patch": 1.024359198087958,
+            "patch_smaller": 11
+          }
+        },
+        "1": {
+          "cpu_us": {
+            "median": 1251.4638125,
+            "minimum": 1246.064625,
+            "maximum": 1253.8970625,
+            "paired_ratio_to_patch": 1.1376826462136784,
+            "patch_smaller": 11
+          },
+          "pkg_uj": {
+            "median": 12414.693828125,
+            "minimum": 12261.390671875,
+            "maximum": 12431.144703125,
+            "paired_ratio_to_patch": 1.1709993702955428,
+            "patch_smaller": 11
+          },
+          "pp0_uj": {
+            "median": 9327.17321875,
+            "minimum": 9222.9843125,
+            "maximum": 9337.42521875,
+            "paired_ratio_to_patch": 1.1451480751612462,
+            "patch_smaller": 11
+          }
+        },
+        "2": {
+          "cpu_us": {
+            "median": 1100.542046875,
+            "minimum": 1099.43825,
+            "maximum": 1100.9408125,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          },
+          "pkg_uj": {
+            "median": 10603.427875,
+            "minimum": 10587.453828125,
+            "maximum": 10760.068890625,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          },
+          "pp0_uj": {
+            "median": 8147.239671875,
+            "minimum": 8133.6498125,
+            "maximum": 8261.203765625,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          }
+        }
+      },
+      "4": {
+        "0": {
+          "cpu_us": {
+            "median": 1125.7319375,
+            "minimum": 1124.677984375,
+            "maximum": 1133.722125,
+            "paired_ratio_to_patch": 1.0237675861588489,
+            "patch_smaller": 11
+          },
+          "pkg_uj": {
+            "median": 10945.558546875,
+            "minimum": 10934.352859375,
+            "maximum": 10961.771,
+            "paired_ratio_to_patch": 1.0330863306057911,
+            "patch_smaller": 11
+          },
+          "pp0_uj": {
+            "median": 8336.305609375,
+            "minimum": 8317.470546875,
+            "maximum": 8435.72615625,
+            "paired_ratio_to_patch": 1.0240741836081777,
+            "patch_smaller": 11
+          }
+        },
+        "1": {
+          "cpu_us": {
+            "median": 1174.505171875,
+            "minimum": 1169.901171875,
+            "maximum": 1177.06946875,
+            "paired_ratio_to_patch": 1.0685211204524805,
+            "patch_smaller": 11
+          },
+          "pkg_uj": {
+            "median": 11515.617359375,
+            "minimum": 11491.06025,
+            "maximum": 11654.37696875,
+            "paired_ratio_to_patch": 1.0855746804248125,
+            "patch_smaller": 11
+          },
+          "pp0_uj": {
+            "median": 8743.047703125,
+            "minimum": 8722.066875,
+            "maximum": 8842.46825,
+            "paired_ratio_to_patch": 1.0727912088371314,
+            "patch_smaller": 11
+          }
+        },
+        "2": {
+          "cpu_us": {
+            "median": 1099.500375,
+            "minimum": 1098.27434375,
+            "maximum": 1100.218203125,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          },
+          "pkg_uj": {
+            "median": 10601.282109375,
+            "minimum": 10585.546484375,
+            "maximum": 10747.671125,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          },
+          "pp0_uj": {
+            "median": 8141.040796875,
+            "minimum": 8125.54359375,
+            "maximum": 8249.52125,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          }
+        }
+      },
+      "8": {
+        "0": {
+          "cpu_us": {
+            "median": 1118.688953125,
+            "minimum": 1117.72784375,
+            "maximum": 1129.04775,
+            "paired_ratio_to_patch": 1.0177990103025958,
+            "patch_smaller": 11
+          },
+          "pkg_uj": {
+            "median": 10893.106453125,
+            "minimum": 10759.353625,
+            "maximum": 10921.23984375,
+            "paired_ratio_to_patch": 1.0175263219743647,
+            "patch_smaller": 11
+          },
+          "pp0_uj": {
+            "median": 8321.285234375,
+            "minimum": 8223.533625,
+            "maximum": 8346.3191875,
+            "paired_ratio_to_patch": 1.0128461064659067,
+            "patch_smaller": 8
+          }
+        },
+        "1": {
+          "cpu_us": {
+            "median": 1137.7610625,
+            "minimum": 1131.223015625,
+            "maximum": 1140.142734375,
+            "paired_ratio_to_patch": 1.034938622253663,
+            "patch_smaller": 11
+          },
+          "pkg_uj": {
+            "median": 11122.226703125,
+            "minimum": 10977.506625,
+            "maximum": 11144.399640625,
+            "paired_ratio_to_patch": 1.0376495671491732,
+            "patch_smaller": 11
+          },
+          "pp0_uj": {
+            "median": 8486.747734375,
+            "minimum": 8380.413046875,
+            "maximum": 8501.291265625,
+            "paired_ratio_to_patch": 1.03111535233553,
+            "patch_smaller": 11
+          }
+        },
+        "2": {
+          "cpu_us": {
+            "median": 1099.08753125,
+            "minimum": 1097.816328125,
+            "maximum": 1107.23165625,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          },
+          "pkg_uj": {
+            "median": 10733.12759375,
+            "minimum": 10582.447046875,
+            "maximum": 10742.1875,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          },
+          "pp0_uj": {
+            "median": 8239.26925,
+            "minimum": 8124.828328125,
+            "maximum": 8249.52125,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          }
+        }
+      },
+      "16": {
+        "0": {
+          "cpu_us": {
+            "median": 1112.188953125,
+            "minimum": 1110.851609375,
+            "maximum": 1115.1288125,
+            "paired_ratio_to_patch": 1.0125622646246049,
+            "patch_smaller": 11
+          },
+          "pkg_uj": {
+            "median": 10747.90953125,
+            "minimum": 10729.07446875,
+            "maximum": 10896.205890625,
+            "paired_ratio_to_patch": 1.0129281329066433,
+            "patch_smaller": 11
+          },
+          "pp0_uj": {
+            "median": 8233.30878125,
+            "minimum": 8219.24209375,
+            "maximum": 8350.3723125,
+            "paired_ratio_to_patch": 1.0100248435933987,
+            "patch_smaller": 9
+          }
+        },
+        "1": {
+          "cpu_us": {
+            "median": 1119.4800625,
+            "minimum": 1114.87034375,
+            "maximum": 1120.178421875,
+            "paired_ratio_to_patch": 1.0191777610152348,
+            "patch_smaller": 11
+          },
+          "pkg_uj": {
+            "median": 10928.153984375,
+            "minimum": 10779.619203125,
+            "maximum": 10938.8828125,
+            "paired_ratio_to_patch": 1.029133187905114,
+            "patch_smaller": 11
+          },
+          "pp0_uj": {
+            "median": 8363.24690625,
+            "minimum": 8255.004875,
+            "maximum": 8371.5915625,
+            "paired_ratio_to_patch": 1.0255443526186407,
+            "patch_smaller": 11
+          }
+        },
+        "2": {
+          "cpu_us": {
+            "median": 1098.700203125,
+            "minimum": 1097.5614375,
+            "maximum": 1099.36434375,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          },
+          "pkg_uj": {
+            "median": 10612.726203125,
+            "minimum": 10587.453828125,
+            "maximum": 10742.42590625,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          },
+          "pp0_uj": {
+            "median": 8152.008046875,
+            "minimum": 8134.6035,
+            "maximum": 8247.1370625,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          }
+        }
+      },
+      "32": {
+        "0": {
+          "cpu_us": {
+            "median": 1107.4834375,
+            "minimum": 1106.5375625,
+            "maximum": 1119.695546875,
+            "paired_ratio_to_patch": 1.0086150813306602,
+            "patch_smaller": 11
+          },
+          "pkg_uj": {
+            "median": 10735.7501875,
+            "minimum": 10591.506953125,
+            "maximum": 10861.873625,
+            "paired_ratio_to_patch": 1.0129007562881844,
+            "patch_smaller": 10
+          },
+          "pp0_uj": {
+            "median": 8233.30878125,
+            "minimum": 8121.252046875,
+            "maximum": 8318.42421875,
+            "paired_ratio_to_patch": 1.0111787439572206,
+            "patch_smaller": 8
+          }
+        },
+        "1": {
+          "cpu_us": {
+            "median": 1107.1860625,
+            "minimum": 1102.265890625,
+            "maximum": 1108.778203125,
+            "paired_ratio_to_patch": 1.0086365751650106,
+            "patch_smaller": 11
+          },
+          "pkg_uj": {
+            "median": 10755.06209375,
+            "minimum": 10605.0968125,
+            "maximum": 10788.91753125,
+            "paired_ratio_to_patch": 1.0154768072061378,
+            "patch_smaller": 9
+          },
+          "pp0_uj": {
+            "median": 8246.66021875,
+            "minimum": 8138.4181875,
+            "maximum": 8273.363109375,
+            "paired_ratio_to_patch": 1.0133732187425988,
+            "patch_smaller": 9
+          }
+        },
+        "2": {
+          "cpu_us": {
+            "median": 1097.690875,
+            "minimum": 1097.090625,
+            "maximum": 1098.995015625,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          },
+          "pkg_uj": {
+            "median": 10596.275328125,
+            "minimum": 10580.778109375,
+            "maximum": 10741.472234375,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          },
+          "pp0_uj": {
+            "median": 8139.61028125,
+            "minimum": 8120.298375,
+            "maximum": 8250.71334375,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          }
+        }
+      },
+      "64": {
+        "0": {
+          "cpu_us": {
+            "median": 1097.773140625,
+            "minimum": 1096.5941875,
+            "maximum": 1099.86509375,
+            "paired_ratio_to_patch": 0.9997317135460371,
+            "patch_smaller": 4
+          },
+          "pkg_uj": {
+            "median": 10598.897921875,
+            "minimum": 10580.778109375,
+            "maximum": 10741.949078125,
+            "paired_ratio_to_patch": 0.9996175914321588,
+            "patch_smaller": 5
+          },
+          "pp0_uj": {
+            "median": 8138.656609375,
+            "minimum": 8128.64303125,
+            "maximum": 8248.805984375,
+            "paired_ratio_to_patch": 0.9996487623350396,
+            "patch_smaller": 4
+          }
+        },
+        "1": {
+          "cpu_us": {
+            "median": 1102.5221875,
+            "minimum": 1097.726390625,
+            "maximum": 1103.35784375,
+            "paired_ratio_to_patch": 1.0043945076505767,
+            "patch_smaller": 11
+          },
+          "pkg_uj": {
+            "median": 10735.988609375,
+            "minimum": 10593.65271875,
+            "maximum": 10754.823671875,
+            "paired_ratio_to_patch": 1.0129531341022426,
+            "patch_smaller": 8
+          },
+          "pp0_uj": {
+            "median": 8237.838734375,
+            "minimum": 8128.404609375,
+            "maximum": 8249.52125,
+            "paired_ratio_to_patch": 1.0118012240782968,
+            "patch_smaller": 7
+          }
+        },
+        "2": {
+          "cpu_us": {
+            "median": 1097.576609375,
+            "minimum": 1097.231375,
+            "maximum": 1098.89371875,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          },
+          "pkg_uj": {
+            "median": 10598.897921875,
+            "minimum": 10576.486578125,
+            "maximum": 10745.525359375,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          },
+          "pp0_uj": {
+            "median": 8139.848703125,
+            "minimum": 8123.87465625,
+            "maximum": 8255.48171875,
+            "paired_ratio_to_patch": 1.0,
+            "patch_smaller": 0
+          }
+        }
+      }
+    }
+  },
+  "observable": {
+    "period": {
+      "classes": 1,
+      "bits": 0,
+      "replay_errors": 0
+    },
+    "sixteen": {
+      "classes": 2,
+      "bits": 1,
+      "replay_errors": 14
+    },
+    "all": {
+      "classes": 64,
+      "bits": 6,
+      "replay_errors": 1171
+    },
+    "arities": {
+      "1": 1938,
+      "2": 102,
+      "3": 4
+    },
+    "informative": [
+      14,
+      41,
+      48,
+      61,
+      127,
+      254,
+      256,
+      284,
+      302,
+      330,
+      349,
+      354,
+      362,
+      386,
+      388,
+      415,
+      444,
+      447,
+      455,
+      456,
+      459,
+      461,
+      468,
+      474,
+      481,
+      482,
+      491,
+      501,
+      515,
+      520,
+      521,
+      525,
+      526,
+      550,
+      566,
+      574,
+      591,
+      599,
+      602,
+      633,
+      641,
+      676,
+      697,
+      705,
+      742,
+      795,
+      821,
+      851,
+      869,
+      870,
+      913,
+      916,
+      919,
+      921,
+      948,
+      953,
+      992,
+      1004,
+      1007,
+      1040,
+      1052,
+      1057,
+      1069,
+      1152,
+      1154,
+      1169,
+      1174,
+      1184,
+      1189,
+      1201,
+      1204,
+      1227,
+      1232,
+      1234,
+      1282,
+      1344,
+      1354,
+      1357,
+      1362,
+      1372,
+      1429,
+      1447,
+      1457,
+      1463,
+      1475,
+      1492,
+      1507,
+      1524,
+      1550,
+      1593,
+      1603,
+      1606,
+      1619,
+      1654,
+      1708,
+      1721,
+      1774,
+      1783,
+      1829,
+      1855,
+      1861,
+      1873,
+      1885,
+      1921,
+      1941,
+      1957
+    ],
+    "words": [
+      459,
+      1708,
+      1550,
+      1184,
+      1069,
+      591,
+      1344,
+      284,
+      1873,
+      633,
+      349,
+      641
+    ],
+    "was": {
+      "1981": 50,
+      "387": 14
+    },
+    "checked_E17": 1024,
+    "checked_E20": 130816,
+    "retries": 0,
+    "fixed": {
+      "binary_partitions": 100,
+      "excluded_seven": [
+        {
+          "ternary": [],
+          "nodes": 3949
+        },
+        {
+          "ternary": [
+            61
+          ],
+          "nodes": 2682
+        },
+        {
+          "ternary": [
+            386
+          ],
+          "nodes": 31
+        },
+        {
+          "ternary": [
+            468
+          ],
+          "nodes": 180
+        },
+        {
+          "ternary": [
+            1057
+          ],
+          "nodes": 198
+        },
+        {
+          "ternary": [
+            61,
+            386
+          ],
+          "nodes": 24
+        },
+        {
+          "ternary": [
+            61,
+            468
+          ],
+          "nodes": 43
+        },
+        {
+          "ternary": [
+            61,
+            1057
+          ],
+          "nodes": 257
+        },
+        {
+          "ternary": [
+            386,
+            468
+          ],
+          "nodes": 1
+        },
+        {
+          "ternary": [
+            386,
+            1057
+          ],
+          "nodes": 1
+        },
+        {
+          "ternary": [
+            468,
+            1057
+          ],
+          "nodes": 1
+        },
+        {
+          "ternary": [
+            61,
+            386,
+            468
+          ],
+          "nodes": 1
+        },
+        {
+          "ternary": [
+            61,
+            386,
+            1057
+          ],
+          "nodes": 1
+        },
+        {
+          "ternary": [
+            61,
+            468,
+            1057
+          ],
+          "nodes": 7
+        },
+        {
+          "ternary": [
+            386,
+            468,
+            1057
+          ],
+          "nodes": 1
+        },
+        {
+          "ternary": [
+            61,
+            386,
+            468,
+            1057
+          ],
+          "nodes": 1
+        }
+      ],
+      "ids": [
+        61,
+        869,
+        459,
+        676,
+        461,
+        1447,
+        330,
+        1873
+      ]
+    },
+    "adaptive_depth": 6,
+    "adaptive_lengths": {
+      "6": 40,
+      "5": 19,
+      "4": 5
+    }
+  }
+}

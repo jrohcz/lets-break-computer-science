@@ -1,0 +1,38 @@
+[
+  {
+    "name": "natural",
+    "bytes": 6914,
+    "states": 1713,
+    "sha256": "6a89fdae6b5599278b39927d7a0a44b98050f3114fa47c40aec57c55861ffc2e",
+    "full_replays": 262144,
+    "negative": {
+      "errors": 0
+    }
+  },
+  {
+    "name": "best_sum_at_best_peak",
+    "bytes": 5198,
+    "states": 1284,
+    "sha256": "464d948848731a0736aec5acddc2f9d9a1a9fa866631cf9c69a950213c70dfb3",
+    "full_replays": 262144,
+    "negative": {
+      "errors": 113684,
+      "sequence_int": 4,
+      "right": 284,
+      "wrong": 364
+    }
+  },
+  {
+    "name": "smallest_sum",
+    "bytes": 5002,
+    "states": 1235,
+    "sha256": "d85fd05c5cb789e36882e9ba82d00b47addc0e50e505009f8bb5059b4a66828b",
+    "full_replays": 262144,
+    "negative": {
+      "errors": 116280,
+      "sequence_int": 4,
+      "right": 284,
+      "wrong": 364
+    }
+  }
+]

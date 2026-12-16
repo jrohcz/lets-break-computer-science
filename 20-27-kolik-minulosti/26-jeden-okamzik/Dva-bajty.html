@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dva bajty · Pokus 26</title>
+<style>
+:root{--paper:#f6f5ee;--ink:#182d27;--weak:#52665e;--edge:#c9d1c6;--teal:#165842;--on:#fffef6;--green:#dce7dc;--highlight:#f3dc95;--hink:#433513;--field:#fcfbf6;--danger:#a42e1a;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--paper:#16241f;--ink:#e7f2e7;--weak:#b4c9bd;--edge:#3c574a;--teal:#ade3bd;--on:#132e20;--green:#294538;--field:#192f26;--highlight:#795919;--hink:#fff5cb;--danger:#ffaf9f}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(920px,100%);margin:0 auto;padding:clamp(18px,4vw,48px)}
+header,.line,.actions,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid var(--edge);font-size:.84rem;color:var(--weak)}
+.kicker{font:600 .76rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1{font:500 clamp(2.1rem,6.2vw,4rem)/1.07 Georgia,serif;letter-spacing:-.04em;margin:28px 0 12px}
+h2{font-size:1.04rem;line-height:1.3}
+.muted,.help,.meta{color:var(--weak);font-size:.9rem}
+.story{font:400 clamp(1.43rem,3.8vw,2.1rem)/1.42 Georgia,serif;margin:24px 0 28px;max-width:39ch}
+.piece.active{background:var(--highlight);color:var(--hink);border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#answer{font-style:italic;display:inline-block;min-width:2.4em;text-align:center;border-bottom:2px solid var(--teal);color:var(--teal)}
+.grid{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--edge)}
+.panel{padding:24px 0;min-width:0}
+.panel:first-child{padding-right:clamp(18px,3vw,32px)}
+.panel:last-child{padding-left:clamp(18px,3vw,32px);border-left:1px solid var(--edge)}
+#pill{font:.82rem var(--mono);background:var(--green);padding:5px 9px;border-radius:4px}
+#code{font:500 clamp(1.95rem,5vw,2.65rem) var(--mono);letter-spacing:-.05em}
+#bytes{font:500 1.1rem var(--mono);letter-spacing:.04em}
+#bits{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:.7rem 0 1rem}
+#bits span{border-radius:5px;background:var(--green);padding:10px 0;text-align:center;font:500 1rem var(--mono)}
+#bits .set{background:var(--teal);color:var(--on)}
+.progress{margin:16px 0 10px;display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:3px}
+.progress span{height:6px;border-radius:2px;background:var(--edge)}
+.progress .done{background:var(--teal)}
+.actions,.tools{justify-content:flex-start;gap:8px}
+.actions{margin-top:16px}
+button,.pick,select{font:inherit;font-weight:500;line-height:1.3;color:var(--ink);background:var(--field);border:1px solid var(--edge);border-radius:7px;min-height:44px;padding:.65rem .85rem}
+button,.pick,select{cursor:pointer}
+button:hover,.pick:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,select:focus-visible,.pick:focus-within,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+button.main{background:var(--teal);color:var(--on);border-color:var(--teal)}
+select{min-width:7rem;max-width:100%}
+#questions{display:grid;gap:8px;margin-top:12px}
+#questions label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#questions strong{font:italic 1.22rem Georgia,serif}
+small{font-size:.8rem;color:var(--weak)}
+.pick{display:inline-flex;align-items:center;position:relative}
+.pick input{width:1px;height:1px;opacity:0;position:absolute;overflow:hidden}
+.transfer{padding:22px 0;display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:center}
+#notice{grid-column:1/-1;color:var(--weak);font-size:.91rem;min-height:1.45em}
+#notice.error{color:var(--danger)}
+details{padding:14px 0;border-top:1px solid var(--edge)}
+summary{cursor:pointer;font-weight:500;width:fit-content}
+details p{max-width:72ch;font-size:.95rem;margin-top:10px}
+.bottom{display:flex;gap:8px;flex-wrap:wrap;padding-top:12px}
+.bottom button{font-size:.93rem;background:transparent}
+#done{padding:16px 0 0;font:500 1.4rem Georgia,serif}
+#counts{line-height:1.5;margin-top:8px}
+.codehead{margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:720px){.grid,.transfer{grid-template-columns:1fr}.panel:last-child{padding-left:0;border-left:none;border-top:1px solid var(--edge)}.panel:first-child{padding-right:0}.panel{padding-block:19px}.transfer{padding-bottom:10px}header{font-size:.78rem}h1{margin-top:20px}.story{margin:20px 0}.help{font-size:.86rem}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="kicker">Pokus 26 · Dva bajty</span><span>10 bitů paměti · 17 kroků</span></header>
+<h1>Jak příběh pokračuje?</h1>
+<p class="muted">Věta zůstává stejná. Měníš způsob, jakým ji model četl. Na konci vyjde jediné slovo.</p>
+<div class="story" lang="en"><span id="text"></span> and farmer <span id="answer" aria-live="polite">…</span></div>
+<div class="grid">
+  <section class="panel">
+    <div class="line"><h2>Paměť příjemce</h2><span id="pill"></span></div>
+    <div class="line codehead"><span id="code"></span><span><span id="bytes"></span> <small>hex</small></span></div>
+    <div id="bits" role="img"></div>
+    <div class="muted" id="counts"></div>
+  </section>
+  <section class="panel">
+    <h2 id="heading"></h2>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <p class="help" id="info"></p>
+    <div id="questions"></div>
+    <div class="actions">
+      <button id="advance" class="main" type="button">Přijmout volbu</button>
+      <button id="finish" type="button">Dokončit se čtyřkami</button>
+    </div>
+    <p id="done" hidden></p>
+  </section>
+</div>
+<section class="transfer">
+  <div><h2>Předat rozečtenou větu</h2><p class="help">Uloží se pouze číslo stavu ve dvou bajtech.</p></div>
+  <div class="tools">
+    <button id="save" type="button">Uložit 2 B</button>
+    <label class="pick">Otevřít 2 B<input id="open" type="file" accept=".e26,.bin,application/octet-stream"></label>
+  </div>
+  <div aria-live="polite" id="notice"></div>
+</section>
+<details open>
+  <summary>Co udělá současná volba?</summary>
+  <p>Začínáš ve stavu 547 po deseti krocích. U obou zvýrazněných slov ponech 4 a zvol „Dokončit se čtyřkami“. Potom se vrať před dvojici, u slova <i>box</i> přepni na 20 a zkus totéž. Tlačítko vždy nejdřív přijme právě vybrané hodnoty. U všech zbývajících voleb použije 4.</p>
+  <div class="bottom"><button type="button" id="example">Před dvojici · 547</button><button type="button" id="start">Od začátku · 0</button></div>
+</details>
+<details>
+  <summary>Odkud se bere odpověď?</summary>
+  <p>Jde o malý přijímač odvozený z měření modelu M92P_BITNET_V1 na všech 262 144 historiích této věty. Čísla 4 a 20 označují dvě varianty jeho vah. Volby předáváme v pevném pořadí odlišném od pořadí slov. V jedenáctém kroku se dvě hodnoty předají zároveň. Slovo „computer“ je ve slovníku rozdělené na tři části.</p>
+  <p>Po každém kroku zůstane jediné číslo od 0 do 1 022. Určuje i to, kterou volbu očekávat dál. Obsahuje všechno potřebné pro odpověď na tuto konkrétní otázku. Z původní cesty nemusí jít nic dalšího vyčíst.</p>
+  <p>Pravidla o velikosti 5 148 bajtů jsou uložená v této stránce. Dvoubajtový soubor s příponou .e26 má význam jen se stejnými pravidly. Neobsahuje větu, model ani budoucí volby. Nic se neodesílá na síť.</p>
+</details>
+<noscript>Příjemce potřebuje zapnutý JavaScript.</noscript>
+</main>
+<script id="receiver-engine">
+/* E26. Only the integer s is carried between events. All remaining
+   functions and mappings are fixed by the same measured public task. */
+function makeReceiver26(bytes) {
+  "use strict";
+  if (bytes.length !== 5148 || bytes[0] !== 82 || bytes[1] !== 50 || bytes[2] !== 54 || bytes[3] !== 1)
+    throw Error("Tato pravidla nepatří k pokusu 26.");
+  const u16 = i => bytes[i] + 256*bytes[i+1];
+  const starts = Array.from({length:19},(_,k)=>u16(22+2*k));
+  const order = Array.from(bytes.slice(4,22));
+  if (starts[0]!==0 || starts[10]!==508 || starts[11]!==757 || starts[17]!==1021 || starts[18]!==1023)
+    throw Error("Poškozené hranice stavů.");
+  function valid(s) {
+    if (!Number.isInteger(s) || s<0 || s>=1023) throw Error("Číslo je mimo rozsah 0 až 1 022.");
+    return s;
+  }
+  function stage(s) {
+    valid(s);
+    return starts.findIndex(x=>x>s)-1;
+  }
+  function positions(s) {
+    const k=stage(s);
+    if(k===17) return [];
+    return k===10 ? order.slice(10,12) : [order[k+(k>10)]];
+  }
+  function step(s,a,b=0) {
+    valid(s);
+    if ((a!==0&&a!==1)||(b!==0&&b!==1)) throw Error("Volba musí být 0 nebo 1.");
+    const joint=s>=508&&s<757;
+    const base=2*s+2*Math.min(249,Math.max(0,s-508));
+    return valid(u16(60+2*(base+(joint?2*a+b:a))));
+  }
+  function decode(data) {
+    if (data.length!==2) throw Error("Záznam musí mít právě dva bajty.");
+    return valid(data[0]+256*data[1]);
+  }
+  function encode(s) {valid(s);return Uint8Array.of(s&255,s>>>8);}
+  function output(s) {valid(s);return s===1021?"was":s===1022?"had":null;}
+  return Object.freeze({step,positions,stage,output,decode,encode});
+}
+
+</script>
+<script>
+"use strict";
+const rules=Uint8Array.from(atob("UjI2AQEICQwQCw8DEQoHEgYFDgIEDQAAAQADAAcADwAfAD4AcQDDAEMB/AH1ApYD1QPsA/UD+gP9A/8DAQACAAMABAAFAAYABwAIAAkACgALAAwADQAOAA8AEAARABIAEwAUABUAFgAXABgAGQAaABsAHAAdAB4AHwAgACEAIgAjACQAJQAmACcAKAApACoAKwAsAC0ALgAvADAAMQAyADMANAA1ADYANwA4ADkAOgA7ACwAPAA9AD4APwBAAEEAQgBDAEQARQBGAEcASABJAEoASwBMAE0ATgBPAFAASQBRAFIAUwBUAFUASQBJAEkAVgBXAFgASQBCAFkAWgBbAEIAQgBCAFwAXQBeAF8AYABCAGEAYgBjAGQAZQBmAGcAQgBoAGkAagBrAGwAbQBuAG8AcABxAHIAcwB0AHUAdgB3AHgAcgByAHkAcgB6AHIAewB8AH0AfgB/AIAAgQCCAIEAgQCDAHIAhACFAIYAhwCBAIgAiQCKAIsAjACBAI0AjgByAI8AkACRAJIAkwCUAIEAlQCWAJcAmACZAIEAmgCbAHIAnACdAJ4AnwCgAHIAoQCiAKMApAClAKYAgQCnAKgAcgCpAKoAqwCsAK0ArgCvALAAsQCyAIEAswC0AHIAtQC2ALcAuAC5ALoAgQC7ALwAvQC+AL8AwADBAIEAwgDDAMQAwwDDAMUAxgDDAMcAyADJAMoAywDMAM0AzgDPAMMA0ADRANIA0wDUANAA1QDWANcA2ADZANoAzQDbANwAzQDNAN0AzQDeAN8A4ADhAMMA4gDjAMwA5ADlAOYA5wDoAOkA6gDrAOwAzQDtAO4A7wDNAMMA8ADxAPIAwwDzAPQA9QD2APcA+ADNAPkA+gD7AM0A/AD9AP4A/wAAAc0AAQECAQMBzQDDAAQBBQEGAcMABwEIAQkBCgELAQwBDQEOAQ8BwwAQAREBEgETARQBFQHNABYBFwEYAc0A0AAZARoBGwHDABwBHQEeAR8BIAEhASIBwwAjASQBJQEmAScBKAHNACkBKgErAc0AwwAsAS0BLgHDAC8BMAExATIBMwE0Ac0ANQE2ATcBzQA4ATkBwwA6ATsBPAE9AT4BPwHNAEABQQFCAc0AQwFDAUMBRAFFAUYBRwFIAUMBSQFKAUsBTAFNAUMBTgFPAVABUQFNAU0BTQFSAVMBVAFNAUMBVQFDAVYBVwFYAVkBWgFbAVwBXQFeAV8BYAFhAU0BQwFiAWMBZAFlAU0BZgFnAWgBTQFpAU0BQwFqAWsBbAFtAW4BbwFwAVUBcQFyAWUBcwF0AXUBdgF3AXgBeQFNAXoBewF8AU0BQwF9AX4BfwGAAU0BgQGCAYMBhAGFAU0BQwGGAYcBiAGJAYoBQwGLAYwBjQGOAU0BQwGPAZABkQGSAU0BkwGUAZUBTQGWAU0BlwGYAZkBTQFDAZoBmwGcAZ0BTQGeAZ8BoAFNAaEBTQFVAaIBowGkAaUBpgFDAacBqAGpAaoBTQFVAasBrAGtAUMBrgGHAa8BagGwAbEBsgFDAbMBtAG1AbYBTQFDAbcBuAG5AboBTQG7AbwBvQFNAb4BTQG/AcABwQHCAcMBxAFDAcUBxgHHAcgBTQHJAcoBywHMAUMBzQHOAc8BQwG/AdAB0QHSAU0BQwHTAdQB1QHWAU0B1wHYAdkB2gHbAU0BQwHcAb8B3QHeAd8BQwHgAeEB4gHjAU0BQwHkAeUB5gHnAU0B6AHpAeoB6wHsAU0BQwHtAe4B7wFDAfAB8QHyAfMBTQFDAfQB9QH2AfcBTQH4AfkB+gGEAfsBTQH8AfwB/QH+Af8B/AEAAgECAgIDAgQCBQIGAgcCCAIJAgQCCgIEAgsCBAIEAgwCDQIOAg8CEAIRAgQCEgITAhQCBAIVAgQCFgIHAvwBFwL8ARgC/AEZAhoCGwL8ARwCHQIeAh8CBAIgAiEC/AEiAg8CIwIkAgQCJQIEAiYCJwIoAikCKgIrAiwCBAItAi4CLwIEAjACBAIxAgQCMgIzAvwBNAL8ATUCNgI3AvwBOAI5AjoCOwIEAjwCPQI+Aj8CQAJBAvwBQgJDAkQCRQJGAkcCSAJJAgQCSgIEAksCTAJNAi0CTgISAk8CUAL8AVEC/AFSAlMCBAJUAlUCVgJXAlgCWQJaAgQCRgISAlsCXAJdAl4C/AFfAmACYQJiAkYCYwJkAvwBZQJmAgQCZwIEAmgCaQJqAmsC/gFsAm0CBAJZAm4CbwIEAnACBAJxAhICcgJzAnQCBAJ1AgQCdgJ3AvwBeAIoAnkCegIEAnsCfAJ9AhICfgJGAn8CBAKAAoECggKDAvwBhAKFAoYChwJGAogCiQL8AYoCiwIEAowCBAKNAo4CjwKQApECkgKTApQC/AGVApYClwKDApgCmQItApoCmwL8AZwCnQIEAp4CBAKfAqACIQKhAioCogKjAgQCpAKlAqYCpwKoAhICqQIEAqoC/gH8AasCXgKsAvwBrQKuAq8CsAIEArECsgIhAmgCswIEArQCBAKSAg0C/AG1ArYCtwK4AhICuQK6AvwBuwIoArwCvQK+Ar8CWQLAAkYCwQLCAvwBwwIHAsQCxQIEAsYCxwIhAsgCyQLKAssCBAJXAkYCzALNAigCzgLPAtAC0QISAtIC0wL8AdQC1QIEAtYCBALXAtgCagLZAoIC2gLbAkYC3ALdAvwB3gLfAuAC4QIEAhACEgLiAuMCKALkAioCpALlAuYC/AHnAugCRgLpAgQC6gLrAvwB7AIoAu0C7gIEAu8C8AIPAvEC8gKSAvMCBAL0AvUC9QL1AvUC9QL2AvcC+AL1AvUC9QL5AvUC9QL1AvoC9gL7AvwC/QL1AvUC/gL/AgADAQMCA/0C9QIDAwQD+wL9Av0C/QL9AgUDBgMHA/0C9QIIAwkDCgP1AvUC9QIDAwsDDAMHA/0C9QL5Ag0DDgMBAw8D/QL9AhADBwP9Av0CAwP2AhEDEgP1AvUC9QITAwMD9gIRA/wC9QL1AgMD9gL8AgcD/QL9AvYCDQMSAw8DDwP9Av0C/QIUAxUDAgP9AvUCAwMWAxcDGAMZAwcD/QIaAxsD/QL9AvUC9QL1AhwD9QL1AvUCHQMcA/sCGwP9AvUC9QIeAx8D9QIDA/YCIAMhAxsD/QL9AvUCHgMiAyMDEQMCA/0C/QL1AvYCHwMSAxkDBwP9Av0C9QL1AvUCJAMlAxwDJgMbAycDDgMPA/0C9QIDA/oCKAMpAyoD/QL9AisDDwP9Av0C9QIsAy0DDgP1AvUC9QIIA/UCLgMRA/gC9QL1AvUCBAMvAwcD/QL9AjADMQMvAzIDMwP9Av0C/QIdAzQDNQP9AvUC9QIcAzYDLQMBAw8D/QIRAxsD/QL9AjcDNQP9Av0C9QL1AvUCLAP1AvUC9QI4AywDOQMQAwcD9QL1AgMD+gL1AvUCLAM6AxQDEAMzA/0C9QIDAzsDIAMLA/wCBwP9AvUC+QI8AyMDPQM+A/0C/QL1AgQDPwNAA/UC9QL1Av4CQQMHA/0C/QJCAycDKAMyA/UC9QL1AkMD9gJEAy8DDwP1AvUCEwMxA/YCRQMvAwcD9QL1AvYCRAMHA/0C/QL9AkYDRwMPA/0CSAMvAwcD/QL1AhMDSQNKAwEDAgP9Av0CLwNLA/0C/QIIAzoDKAP9AvUC9QIDA0wD9gL7AhsD/QL6AgEDPgP9AvUC9QIEA00D9QL1AjsDTgNPA0ADBwP9AvUCCANQAwEDAQMHA/0C/QIIAzEDFQM+A/UC9QIDAxwDAgP9Av0C/QIEA1EDEgMHAz4D/QL9Av0CUgNTA1QD/QJVAxUDPgP9AvUC+QJWAxID9QL1AvUCVwP1AvUC9QI7A/kCWANZA/0C9QL1AgMDCQMEA1oDEgP9AvUC9QJbA1gDCQNZAz4D/QL1AgMDXANdAw0DLwMPA/0C9QIIAzEDKANHAwID/QL9AkcDPgP9Av0C9QITA14DDgP1AvUC9QJbA/UCHgNeAy8DGQMPA/0C/QJfAxQDAQMCAxwDFwNgAwcD9QL1AvYCYQNiA0oDDwP9Al4DYwMPA/0CZANlAzMD/QIdAygDNQP9AvUC9QL2Ak4DDQMvAwcD/QJmAwID/QL9AvUCAwMxA2UD9QL5AmcDDgMBA2gD/QL9AgMDOwNlAxsD+AL9Av0C/QL2Ak8DLwMHA/UC9QL5AkQDFAMXAwID/QJnA2kDDwP9AmoDLwP9Av0C9QJrA2wDVAP1AvUC9QJfA/UC9QL1AvYCMANtAy8DBwP1AvUC/gI8AzADbAMvA/0C9QL1Av4CbgM8AwEDDwP9AvUC9QIcA14DLQP8AgcD/QL1AhMDRAMvA28DDwP9Av0CWQMHA/0C/QIDAxwDEQNgA/UC9QIDAx4DJAMdAyADGwP1AvUCAwNrAzUD/QL9Av0CcANxA2ADDwP1AvUC9QJrA/YCcgNgA/0C9QL1Al8DcwP1Ah0DdAMzAwMDdQMoAwcD9QL1AgMDJwP2AnYDNQP9AvUC9QIwAw0D+gIQAzMD/QL1AgMDHANHA3cD+AIHA/0CeAMyA/0C/QL1AvkCLQMBA/UCOwMXA/gCEgMHA/0C/QITA0QDWQM+A/wC/QL9Av0CeQNkAzcDMwP1AvUCeQNkA3oD/QL9Av0CMQN7A3wD/QJVAxUDSwP9An0DAgP9Av0CAwN1Az0DMgP1AvUCLAM8AzEDKANLA/0C9QL1Ah0DIAM8A0EDDwP9AvUCAwMnAysDfgM1A/0C/QL1Av4CfwMoAwMDHQMaAxsDYAP9Av0C/QKAA1UDaQMzA/UC9QL+Ah0D9gKBAy8DSwP1AvUCEwNVA0QDggM+A/0C9QJXAx0DKAP1AvkCFANAA4MDMgP9Av0C9QI7A4QDVAP+AlgDAQP9AvUC9QIDA4UDawNaAxsD/QIJA4YDPgP9AvUC9QL2AocD9QIIA1IDiAMXAxsD/QL9AvUCiQOKA4sDPwP4Av0C/QL1Av4CRAMoAwEDMwP9Av0CJAMcAxUDGwMoAz4D/QL9AlsDHQOMAwIDRgNKAz4D/QL1Ah4DVgMSA/4CVgMBAwcD9QL1AgMDHQP+Am4DAQMHA/UC9QIkAzED+gJTAwID/QL1AvUC9gJQA1YDQAM+A/0C9QJbAx0DRwNTAwID/QL9AiYDPgP9Av0CAwP2Al4DLwMDA2sDjQMSA44DBwP9Av0CHgNEA1kDjwMxAw4DDwP9AvUCAwNkA5ADEQP8Av0C/QL1AhMDXgMvA30DaAP9Av0CAwMcAxUDNQMxA2UDAgP9AvUCBAM6AxID9QIdA2YDaAP+Ag0DEAMHA/UC9QIkAx0D9gKRAxID/QL1AvUC+QKSAzwDAQM+A/0CHwMbAwcD/QL1AgMDFANTA/UC+QKFAwEDSgMCA/0C/QIDA2sDFwOTA0EDDwP9Av0CAwMcA5QDEgM1AwcD/QL9ApUDRAMZAw8DHANhAxIDBwN7Ay8DBwP9ApYDlgOXA5gDmQOaA5sDnAOdA54DnwOXA6ADoQOiA5wDowOjA5gDngOkA58DnwOdA5wDpQOmA6cDngOWA5cDqAOpA58DmwOqA6MDpgOoA5YDmgOXA5wDqwOhA6wDrQOcA64DrwOcA6oDowOwA5wDoAOlA7EDogOqA7IDswOsA5cDqgO0A7UDsgOlA7YDpQO3A7gDqgOlA7kDsAOcA68DsgOvA5cDlwOzA6kDrAOgA7EDugO7A7EDnwOnA6ADswOWA7wDlgOqA70DnwOvA6oDpQO+A6EDmwOnA6oDugOoA54DsQOsA5cDnQOnA6oDnQOzA6wDrwOjA5sDpgOiA6UDvwOwA6cDwAPBA6oDwgPDA6gDxAOfA8UDrAOvA50DmgOvA6ADqQOjA6IDwAPGA60DqgOqA6oDswOeA7IDqAPGA68DwQO1A7kDtQOqA8ADwAO3A8cDyAOcA8kDowPKA8sDrwOkA7UDpQPMA80DrAOxA68DqwO1A6wDsgOqA7EDpgOcA84DrwO7A68DzwOWA74DrAOnA6UDqgOkA5gDlgOfA7IDoAPMA8ADzgOyA54DygOcA7QDtQO9A7UDpwPCA7UDrwOqA9ADugPMA7EDtQOmA60DnAPCA8ID0QOvA5gDmQOsA6QDrAOhA68DnAO6A68D0gPAA6wDoAO7A6kDrwO6A6QDxAOvA7oDoQOpA5oDoAOrA5gDswOmA8oDyQO2A6YDuAOqA8kDoAPAA7EDzgOyA7wDtgO1A6oDxwOqA6sDugPGA8wDrwOtA6ADpQPOA6oDvwOXA54DwAO1A60DpQOqA9MDyQPOA8oDqgOjA7gDqgPUA6oDzQOrA6wDsAOqA8IDtAOXA9ID1QPVA9YD1QPXA9UD2APWA9kD2gPbA9wD2wPZA90D1QPeA9UD3wPeA+AD3wPhA9cD2wPYA9sD2wPYA90D4APWA9sD4APbA+ID4wPVA9gD5APbA98D3APkA9kD3gPbA+ED4gPjA98D1QPbA+UD2APXA+QD1QPaA9UD5QPXA9kD1QPYA9oD5gPaA9sD5gPYA+cD5QPWA+ID1wPnA9UD6APpA9wD1gPcA9cD5QPkA+ED2gPbA9YD6gPVA9kD4wPhA90D4gPaA+gD1wPiA9UD4APkA9sD6APZA+sD4QPjA9wD3QPiA94D6wPVA+UD3QPlA+cD6QPVA+AD6QPgA90D7APsA+0D7gPvA+0D8APxA+4D8APsA/ID8wPzA/QD8QPyA+0D7APvA+4D7gPxA/MD8AP0A+4D9APvA/ID8gPuA/QD8wPuA/ED7APtA/AD8wPvA+4D7QPtA+8D7wP1A/UD9gP3A/YD9gP3A/UD+AP2A/kD+AP2A/UD+QP5A/kD9gP6A/oD+wP7A/sD+gP8A/sD/AP8A/0D/QP9A/4D/gP+A/0D/QP+A/4D"),x=>x.charCodeAt(0));
+const receiver=makeReceiver26(rules);
+const $=id=>document.getElementById(id);
+const tokens=["","Once"," upon"," a"," time",","," a"," little"," girl"," found"," a"," very"," old"," comp","ut","er"," in"," a"," box"];
+const fmt=n=>n.toLocaleString("cs-CZ");
+const memo=new Map();
+function possibilities(s){
+  if(memo.has(s))return memo.get(s);
+  const out=receiver.output(s);
+  let result;
+  if(out)result=out==="was"?[1,0]:[0,1];
+  else{
+    result=[0,0];
+    const n=receiver.positions(s).length;
+    for(let i=0;i<2;i++)for(let j=0;j<(n===2?2:1);j++){
+      const p=possibilities(receiver.step(s,i,j));
+      result[0]+=p[0];result[1]+=p[1];
+    }
+  }
+  memo.set(s,result);return result;
+}
+const el=(tag,text,cl="")=>{const x=document.createElement(tag);x.textContent=text;x.className=cl;return x;};
+let state=547;
+function draw(note=""){
+  const stage=receiver.stage(state),pos=receiver.positions(state),result=receiver.output(state);
+  $("text").replaceChildren(...tokens.slice(1).map((w,i)=>el("span",w,"piece"+(pos.includes(i+1)?" active":""))));
+  $("answer").textContent=result||"…";
+  $("pill").textContent=stage+" / 17";
+  $("code").textContent=String(state);
+  $("bytes").textContent=Array.from(receiver.encode(state),x=>x.toString(16).padStart(2,"0").toUpperCase()).join(" ");
+  const bits=state.toString(2).padStart(10,"0");
+  $("bits").replaceChildren(...[...bits].map(b=>el("span",b,b==="1"?"set":"")));
+  $("bits").setAttribute("aria-label","Uložené bity "+bits.split("").join(" "));
+  const [was,had]=possibilities(state);
+  $("counts").textContent=result?"Příjemce poznal konec ze stavu.":"Možná dokončení pro „was“ "+fmt(was)+" · pro „had“ "+fmt(had);
+  $("progress").replaceChildren(...Array.from({length:17},(_,j)=>el("span","",j<stage?"done":"")));
+  $("heading").textContent=result?"Hotovo":"Krok "+(stage+1)+(pos.length===2?" · obě hodnoty současně":" · jedna hodnota");
+  $("info").textContent=result?"Další příchozí volby už odpověď nezmění.":"Zvol variantu čtení pro zvýrazněnou část věty.";
+  $("questions").replaceChildren();
+  pos.forEach((p,i)=>{
+    const label=el("label",""),piece=el("span",""),select=el("select","");
+    piece.append(el("small","ID na pozici "+p+" · "),el("strong",tokens[p].trim()));
+    select.id="choice"+i;
+    select.add(new Option("4","0"));select.add(new Option("20","1"));
+    label.append(piece,select);$("questions").append(label);
+  });
+  $("advance").textContent=pos.length===2?"Přijmout dvojici":"Přijmout volbu";
+  $("advance").hidden=$("finish").hidden=!!result;
+  $("done").hidden=!result;
+  $("done").textContent=result?"and farmer "+result:"";
+  $("notice").className="";
+  $("notice").textContent=note;
+}
+function advance(finish){
+  if(receiver.output(state))return;
+  state=receiver.step(state,Number($("choice0").value),Number($("choice1")?.value||0));
+  if(finish)while(!receiver.output(state))state=receiver.step(state,0,0);
+  draw();
+}
+$("advance").onclick=()=>advance(false);
+$("finish").onclick=()=>advance(true);
+$("start").onclick=()=>{state=0;draw("Nová cesta od začátku.");};
+$("example").onclick=()=>{state=547;draw("Připraveno před společnou volbou.");};
+$("save").onclick=()=>{
+  const link=el("a","");
+  const url=URL.createObjectURL(new Blob([receiver.encode(state)],{type:"application/octet-stream"}));
+  link.href=url;link.download="stav-"+state+".e26";document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  $("notice").className="";$("notice").textContent="Připraven soubor stav-"+state+".e26 · 2 B";
+};
+$("open").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    if(file.size!==2)throw Error("Záznam musí mít právě dva bajty.");
+    const newState=receiver.decode(new Uint8Array(await file.arrayBuffer()));
+    state=newState;draw("Načten stav "+state+". Další volba je na tobě.");
+  }catch(err){
+    $("notice").className="error";$("notice").textContent=err.message;
+  }finally{e.target.value="";}
+};
+draw();
+</script>
+</body>
+</html>

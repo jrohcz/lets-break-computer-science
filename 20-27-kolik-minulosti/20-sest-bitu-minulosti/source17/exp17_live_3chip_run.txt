@@ -1,0 +1,37 @@
+==========================================================================
+=== EXP 17 LIVE 3-CHIP SILICON ORGANISM (M92p + ESP32-C3 + ESP8266)    ===
+==========================================================================
+[M92p] Connected to Zero-OS Exp17 Node (10.92.0.10:9292) | RTT=260.2 us
+[PART 1: CORTICAL VAULT] Uploaded 2,267,088 B in 27.4 ms (662.5 Mbps) | 64-slot DDR3 populate=46.5 ms | Vault=141.05 MiB (504.3M params) | Slot=2,311,040 B | CRC32=0x2a9820a4
+[PART 1: DDR3->L3 PAGE-IN] 2.204 MiB AVX-256 Cortical Swap: min=299.0 us | med=319.9 us | p99=383.0 us (7.22 GB/s) | RAPL=3.475 mJ/swap (Core 2.264 mJ/swap)
+[PART 1: L3 vs DDR3 WALL] (64 autoregressive tokens, pure bare-metal RDTSC + RAPL):
+  Hot 3 MiB L3 Cortex:    910.1 tok/s (1.099 ms/tok) | RAPL 10.75 mJ/tok (Core 8.24 mJ/tok)
+  Cold 141 MiB DDR3:      875.6 tok/s (1.142 ms/tok) | RAPL 11.30 mJ/tok (Core 8.45 mJ/tok)
+  => L3 vs Cold-DDR3 Delta: 1.04x speed, 1.05x energy (explicit page-in break-even: 7.4 tok latency, 6.3 tok RAPL energy)
+[PART 1: GOLDEN BIT-EXACT] 120/120 tokens EXACT MATCH over UDP (854.1 wire tok/s, 862.9 CPU tok/s, 11.21 mJ/tok)
+  Sample: Once upon a time, there was a little girl named Lily. She loved to play outside in the sun. One day, she saw a big, scary dog. The dog was barking and...
+  Prompt: Once upon a time, a little robot was walking in the forest. He was feeling very tired and wanted to rest. Suddenly, he saw a big tree and decided to rest. He closed his eyes and fell asleep.
+
+The robot was so tired that he fell asleep. He dreamed of all the other robots in the forest. He was so happy that he had found a place to rest.
+
+[PART 2: RING-0 RUP SILICON GATE] Proving 3 RV32I kernels on Mac mini & verifying in M92p Ring-0...
+  [M92p RUP ACCEPT] telemetry4_rup       | 3429 vars, 11579 cls | 11759 RUP steps (454,400 B, tx=6.5 ms) | M92p verify=128.75 ms (1137.054 mJ) | CERT=0xbf6832c4
+  [M92p RUP ACCEPT] sort4_multiset_rup   | 3683 vars, 13312 cls | 19651 RUP steps (660,564 B, tx=7.9 ms) | M92p verify=142.66 ms (1267.822 mJ) | CERT=0x4efbe1a4
+  [M92p RUP ACCEPT] clamp_affine_rup     |  824 vars,  2218 cls |    38 RUP steps (2,496 B, tx=0.3 ms) | M92p verify=0.38 ms (8.987 mJ) | CERT=0x0938fa51
+  [M92p RUP REJECT] atk_c3_pmp_sw_ecall    | status=4 | M92p gate=0.7 us | CERT=0x00000000 (BLOCKED!)
+  [M92p RUP REJECT] atk_oob_dynamic_store  | status=7 | M92p gate=216.9 us | CERT=0x00000000 (BLOCKED!)
+  [M92p RUP REJECT] atk_vacuous_zero_sort  | status=6 | M92p gate=137.2 us | CERT=0x00000000 (BLOCKED!)
+  [M92p RUP REJECT] atk_forged_rup_cert    | status=7 | M92p gate=408.4 us | CERT=0x00000000 (BLOCKED!)
+
+[PART 3: ESP32-C3 U-MODE SILICON] Executing M92p-certified RV32I binaries on /dev/cu.usbmodem1101...
+[ESP32-C3] Connected on /dev/cu.usbmodem1101: PCS1 monitor=2192 B | pmpcfg0=0x0c080b08 | code=0x40384000 | exec_count=9
+  [C3 EXEC] telemetry4_rup       | M92p-CRC=0xbf6832c4 | 3/3 vectors EXACT @ 160 MHz (last=78 cycles = 0.49 us, canary_ok=1)
+  [C3 EXEC] sort4_multiset_rup   | M92p-CRC=0x4efbe1a4 | 3/3 vectors EXACT @ 160 MHz (last=72 cycles = 0.45 us, canary_ok=1)
+  [C3 EXEC] clamp_affine_rup     | M92p-CRC=0x0938fa51 | 3/3 vectors EXACT @ 160 MHz (last=64 cycles = 0.40 us, canary_ok=1)
+
+[PART 4: ESP8266EX OLED VERDICT] Transmitting verified PD6 dashboard to /dev/cu.usbserial-3120...
+  [OLED DONE] 1066 B frame+code displayed (5000 ms, z3_proved=False, sha256=a4cbea395d67e413)
+
+==========================================================================
+=== 3-CHIP ZERO-OS + RUP SILICON ORGANISM COMPLETED WITH ZERO FAULTS!  ===
+==========================================================================

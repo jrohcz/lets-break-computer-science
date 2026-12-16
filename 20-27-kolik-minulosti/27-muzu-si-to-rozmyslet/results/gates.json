@@ -1,0 +1,16 @@
+[
+  {
+    "storage": 18,
+    "selectors": 1677,
+    "lut4": 1603,
+    "checks": 4980736,
+    "alterations_rejected": 2
+  },
+  {
+    "storage": 19,
+    "selectors": 1677,
+    "lut4": 1582,
+    "checks": 4980736,
+    "alterations_rejected": 2
+  }
+]

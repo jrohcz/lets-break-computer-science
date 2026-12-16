@@ -1,0 +1,10 @@
+{
+  "SB_DFF": 63,
+  "SB_LUT4": 2980,
+  "parity_forms": 6,
+  "raw_inputs_per_parity": 32,
+  "combinations_checked_per_D": 32768,
+  "combinations_checked_per_output": 262144,
+  "event_domain": "2**63 stored patterns x 64 commands x 2 modes",
+  "matrix": 130816
+}

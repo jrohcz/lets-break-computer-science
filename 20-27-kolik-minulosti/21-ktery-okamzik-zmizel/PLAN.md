@@ -1,0 +1,13 @@
+# 21 · Který okamžik zmizel
+
+Návaznost na 20. Zůstává stejných 19 vstupních ID od BOS po ` box`. Nově má při každém vstupu okolí nezávislou binární volbu mezi sloupci 4 a 20 ze sedmnáctky. Zvolili jsme je podle výsledku dvacítky. Mají nezměněné škály a mezi všemi dvojicemi s nezměněnými škálami daly nejvíc různých odpovědí při použití jedné varianty po celé délce (39 rozdílů na 2 044 vstupů). Odteď dvojici ani text neměníme. Pro všechny budoucí kroky platí nulová varianta. Při zápisu se ven nevydává žádný logit ani jiná informace.
+
+## Hypotézy před prvním měřením střídavých dějin
+
+1. Rozhodnutí u BOS nemůže mít vliv na žádné pozdější chování tohoto modelu. Po jediné položce je váha pozornosti jedna, K ani V na Q téže vrstvy nezávisejí a obě varianty se liší výhradně v Q. Zkontrolovat všechny vzniklé K a V po prvním vstupu a testovat i přímé dvojice na druhém křemíku. Ověřit hranici tvrzení změnou škál. Tím by se pro libovolně dlouhé dovolené pokračování z ceny 19 rozhodnutí stal horní odhad 18 bitů. Počítáme nejhorší pevnou šířku, bez časování a vedlejšího kanálu.
+2. Zbylých 18 rozhodnutí dohromady může přesto stát plných 18 bitů. Stačí najít alespoň 131 073 minulostí s různými vektory skutečně pozorovatelných odpovědí. Zkoušet v pořadí jediný dodaný token, pak případně společný krátký dodatek a další token. Za každou volbou je jen jeden vrácený token jako v E20. Každý dotaz začíná ze stejné minulosti. Neuznávat pouhou různost vnitřních čísel, hashů, logitů, paměti nebo libovolný zásah do modelu. Pilot dovoluje vybírat rozlišující otázky, jde o existenční svědky a žádnou statistickou generalizaci. Zastavit hledání šířky po vyřešení dolní a horní meze. Pokud jedním tokenem této meze nedosáhneme, uvést skutečnou dolní mez i oddělené výsledky pro delší pokračování.
+3. Pro jednotlivá rozhodnutí hledat dvojice lišící se výhradně v daném okamžiku. Může být každé z nich někdy důležité, i kdyby celá rodina šla zapsat úsporněji? Vypustit fyzicky zbytečnou operaci a na Lenovu ověřit obnovu z přenosné zprávy o událostech. Za stejných známých pravidel lze místo historie škrtat i výpočty, pokud nikdy neovlivní odpověď.
+
+## Kdy končí vedlejší větev
+
+Žádný další trénink, ladění jazykové kvality ani hledání rekordů. Na malém vzorku posoudit, jestli je výběr otázek nadějný. Na velkém souboru porovnávat odpovědi přímo, bez hashových zkratek. Není cílem minimalizovat počet svědeckých otázek. Nepotřebujeme všechny kombinace navazujících vstupů, pokud už máme ostrou mez. Při těsném či záporném výsledku uchovat zjištěná data a přesně rozlišit selhání metody od selhání hypotézy. Nečekat na slepé vyčíslení miliard možností.

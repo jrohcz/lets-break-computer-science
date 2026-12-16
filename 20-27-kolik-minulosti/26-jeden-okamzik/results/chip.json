@@ -1,0 +1,46 @@
+{
+  "status": [
+    637536266,
+    2065,
+    2027
+  ],
+  "before": [
+    0,
+    0
+  ],
+  "after": [
+    0,
+    0
+  ],
+  "image": "a118348b41bf7db815e9d60c60018773e31306ee092baf72487c67fadb310e9b",
+  "captures": [
+    {
+      "design": "pair_marked",
+      "late": 0,
+      "seconds": 4.6447,
+      "retries": 0,
+      "bytes": 5636096
+    },
+    {
+      "design": "pair_marked",
+      "late": 1,
+      "seconds": 4.4979,
+      "retries": 0,
+      "bytes": 5636096
+    },
+    {
+      "design": "pair_own",
+      "late": 0,
+      "seconds": 4.6648,
+      "retries": 0,
+      "bytes": 6750208
+    },
+    {
+      "design": "pair_own",
+      "late": 1,
+      "seconds": 4.7224,
+      "retries": 0,
+      "bytes": 6750208
+    }
+  ]
+}

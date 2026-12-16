@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dva bajty · Pokus 26</title>
+<style>
+:root{--paper:#f6f5ee;--ink:#182d27;--weak:#52665e;--edge:#c9d1c6;--teal:#165842;--on:#fffef6;--green:#dce7dc;--highlight:#f3dc95;--hink:#433513;--field:#fcfbf6;--danger:#a42e1a;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--paper:#16241f;--ink:#e7f2e7;--weak:#b4c9bd;--edge:#3c574a;--teal:#ade3bd;--on:#132e20;--green:#294538;--field:#192f26;--highlight:#795919;--hink:#fff5cb;--danger:#ffaf9f}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(920px,100%);margin:0 auto;padding:clamp(18px,4vw,48px)}
+header,.line,.actions,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid var(--edge);font-size:.84rem;color:var(--weak)}
+.kicker{font:600 .76rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1{font:500 clamp(2.1rem,6.2vw,4rem)/1.07 Georgia,serif;letter-spacing:-.04em;margin:28px 0 12px}
+h2{font-size:1.04rem;line-height:1.3}
+.muted,.help,.meta{color:var(--weak);font-size:.9rem}
+.story{font:400 clamp(1.43rem,3.8vw,2.1rem)/1.42 Georgia,serif;margin:24px 0 28px;max-width:39ch}
+.piece.active{background:var(--highlight);color:var(--hink);border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#answer{font-style:italic;display:inline-block;min-width:2.4em;text-align:center;border-bottom:2px solid var(--teal);color:var(--teal)}
+.grid{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--edge)}
+.panel{padding:24px 0;min-width:0}
+.panel:first-child{padding-right:clamp(18px,3vw,32px)}
+.panel:last-child{padding-left:clamp(18px,3vw,32px);border-left:1px solid var(--edge)}
+#pill{font:.82rem var(--mono);background:var(--green);padding:5px 9px;border-radius:4px}
+#code{font:500 clamp(1.95rem,5vw,2.65rem) var(--mono);letter-spacing:-.05em}
+#bytes{font:500 1.1rem var(--mono);letter-spacing:.04em}
+#bits{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:.7rem 0 1rem}
+#bits span{border-radius:5px;background:var(--green);padding:10px 0;text-align:center;font:500 1rem var(--mono)}
+#bits .set{background:var(--teal);color:var(--on)}
+.progress{margin:16px 0 10px;display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:3px}
+.progress span{height:6px;border-radius:2px;background:var(--edge)}
+.progress .done{background:var(--teal)}
+.actions,.tools{justify-content:flex-start;gap:8px}
+.actions{margin-top:16px}
+button,.pick,select{font:inherit;font-weight:500;line-height:1.3;color:var(--ink);background:var(--field);border:1px solid var(--edge);border-radius:7px;min-height:44px;padding:.65rem .85rem}
+button,.pick,select{cursor:pointer}
+button:hover,.pick:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,select:focus-visible,.pick:focus-within,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+button.main{background:var(--teal);color:var(--on);border-color:var(--teal)}
+select{min-width:7rem;max-width:100%}
+#questions{display:grid;gap:8px;margin-top:12px}
+#questions label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#questions strong{font:italic 1.22rem Georgia,serif}
+small{font-size:.8rem;color:var(--weak)}
+.pick{display:inline-flex;align-items:center;position:relative}
+.pick input{width:1px;height:1px;opacity:0;position:absolute;overflow:hidden}
+.transfer{padding:22px 0;display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:center}
+#notice{grid-column:1/-1;color:var(--weak);font-size:.91rem;min-height:1.45em}
+#notice.error{color:var(--danger)}
+details{padding:14px 0;border-top:1px solid var(--edge)}
+summary{cursor:pointer;font-weight:500;width:fit-content}
+details p{max-width:72ch;font-size:.95rem;margin-top:10px}
+.bottom{display:flex;gap:8px;flex-wrap:wrap;padding-top:12px}
+.bottom button{font-size:.93rem;background:transparent}
+#done{padding:16px 0 0;font:500 1.4rem Georgia,serif}
+#counts{line-height:1.5;margin-top:8px}
+.codehead{margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:720px){.grid,.transfer{grid-template-columns:1fr}.panel:last-child{padding-left:0;border-left:none;border-top:1px solid var(--edge)}.panel:first-child{padding-right:0}.panel{padding-block:19px}.transfer{padding-bottom:10px}header{font-size:.78rem}h1{margin-top:20px}.story{margin:20px 0}.help{font-size:.86rem}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="kicker">Pokus 26 · Dva bajty</span><span>10 bitů paměti · 17 kroků</span></header>
+<h1>Jak příběh pokračuje?</h1>
+<p class="muted">Věta zůstává stejná. Měníš způsob, jakým ji model četl. Na konci vyjde jediné slovo.</p>
+<div class="story" lang="en"><span id="text"></span> and farmer <span id="answer" aria-live="polite">…</span></div>
+<div class="grid">
+  <section class="panel">
+    <div class="line"><h2>Paměť příjemce</h2><span id="pill"></span></div>
+    <div class="line codehead"><span id="code"></span><span><span id="bytes"></span> <small>hex</small></span></div>
+    <div id="bits" role="img"></div>
+    <div class="muted" id="counts"></div>
+  </section>
+  <section class="panel">
+    <h2 id="heading"></h2>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <p class="help" id="info"></p>
+    <div id="questions"></div>
+    <div class="actions">
+      <button id="advance" class="main" type="button">Přijmout volbu</button>
+      <button id="finish" type="button">Dokončit se čtyřkami</button>
+    </div>
+    <p id="done" hidden></p>
+  </section>
+</div>
+<section class="transfer">
+  <div><h2>Předat rozečtenou větu</h2><p class="help">Uloží se pouze číslo stavu ve dvou bajtech.</p></div>
+  <div class="tools">
+    <button id="save" type="button">Uložit 2 B</button>
+    <label class="pick">Otevřít 2 B<input id="open" type="file" accept=".e26,.bin,application/octet-stream"></label>
+  </div>
+  <div aria-live="polite" id="notice"></div>
+</section>
+<details open>
+  <summary>Co udělá současná volba?</summary>
+  <p>Začínáš ve stavu 547 po deseti krocích. U obou zvýrazněných slov ponech 4 a zvol „Dokončit se čtyřkami“. Potom se vrať před dvojici, u slova <i>box</i> přepni na 20 a zkus totéž. Tlačítko vždy nejdřív přijme právě vybrané hodnoty. U všech zbývajících voleb použije 4.</p>
+  <div class="bottom"><button type="button" id="example">Před dvojici · 547</button><button type="button" id="start">Od začátku · 0</button></div>
+</details>
+<details>
+  <summary>Odkud se bere odpověď?</summary>
+  <p>Jde o malý přijímač odvozený z měření modelu M92P_BITNET_V1 na všech 262 144 historiích této věty. Čísla 4 a 20 označují dvě varianty jeho vah. Volby předáváme v pevném pořadí odlišném od pořadí slov. V jedenáctém kroku se dvě hodnoty předají zároveň. Slovo „computer“ je ve slovníku rozdělené na tři části.</p>
+  <p>Po každém kroku zůstane jediné číslo od 0 do 1 022. Určuje i to, kterou volbu očekávat dál. Obsahuje všechno potřebné pro odpověď na tuto konkrétní otázku. Z původní cesty nemusí jít nic dalšího vyčíst.</p>
+  <p>Pravidla o velikosti 5 148 bajtů jsou uložená v této stránce. Dvoubajtový soubor s příponou .e26 má význam jen se stejnými pravidly. Neobsahuje větu, model ani budoucí volby. Nic se neodesílá na síť.</p>
+</details>
+<noscript>Příjemce potřebuje zapnutý JavaScript.</noscript>
+</main>
+<script id="receiver-engine">
+ENGINE_SOURCE
+</script>
+<script>
+"use strict";
+const rules=Uint8Array.from(atob("PUBLIC_TABLE"),x=>x.charCodeAt(0));
+const receiver=makeReceiver26(rules);
+const $=id=>document.getElementById(id);
+const tokens=["","Once"," upon"," a"," time",","," a"," little"," girl"," found"," a"," very"," old"," comp","ut","er"," in"," a"," box"];
+const fmt=n=>n.toLocaleString("cs-CZ");
+const memo=new Map();
+function possibilities(s){
+  if(memo.has(s))return memo.get(s);
+  const out=receiver.output(s);
+  let result;
+  if(out)result=out==="was"?[1,0]:[0,1];
+  else{
+    result=[0,0];
+    const n=receiver.positions(s).length;
+    for(let i=0;i<2;i++)for(let j=0;j<(n===2?2:1);j++){
+      const p=possibilities(receiver.step(s,i,j));
+      result[0]+=p[0];result[1]+=p[1];
+    }
+  }
+  memo.set(s,result);return result;
+}
+const el=(tag,text,cl="")=>{const x=document.createElement(tag);x.textContent=text;x.className=cl;return x;};
+let state=547;
+function draw(note=""){
+  const stage=receiver.stage(state),pos=receiver.positions(state),result=receiver.output(state);
+  $("text").replaceChildren(...tokens.slice(1).map((w,i)=>el("span",w,"piece"+(pos.includes(i+1)?" active":""))));
+  $("answer").textContent=result||"…";
+  $("pill").textContent=stage+" / 17";
+  $("code").textContent=String(state);
+  $("bytes").textContent=Array.from(receiver.encode(state),x=>x.toString(16).padStart(2,"0").toUpperCase()).join(" ");
+  const bits=state.toString(2).padStart(10,"0");
+  $("bits").replaceChildren(...[...bits].map(b=>el("span",b,b==="1"?"set":"")));
+  $("bits").setAttribute("aria-label","Uložené bity "+bits.split("").join(" "));
+  const [was,had]=possibilities(state);
+  $("counts").textContent=result?"Příjemce poznal konec ze stavu.":"Možná dokončení pro „was“ "+fmt(was)+" · pro „had“ "+fmt(had);
+  $("progress").replaceChildren(...Array.from({length:17},(_,j)=>el("span","",j<stage?"done":"")));
+  $("heading").textContent=result?"Hotovo":"Krok "+(stage+1)+(pos.length===2?" · obě hodnoty současně":" · jedna hodnota");
+  $("info").textContent=result?"Další příchozí volby už odpověď nezmění.":"Zvol variantu čtení pro zvýrazněnou část věty.";
+  $("questions").replaceChildren();
+  pos.forEach((p,i)=>{
+    const label=el("label",""),piece=el("span",""),select=el("select","");
+    piece.append(el("small","ID na pozici "+p+" · "),el("strong",tokens[p].trim()));
+    select.id="choice"+i;
+    select.add(new Option("4","0"));select.add(new Option("20","1"));
+    label.append(piece,select);$("questions").append(label);
+  });
+  $("advance").textContent=pos.length===2?"Přijmout dvojici":"Přijmout volbu";
+  $("advance").hidden=$("finish").hidden=!!result;
+  $("done").hidden=!result;
+  $("done").textContent=result?"and farmer "+result:"";
+  $("notice").className="";
+  $("notice").textContent=note;
+}
+function advance(finish){
+  if(receiver.output(state))return;
+  state=receiver.step(state,Number($("choice0").value),Number($("choice1")?.value||0));
+  if(finish)while(!receiver.output(state))state=receiver.step(state,0,0);
+  draw();
+}
+$("advance").onclick=()=>advance(false);
+$("finish").onclick=()=>advance(true);
+$("start").onclick=()=>{state=0;draw("Nová cesta od začátku.");};
+$("example").onclick=()=>{state=547;draw("Připraveno před společnou volbou.");};
+$("save").onclick=()=>{
+  const link=el("a","");
+  const url=URL.createObjectURL(new Blob([receiver.encode(state)],{type:"application/octet-stream"}));
+  link.href=url;link.download="stav-"+state+".e26";document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  $("notice").className="";$("notice").textContent="Připraven soubor stav-"+state+".e26 · 2 B";
+};
+$("open").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    if(file.size!==2)throw Error("Záznam musí mít právě dva bajty.");
+    const newState=receiver.decode(new Uint8Array(await file.arrayBuffer()));
+    state=newState;draw("Načten stav "+state+". Další volba je na tobě.");
+  }catch(err){
+    $("notice").className="error";$("notice").textContent=err.message;
+  }finally{e.target.value="";}
+};
+draw();
+</script>
+</body>
+</html>

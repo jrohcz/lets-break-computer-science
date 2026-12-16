@@ -1,0 +1,16 @@
+{
+  "SB_DFF": 64,
+  "SB_LUT4": 3180,
+  "update": {
+    "commands": 8192,
+    "free_bits_per_case": 63,
+    "affine_outputs": 7,
+    "nodes": 128
+  },
+  "answer": {
+    "affine_rank": 11,
+    "cut": 197,
+    "cut_rows": 4096,
+    "rows_per_output": 262144
+  }
+}

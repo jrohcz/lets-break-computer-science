@@ -1,0 +1,3 @@
+C4 factors 3 best 61 solved 0
+C4 factors 2 best 63 solved 0
+C4 factors 1 best 63 solved 0

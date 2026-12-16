@@ -1,0 +1,9 @@
+Service 0x193a0001 RTT 483.167 us
+[LOAD] Uploaded 2,267,088 B (2214.0 KiB) in 2214 UDP chunks: tx=574.9 ms (31.5 Mbps), commit+repack=23.48 ms, total=598.7 ms | CRC32=0x2a9820a4
+Ready 0x2a9820a4 position 0
+0 120 823.2 tok/s 11.754 mJ/tok
+1 120 821.5 tok/s 11.673 mJ/tok
+2 120 822.4 tok/s 11.828 mJ/tok
+3 120 820.0 tok/s 11.686 mJ/tok
+4 113 828.6 tok/s 11.622 mJ/tok
+Reference IDs 593

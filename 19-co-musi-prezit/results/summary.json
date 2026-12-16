@@ -1,0 +1,119 @@
+{
+  "model_outputs": 49056,
+  "H1": true,
+  "tables": {
+    "1": [
+      310,
+      9,
+      2735
+    ],
+    "2": [
+      547,
+      10,
+      4068
+    ],
+    "3": [
+      1043,
+      11,
+      7122
+    ],
+    "17": [
+      1920,
+      11,
+      47699
+    ]
+  },
+  "H2": true,
+  "common": 254,
+  "device_cells": 8096,
+  "different_cells": 111,
+  "different_positions": 70,
+  "last": 241,
+  "to_positions": [
+    7,
+    29,
+    241
+  ],
+  "H3": true,
+  "H4": true,
+  "observations": 195,
+  "compared_bytes": 149876736,
+  "remaining_ids": 66,
+  "price": [
+    {
+      "j": 0,
+      "bytes": 29,
+      "client_restore_ms": 156.553208,
+      "client_tx": 240,
+      "client_rx": 6192,
+      "node_restore_ms": 150.642917,
+      "node_first_ms": 151.817917,
+      "package_mj": 1471.313476,
+      "tx": 53,
+      "rx": 48
+    },
+    {
+      "j": 19,
+      "bytes": 43,
+      "client_restore_ms": 139.896666,
+      "client_tx": 75,
+      "client_rx": 5280,
+      "node_restore_ms": 136.724334,
+      "node_first_ms": 137.94475,
+      "package_mj": 1334.0301510000002,
+      "tx": 67,
+      "rx": 48
+    },
+    {
+      "j": 43,
+      "bytes": 76,
+      "client_restore_ms": 120.755333,
+      "client_tx": 108,
+      "client_rx": 4128,
+      "node_restore_ms": 118.137125,
+      "node_first_ms": 119.381875,
+      "package_mj": 1156.326293,
+      "tx": 100,
+      "rx": 48
+    },
+    {
+      "j": 75,
+      "bytes": 120,
+      "client_restore_ms": 94.37125,
+      "client_tx": 152,
+      "client_rx": 2592,
+      "node_restore_ms": 92.514875,
+      "node_first_ms": 93.6545,
+      "package_mj": 899.658203,
+      "tx": 144,
+      "rx": 48
+    },
+    {
+      "j": 107,
+      "bytes": 164,
+      "client_restore_ms": 66.979459,
+      "client_tx": 196,
+      "client_rx": 1056,
+      "node_restore_ms": 65.724625,
+      "node_first_ms": 67.009792,
+      "package_mj": 641.2200919999999,
+      "tx": 188,
+      "rx": 48
+    },
+    {
+      "j": 128,
+      "bytes": 192,
+      "client_restore_ms": 47.958,
+      "client_tx": 200,
+      "client_rx": 48,
+      "node_restore_ms": 47.578334,
+      "node_first_ms": 48.721084,
+      "package_mj": 453.582763,
+      "tx": 216,
+      "rx": 48
+    }
+  ],
+  "seeds": 256,
+  "outcomes": 163,
+  "required_bits": 8
+}

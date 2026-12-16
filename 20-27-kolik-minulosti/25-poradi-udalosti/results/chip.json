@@ -1,0 +1,38 @@
+{
+  "status": [
+    620759307,
+    10400,
+    2521,
+    1869,
+    2453
+  ],
+  "before": [
+    0,
+    0
+  ],
+  "after": [
+    0,
+    0
+  ],
+  "image": "a118348b41bf7db815e9d60c60018773e31306ee092baf72487c67fadb310e9b",
+  "captures": [
+    {
+      "design": "marked",
+      "seconds": 5.5552,
+      "retries": 0,
+      "bytes": 6553600
+    },
+    {
+      "design": "own",
+      "seconds": 4.6543,
+      "retries": 0,
+      "bytes": 7733248
+    },
+    {
+      "design": "natural",
+      "seconds": 5.5001,
+      "retries": 0,
+      "bytes": 7733248
+    }
+  ]
+}
